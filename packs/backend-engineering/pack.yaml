@@ -1,6 +1,6 @@
 name: backend-engineering
-version: 0.1.0
-description: Make backend decisions about task lifetimes, concurrency, message delivery, LLM usage, optional work, and state transitions.
+version: 0.2.0
+description: Make cross-language backend decisions across eleven domains with a two-tier structure of 55 universal core decisions and 13 compact pitfall micro-reminders covering architecture and boundaries, domain modeling/aggregate ownership/concurrent edit conflicts, ingress/HTTP/proxy/API contracts, database transactions/indexes/capacity/backups/bulk streams/timeouts/caching/projections/migrations, security/auth lifecycles/delegated identity/untrusted workload sandboxing/SSRF/CORS/deserialization/PII/pooled tenant isolation, billing/precision/metered usage/auditable ledgers, concurrency/async runtimes/subprocesses/shared memory, distributed delivery/provider sync/reconciliation/webhooks/events/workflows/realtime/scheduling, resilience/stampedes/telemetry/health probes, object storage/path containment/SQLite/local atomic files, and backend testing.
 author:
   name: Lorelum
 license: CC-BY-4.0

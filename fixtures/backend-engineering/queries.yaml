@@ -1,0 +1,410 @@
+# Retrieval regression fixture (NOT a blind behavioral or false-blocker benchmark):
+# This fixture checks local retrieval ranking for backend-engineering@0.2.0 (68 Practices)
+# installed alongside code-review@0.2.0 (from ../code-review-020/packs/code-review, since
+# packs/code-review in this worktree is still 0.1.1) plus the 7 published baseline Packs.
+# Downstream PR review quality and false-blocker rates require separate blind multi-repo A/B runs.
+fixture_set: backend-engineering-queries
+evaluation_only: true
+description: Situation-worded, non-cloned retrieval evaluation for backend-engineering@0.2.0 (68 Practices across 11 domains) competing inside the full 9-Pack official catalog, including hard minimal-difference and legitimate-counterexample queries.
+target_pack: backend-engineering@0.2.0
+comparison_packs:
+  - code-review
+  - agentic-coding
+  - frontend-engineering
+  - issue-pr-etiquette
+  - modern-web-guidance
+  - pack-creator
+  - plain-language
+  - react-web-craft
+top_k: 3
+queries:
+  # === 1. architecture/ (5 positives) ===
+  - id: architecture.simplest-topology.p1
+    kind: positive
+    expect: backend-engineering.architecture.choose-simplest-sufficient-topology
+    text: "Our org already runs managed Postgres and Kafka; should onboarding, workspace provisioning, and billing setup stay inside one deployable codebase or be split across three services with separate databases?"
+  - id: architecture.isolate-adapters.p1
+    kind: positive
+    expect: backend-engineering.architecture.isolate-external-dependencies-behind-adapters
+    text: "Seven product modules call the Twilio and SendGrid SDKs directly and inspect vendor error classes inline; when is it worth wrapping a vendor behind an internal wrapper versus calling the SDK directly inside one module?"
+  - id: architecture.config-feature-flags.p1
+    kind: positive
+    expect: backend-engineering.architecture.manage-configuration-and-feature-flags
+    text: "Our multi-mode Go binary runs api, worker, and migrate subcommands; should it validate every env var upfront, and is it safe to evaluate a paid entitlement kill switch from a cached remote rollout flag?"
+  - id: architecture.graceful-degradation.p1
+    kind: positive
+    expect: backend-engineering.architecture.design-graceful-degradation-and-fallbacks
+    text: "When the optional product-badges microservice times out during account overview rendering, should we return HTTP 500, silently return an empty badges list with 200 OK, or mark that panel unavailable?"
+  - id: architecture.sync-vs-async.p1
+    kind: positive
+    expect: backend-engineering.architecture.choose-sync-vs-async-execution-boundaries
+    text: "A workspace CSV archive takes 45 seconds and trips load-balancer timeouts causing duplicate retries, whereas another team wants to queue a 15ms settings update onto RabbitMQ; where should the request boundary sit?"
+
+  # === 2. modeling/ (6 positives) ===
+  - id: modeling.aggregate-ownership.p1
+    kind: positive
+    expect: backend-engineering.modeling.define-aggregate-ownership-and-invariants
+    text: "Invite acceptance, SAML JIT provisioning, and plan-downgrade workers all query seat counts on memberships and insert rows independently, letting concurrent logins exceed the organization seat cap"
+  - id: modeling.explicit-state-machines.p1
+    kind: positive
+    expect: backend-engineering.modeling.model-explicit-state-machines-and-invariants
+    text: "Our shipment entity tracks paid, cancelled, packed, and refunded as separate booleans that contradict each other under races, yet payment status and warehouse fulfillment actually progress independently—how should we model the lifecycles?"
+  - id: modeling.concurrent-edit-conflicts.p1
+    kind: positive
+    expect: backend-engineering.modeling.design-concurrent-edit-and-conflict-semantics
+    text: "Two collaborators edit the same workspace document's title and sharing policy concurrently; the later save didn't touch permissions yet silently reverted the other editor's policy update—how should the API detect and resolve conflicts?"
+  - id: modeling.soft-delete-retention.p1
+    kind: positive
+    expect: backend-engineering.modeling.design-soft-delete-archival-and-retention
+    text: "Marking accounts with deleted_at broke re-registering the same email under a unique index, leaked deleted records in reports, and our nightly SQLite purge job hits a syntax error on DELETE with LIMIT"
+  - id: modeling.relational-vs-jsonb.p1
+    kind: positive
+    expect: backend-engineering.modeling.choose-relational-vs-semi-structured-storage
+    text: "We store org_id, invoice_status, and raw webhook payloads in one Postgres JSONB blob; does jsonb_set avoid TOAST rewrite amplification, and can JSONB keep raw webhook signature bytes intact?"
+  - id: modeling.audit-trails.p1
+    kind: positive
+    expect: backend-engineering.modeling.design-audit-trails-and-immutable-history
+    text: "A healthcare viewer reads patient records from a read-only replica and failed access attempts roll back with the request transaction—how should we durably record both regulated reads and denied security attempts alongside mutation audits?"
+
+  # === 3. ingress/ (7 positives, including 1 hard counterexample) ===
+  - id: ingress.parse-untrusted-inputs.p1
+    kind: positive
+    expect: backend-engineering.ingress.parse-untrusted-inputs-and-configs
+    text: "Our external provider wrapper either rejects harmless new vendor options with a frozen allowlist or skips checks so callers sneak a paid tier override into query params or inline text—where should we draw the validation boundary?"
+  - id: ingress.api-contracts-versioning.p1
+    kind: positive
+    expect: backend-engineering.ingress.design-api-contracts-and-versioning
+    text: "We want to add an optional metadata field to our public REST response and deprecate an old cents-vs-dollars field, but a partner Go client uses json.Decoder.DisallowUnknownFields—is adding an optional field always non-breaking?"
+  - id: ingress.design-stable-pagination.p1
+    kind: positive
+    expect: backend-engineering.ingress.design-stable-pagination
+    text: "Switching our ticket feed from OFFSET to keyset pagination on updated_at DESC stopped drift on inserts, yet items still disappear or repeat when tickets get edited mid-scroll—does cursor pagination guarantee a point-in-time snapshot?"
+  - id: ingress.design-idempotent-mutations.p1
+    kind: positive
+    expect: backend-engineering.ingress.design-idempotent-mutations
+    text: "Retried POST /payouts requests double-pay when we store the client key after the gateway call, and when a revoked member replays an old key from yesterday, should we replay the cached JSON body without re-checking permissions?"
+  - id: ingress.compose-middleware-errors.p1
+    kind: positive
+    expect: backend-engineering.ingress.compose-middleware-and-error-boundaries
+    text: "Our Koa/Express gateway inspects err.message.includes('bad') to map upstream timeouts to HTTP 400, and when an NDJSON export throws mid-stream after headers flush, the error middleware attempts to send a JSON 500 body"
+  - id: ingress.preserve-protocol-proxy.p1
+    kind: positive
+    expect: backend-engineering.ingress.preserve-protocol-and-proxy-contracts
+    text: "Our Go/Node reverse proxy decodes a gzipped HTTP/1.1 upstream body and copies Connection, TE, Content-Length, and strong ETag straight onto an HTTP/2 response, causing framing errors and stale validator mismatches"
+  - id: ingress.control-shared-caching.p1
+    kind: positive
+    expect: backend-engineering.ingress.control-shared-caching-and-validators
+    text: "A session-cookie profile route behind Fastly sends Cache-Control max-age=60 without private so customers see each other's responses, and gzip middleware keeps the uncompressed strong ETag intact"
+
+  # === 4. data/ (12 positives, including 2 hard minimal-diff cases) ===
+  - id: data.align-transactions.p1
+    kind: positive
+    expect: backend-engineering.data.align-transactions-and-write-semantics
+    text: "In a SQLAlchemy/Django service using an ambient scoped session, one repository helper opens a fresh pool connection outside the active transaction so partial writes persist after rollback—how do we verify actual transaction ownership?"
+  - id: data.bound-queries.p1
+    kind: positive
+    expect: backend-engineering.data.bound-queries-and-boundary-payloads
+    text: "Our document list route fetches every historical revision row into application memory before slicing 20 items, and a one-to-many JOIN before SQL LIMIT silently truncates the number of parent items returned"
+  - id: data.budget-db-capacity.p1
+    kind: positive
+    expect: backend-engineering.data.budget-database-and-downstream-capacity
+    text: "Setting max_open_conns=25 per API pod looked safe at 6 replicas against a 200-connection Postgres, until autoscaling plus rolling maxSurge and backfill workers hit too many clients and starved live checkout"
+  - id: data.recoverable-backups.p1
+    kind: positive
+    expect: backend-engineering.data.design-recoverable-data-and-backup-boundaries
+    text: "After rolling back our primary SQL database to an earlier snapshot, restored contract records point to missing attachment links while an external billing system already finalized charges created after that cutoff—how do we design recovery across stores?"
+  - id: data.design-indexes.p1
+    kind: positive
+    expect: backend-engineering.data.design-indexes-for-real-access-paths
+    text: "A query filters on a highly selective date range and sorts with LIMIT 20; should we blindly put equality then sort then range in a composite index, and is it safe to run EXPLAIN ANALYZE on a production UPDATE?"
+  - id: data.bulk-imports-exports.p1
+    kind: positive
+    expect: backend-engineering.data.process-bulk-imports-exports-and-streams
+    text: "A nightly backfill reads half a million rows into RAM and updates the resume cursor in Redis before the SQL batch commits, so a crash skips unpersisted rows while spreadsheet exports fail to neutralize formula cells"
+  - id: data.design-safe-caches.p1
+    kind: positive
+    expect: backend-engineering.data.design-safe-caches-and-invalidation
+    text: "After Postgres commits V2 and deletes the Redis key, a slow reader that read V1 earlier checks the missing Redis key and writes V1 back—why did version-gated CAS on the deleted key still resurrect stale data?"
+  - id: data.guard-replica-projection-lag.p1
+    kind: positive
+    expect: backend-engineering.data.guard-search-index-and-read-replica-lag
+    text: "Immediately reading a newly created item hits a lagging read replica and returns 404, while a delayed OpenSearch indexer re-inserts a record that was deleted after its tombstone expired"
+  - id: data.sequence-rolling-migrations.p1
+    kind: positive
+    expect: backend-engineering.data.sequence-rolling-format-and-schema-changes
+    text: "Changing our cookie format and renaming a database column in one rolling deploy breaks older pods still serving traffic, and a failed CREATE INDEX CONCURRENTLY left an invalid index behind"
+  - id: data.build-safe-dynamic-queries.p1
+    kind: positive
+    expect: backend-engineering.data.build-safe-dynamic-queries-and-filters
+    text: "A search API interpolates req.query.sort into orderByRaw, passes caller filter JSON straight to Prisma findMany exposing secret fields, and compiles raw user regexes causing catastrophic backtracking"
+  - id: data.connection-cursor-leaks.p1
+    kind: positive
+    expect: backend-engineering.data.avoid-connection-and-cursor-leaks
+    text: "A Go handler returns early without closing sql.Rows and never checks rows.Err(), while a Node transaction helper checks out a second connection from the same saturated pool causing a pool wait deadlock"
+  - id: data.db-timeouts-pooler.p1
+    kind: positive
+    expect: backend-engineering.data.enforce-db-timeouts-and-pooler-limits
+    text: "A Postgres migration waited on a table lock and queued conflicting queries while PgBouncer transaction pooling broke named prepared statements and LISTEN, and what are the MySQL InnoDB timeout equivalents?"
+
+  # === 5. security/ (10 positives, including hard legitimate counterexamples) ===
+  - id: security.enforce-access.p1
+    kind: positive
+    expect: backend-engineering.security.enforce-access-across-every-entry-point
+    text: "Single-record PATCH verifies ownership, but the batch export route checks only login and our Postgres app role has BYPASSRLS so FORCE ROW LEVEL SECURITY never restricted tenant rows"
+  - id: security.propagate-delegated-identity.p1
+    kind: positive
+    expect: backend-engineering.security.propagate-trusted-identity-and-delegated-authority
+    text: "An internal billing microservice trusts raw X-User-Id headers from sibling pods, executes user-requested exports with its own superuser DB role, and support impersonation overwrites the acting staff ID with the customer ID"
+  - id: security.handle-secrets-tokens.p1
+    kind: positive
+    expect: backend-engineering.security.handle-secrets-tokens-and-cryptography
+    text: "Our sync worker stores SHA-256 hashes of third-party OAuth refresh tokens so it can no longer renew them upstream, and our JWT verifier resolves kid across multiple issuers without isolating token purpose"
+  - id: security.session-auth-lifecycles.p1
+    kind: positive
+    expect: backend-engineering.security.design-session-and-auth-lifecycles
+    text: "A reviewer wants to block our OAuth GET redirect callback for mutating state and force refresh-token rotation even though we use sender-constrained DPoP tokens and SameSite=None for a cross-site SSO iframe—what actually matters?"
+  - id: security.guard-outbound-ssrf.p1
+    kind: positive
+    expect: backend-engineering.security.guard-outbound-requests-and-redirects
+    text: "Our webhook fetcher validates hostname DNS once before calling fetch with redirects enabled, letting a 302 or DNS rebinding reach 169.254.169.254, and local DNS checks get bypassed when requests exit via an upstream HTTP proxy"
+  - id: security.isolate-untrusted-workloads.p1
+    kind: positive
+    expect: backend-engineering.security.isolate-untrusted-workloads-and-execution-authority
+    text: "Our SaaS runs user-submitted JavaScript plugins in Node vm and invokes ImageMagick plus headless Chromium inside the main API container that holds DATABASE_URL, IAM credentials, and VPC access"
+  - id: security.pii-retention-encryption.p1
+    kind: positive
+    expect: backend-engineering.security.handle-pii-retention-and-encryption-boundaries
+    text: "GDPR erasure deletes the SQL user row yet leaves email and phone numbers in error trackers, Redis sessions, and search indexes, and we need deterministic exact-match lookup on encrypted national IDs"
+  - id: security.isolate-multi-tenant.p1
+    kind: positive
+    expect: backend-engineering.security.isolate-multi-tenant-shared-resources
+    text: "Setting session-wide SET app.tenant_id and SET ROLE on PgBouncer transaction-pooled connections intermittently leaks Tenant A's Postgres RLS context onto Tenant B's next transaction"
+  - id: security.cors-credentials.p1
+    kind: positive
+    expect: backend-engineering.security.configure-cors-and-cross-origin-credentials
+    text: "Our API dynamically echoes req.headers.origin after an exact allowlist lookup while allowing browser cookie credentials—is allowlist-verified echo safe, when do we need Vary: Origin, and why is auth middleware rejecting OPTIONS?"
+  - id: security.unsafe-deserialization-ssti.p1
+    kind: positive
+    expect: backend-engineering.security.prevent-unsafe-deserialization-and-template-injection
+    text: "An admin import runs Python yaml.load and recursive JS object merge without blocking __proto__, while custom receipt templates pass tenant-editable strings straight into Jinja2 render_template_string"
+
+  # === 6. billing/ (3 positives) ===
+  - id: billing.preserve-monetary-precision.p1
+    kind: positive
+    expect: backend-engineering.billing.preserve-numeric-and-monetary-precision
+    text: "Splitting an invoice across three seats with floats loses a cent, sending 64-bit Snowflake IDs as JSON numbers breaks JavaScript equality above 2^53-1, and Decimal arithmetic still drifts without explicit rounding context"
+  - id: billing.account-metered-usage.p1
+    kind: positive
+    expect: backend-engineering.billing.account-for-metered-attempts-and-usage
+    text: "When a paid SMS or GPU inference call fails over to a backup vendor mid-stream, overwriting one attempt row hides the first vendor cost, cumulative usage callbacks double-bill, and mid-month price edits alter unsettled usage"
+  - id: billing.auditable-balances-ledgers.p1
+    kind: positive
+    expect: backend-engineering.billing.design-auditable-balances-and-ledgers
+    text: "Decrementing wallet.credits directly lets parallel API calls overdraft below zero with no audit trail, and even balanced double-entry rows still go negative unless overdraft enforcement and scoped idempotency run atomically"
+
+  # === 7. concurrency/ (6 positives, including hard counterexample) ===
+  - id: concurrency.own-task-lifetimes.p1
+    kind: positive
+    expect: backend-engineering.concurrency.own-task-lifetimes
+    text: "When a worker cancels on error, the upstream producer goroutine hangs forever trying to send onto an unbuffered channel during shutdown, leaving database pools unable to close cleanly"
+  - id: concurrency.justify-locks.p1
+    kind: positive
+    expect: backend-engineering.concurrency.justify-locks-and-gates
+    text: "A global busy boolean stays stuck on error, Redis GET-then-DEL removes another worker's lock instead of conditional compare-and-delete, and is holding a narrow lock across an await always forbidden for a serial token refresh?"
+  - id: concurrency.guard-current-gen-writes.p1
+    kind: positive
+    expect: backend-engineering.concurrency.guard-current-generation-writes
+    text: "Under PostgreSQL REPEATABLE READ, two transactions both lock the same shift parent row with FOR UPDATE without mutating it, then count two on-call doctors and each marks their own child row off-duty—why did write skew still happen?"
+  - id: concurrency.avoid-blocking-async.p1
+    kind: positive
+    expect: backend-engineering.concurrency.avoid-blocking-async-event-loops-and-thread-pools
+    text: "An async FastAPI handler performs synchronous HTTP calls and heavy password hashing directly on the event loop, causing health checks and unrelated requests to stall under load"
+  - id: concurrency.isolate-shared-memory.p1
+    kind: positive
+    expect: backend-engineering.concurrency.isolate-shared-memory-and-request-state
+    text: "Our Go service writes to a package map across goroutines without -race failing in CI, and a Python worker mutates default Authorization headers on a shared httpx.Client leaking tokens across concurrent callers"
+  - id: concurrency.bound-subprocesses.p1
+    kind: positive
+    expect: backend-engineering.concurrency.bound-subprocess-execution-and-io
+    text: "Python Popen invokes a shell string with an untrusted filename, deadlocks on wait() once stdout fills the pipe buffer, and leaves grandchild processes holding pipe FDs open after TimeoutExpired"
+
+  # === 8. distributed/ (9 positives, including hard minimal-diff cases) ===
+  - id: distributed.align-effects-acks.p1
+    kind: positive
+    expect: backend-engineering.distributed.align-effects-and-acknowledgements
+    text: "A Kafka consumer handles messages concurrently and commits past an unfinished record while assuming integer offsets have no gaps, and our outbox writer assumed inserting the outbox row guarantees downstream delivery"
+  - id: distributed.isolate-optional-work.p1
+    kind: positive
+    expect: backend-engineering.distributed.isolate-optional-work
+    text: "After committing an invoice to Postgres, awaiting a best-effort Slack webhook inside Promise.all without a timeout turns a Slack outage into HTTP 500 and causes duplicate client retries"
+  - id: distributed.sync-provider-state.p1
+    kind: positive
+    expect: backend-engineering.distributed.sync-external-provider-state-and-entitlements
+    text: "Two Stripe subscription webhooks arrive milliseconds apart; both handlers call GET /subscriptions/:id concurrently, and the slower earlier GET overwrites our local database with the canceled/older plan state"
+  - id: distributed.reconcile-desired-observed.p1
+    kind: positive
+    expect: backend-engineering.distributed.reconcile-desired-versus-observed-state
+    text: "Our PaaS control plane provisions tenant databases and DNS inline on POST and deletes the local row first on DELETE, leaving orphaned cloud databases on worker crashes and drifting out of order under rapid config edits"
+  - id: distributed.handle-clocks-scheduling.p1
+    kind: positive
+    expect: backend-engineering.distributed.handle-clocks-timezones-and-scheduling
+    text: "Our notification service checks overnight do-not-disturb windows in Europe/Berlin across daylight-saving transitions and midnight rollovers using an injected clock, and needs a crashed worker not to abandon a claimed recurring slot"
+  - id: distributed.manage-long-lived-streams.p1
+    kind: positive
+    expect: backend-engineering.distributed.manage-websockets-sse-and-subscriptions
+    text: "Our WebSocket hub awaits each subscriber write in a shared broadcast loop and loads an initial snapshot from a lagging read replica before subscribing to primary deltas, dropping updates and stalling rooms"
+  - id: distributed.coordinate-workflows.p1
+    kind: positive
+    expect: backend-engineering.distributed.coordinate-workflows-and-compensating-actions
+    text: "Multi-vendor workspace provisioning rolls back inside an in-memory catch block and treats any upstream 404 during cleanup as deleted—even when a wrong-tenant or eventual-consistency 404 means the billable resource still exists"
+  - id: distributed.event-schemas-evolution.p1
+    kind: positive
+    expect: backend-engineering.distributed.design-event-schemas-and-consumer-evolution
+    text: "An inventory projection consumer receives an outbound stock-decrement event before an earlier restock event; because it filters by highest entity sequence number, the older restock gets ignored and stock totals stay permanently wrong"
+  - id: distributed.outbound-webhooks.p1
+    kind: positive
+    expect: backend-engineering.distributed.design-outbound-webhooks-and-event-subscriptions
+    text: "Tenants register webhook URLs to receive signed JSON notifications from our platform; how do we rotate HMAC secrets with zero downtime, stop replay attacks, back off retries, and auto-pause broken receivers?"
+
+  # === 9. resilience/ (5 positives, including hard counterexample) ===
+  - id: resilience.bound-outbound-calls.p1
+    kind: positive
+    expect: backend-engineering.resilience.bound-outbound-calls-and-retries
+    text: "A manual Go retry loop sets req.GetBody assuming retries auto-reset the consumed upload reader, drains multi-megabyte error bodies before closing, and uses http.DefaultClient with no overall deadline"
+  - id: resilience.protect-ingress.p1
+    kind: positive
+    expect: backend-engineering.resilience.protect-ingress-with-limits-and-backpressure
+    text: "An upload route buffers full gzip bytes before checking size limits and cancels an already-accepted durable 202 export job simply because the submitting browser tab closed its HTTP connection"
+  - id: resilience.prevent-retry-storms.p1
+    kind: positive
+    expect: backend-engineering.resilience.prevent-retry-storms-and-cache-stampedes
+    text: "Two stacked 3-retry layers amplify traffic 16x during a blip, our team assumed TTL jitter collapses concurrent misses on one hot key across 10 pods, and Caller 1 disconnecting cancels the shared singleflight fetch"
+  - id: resilience.instrument-telemetry.p1
+    kind: positive
+    expect: backend-engineering.resilience.instrument-logs-metrics-and-traces
+    text: "Middleware puts user_id and raw URLs into Prometheus/Datadog counter labels exploding cardinality, and a Go background emit wraps context.WithoutCancel(ctx) around an HTTP call without re-attaching a timeout"
+  - id: resilience.design-health-probes.p1
+    kind: positive
+    expect: backend-engineering.resilience.design-health-probes-and-startup-readiness
+    text: "Pinging Postgres inside Kubernetes livenessProbe triggers fleet restart loops during a brief DB blip, and closing the HTTP listener immediately on SIGTERM drops requests while EndpointSlice removal runs concurrently"
+
+  # === 10. storage/ (4 positives, including hard P0-03/P0-04/SQLite cases) ===
+  - id: storage.object-storage-large-files.p1
+    kind: positive
+    expect: backend-engineering.storage.design-object-storage-and-large-file-flows
+    text: "A user uploads clean file A via a presigned S3 PUT URL, our scanner marks the key ready, and before the URL expires the client overwrites the same key with malicious file B—how do we bind publication to verified bytes?"
+  - id: storage.contain-untrusted-paths.p1
+    kind: positive
+    expect: backend-engineering.storage.contain-untrusted-paths-and-archives
+    text: "Our Python archive extractor checks Path.is_relative_to on raw paths containing .. and uses openat with O_NOFOLLOW assuming intermediate symlink swaps in a shared mutable directory are blocked—what is still vulnerable?"
+  - id: storage.sqlite-local-concurrency.p1
+    kind: positive
+    expect: backend-engineering.storage.design-sqlite-and-local-database-concurrency
+    text: "A desktop app and a background sync CLI share one local SQLite file; both read settings then save inside transactions and sporadically fail immediately with database is locked even with a 10-second timeout configured"
+  - id: storage.write-files-atomically.p1
+    kind: positive
+    expect: backend-engineering.storage.write-files-atomically-and-durably
+    text: "A local CLI overwrites credentials.json with open('w') and chmods after writing, and assumes atomic rename alone guarantees cross-platform power-loss durability and prevents two concurrent writers from losing updates"
+
+  # === 11. testing/ (1 positive) ===
+  - id: testing.verify-boundaries-races.p1
+    kind: positive
+    expect: backend-engineering.testing.verify-backend-boundaries-races-and-failures
+    text: "Repository unit tests stub out database calls so broken SQL and RLS policies pass CI, while parallel integration tests share a single table and rely on fixed sleep delays that flake under load"
+
+  # === 12. Neighbor discrimination queries (19 neighbors — internal + cross-Pack) ===
+  - id: neighbor.http-cache-vs-app-cache
+    kind: neighbor
+    resembles: backend-engineering.data.design-safe-caches-and-invalidation
+    expect: backend-engineering.ingress.control-shared-caching-and-validators
+    text: "We added max-age=120 headers to a cookie-authenticated profile API behind CloudFront and User B receives User A's JSON response; there is no Redis or in-memory map in our app"
+  - id: neighbor.app-cache-vs-stampede
+    kind: neighbor
+    resembles: backend-engineering.data.design-safe-caches-and-invalidation
+    expect: backend-engineering.resilience.prevent-retry-storms-and-cache-stampedes
+    text: "Our Redis invalidation is fine, but the second our homepage pricing key expires at noon, 800 simultaneous misses hit Postgres at once; how do we coalesce the concurrent rebuild without one disconnect failing everyone?"
+  - id: neighbor.outbound-vs-retry-storm
+    kind: neighbor
+    resembles: backend-engineering.resilience.bound-outbound-calls-and-retries
+    expect: backend-engineering.resilience.prevent-retry-storms-and-cache-stampedes
+    text: "Each individual HTTP client already has a timeout and closes bodies properly, yet during a minor slowdown our gateway retries 3x into checkout which retries 3x into ledger, amplifying load 16x"
+  - id: neighbor.access-vs-tenant-bleed
+    kind: neighbor
+    resembles: backend-engineering.security.enforce-access-across-every-entry-point
+    expect: backend-engineering.security.isolate-multi-tenant-shared-resources
+    text: "Every HTTP endpoint already checks ownership and RLS policies are enabled, yet under PgBouncer transaction pooling one customer sees another customer's rows because SET app.org_id persists on the reused connection"
+  - id: neighbor.access-vs-delegated-identity
+    kind: neighbor
+    resembles: backend-engineering.security.enforce-access-across-every-entry-point
+    expect: backend-engineering.security.propagate-trusted-identity-and-delegated-authority
+    text: "Our single service already checks resource IDs, but now an internal report service receives requests from an API gateway via X-User-Id headers and support staff need audited act-as impersonation across microservices"
+  - id: neighbor.probes-vs-fleet-capacity
+    kind: neighbor
+    resembles: backend-engineering.resilience.design-health-probes-and-startup-readiness
+    expect: backend-engineering.data.budget-database-and-downstream-capacity
+    text: "Our Kubernetes liveness and readiness probes are already configured cleanly, yet rolling deploys plus HPA autoscaling and background workers still exhaust Postgres max_connections and starve live OLTP checkout"
+  - id: neighbor.task-lifetime-vs-event-loop
+    kind: neighbor
+    resembles: backend-engineering.concurrency.own-task-lifetimes
+    expect: backend-engineering.concurrency.avoid-blocking-async-event-loops-and-thread-pools
+    text: "We already join all tasks cleanly on shutdown, but whenever two users trigger a large ZIP export our Node server stops answering /livez and drops WebSocket heartbeats for 15 seconds because zlib.deflateSync runs inline"
+  - id: neighbor.locks-vs-shared-memory
+    kind: neighbor
+    resembles: backend-engineering.concurrency.justify-locks-and-gates
+    expect: backend-engineering.concurrency.isolate-shared-memory-and-request-state
+    text: "We have no explicit mutexes or distributed leases, yet our Go service crashes with concurrent map writes under load and our Python module-level requests.Session leaks cookies between concurrent users"
+  - id: neighbor.write-skew-vs-tx-executor
+    kind: neighbor
+    resembles: backend-engineering.concurrency.guard-current-generation-writes
+    expect: backend-engineering.data.align-transactions-and-write-semantics
+    text: "Our conditional UPDATE predicate is right, yet when the outer Prisma $transaction rolls back after a payment error, rows written by a helper function still committed because the helper used the global prisma client"
+  - id: neighbor.delivery-vs-workflow-saga
+    kind: neighbor
+    resembles: backend-engineering.distributed.align-effects-and-acknowledgements
+    expect: backend-engineering.distributed.coordinate-workflows-and-compensating-actions
+    text: "There is no Kafka or SQS queue here—an onboarding API sequentially calls Stripe, GitHub, and AWS S3, and if step three fails or the container restarts mid-request, our in-memory catch block never cleans up the earlier resources"
+  - id: neighbor.optional-work-vs-delivery
+    kind: neighbor
+    resembles: backend-engineering.distributed.align-effects-and-acknowledgements
+    expect: backend-engineering.distributed.isolate-optional-work
+    text: "Our order database commit already succeeded and we do not need durable retries—we just want a best-effort Discord notification webhook to have a 500ms budget so a slow Discord response never fails checkout"
+  - id: neighbor.ledger-vs-provider-sync
+    kind: neighbor
+    resembles: backend-engineering.billing.design-auditable-balances-and-ledgers
+    expect: backend-engineering.distributed.sync-external-provider-state-and-entitlements
+    text: "We do not track wallet credits or monetary balances; we just need to keep local tenant seat tiers synchronized with Stripe subscriptions and Okta directory changes without out-of-order webhooks or concurrent GETs regressing state"
+  - id: neighbor.file-write-vs-path-escape
+    kind: neighbor
+    resembles: backend-engineering.storage.write-files-atomically-and-durably
+    expect: backend-engineering.storage.contain-untrusted-paths-and-archives
+    text: "Our file writes are already atomic, but users upload tarballs containing ../../etc/cron.d entries and symlinks pointing outside the extraction directory"
+  - id: neighbor.subprocess-vs-untrusted-sandbox
+    kind: neighbor
+    resembles: backend-engineering.concurrency.bound-subprocess-execution-and-io
+    expect: backend-engineering.security.isolate-untrusted-workloads-and-execution-authority
+    text: "We already pass argv arrays without shell=True and drain stdout pipes cleanly, yet running user-submitted Python scripts and LibreOffice conversions inside the API container still exposes IAM roles, DB secrets, and host RAM"
+  - id: neighbor.pagination-vs-bound-queries
+    kind: neighbor
+    resembles: backend-engineering.ingress.design-stable-pagination
+    expect: backend-engineering.data.bound-queries-and-boundary-payloads
+    text: "Our cursor tie-breaker works fine, but the list endpoint joins one-to-many comments before applying LIMIT 20 so pages return only 3 parent posts and serialize 10MB of archived revision bodies"
+  - id: neighbor.cross-pack-calendar-vs-backend-time
+    kind: neighbor
+    resembles: backend-engineering.distributed.handle-clocks-timezones-and-scheduling
+    expect: modern-web-guidance.platform.model-calendar-values
+    text: "How should our web form store a user's birthday (June 14 with no clock time), a floating 07:30 wake-up alarm wherever they travel, and a monthly billing anchor on the 31st?"
+  - id: neighbor.cross-pack-frontend-async-vs-backend-state
+    kind: neighbor
+    resembles: backend-engineering.concurrency.guard-current-generation-writes
+    expect: frontend-engineering.async.preserve-result-ownership
+    text: "In our browser dashboard, switching from Account A to Account B while Account A's balance fetch is still pending lets the slow response for Account A overwrite the displayed balance and clear the loading spinner"
+  - id: neighbor.cross-pack-react-cache-vs-backend-cache
+    kind: neighbor
+    resembles: backend-engineering.data.design-safe-caches-and-invalidation
+    expect: react.server.request-dedup-cache
+    text: "In our Next.js React Server Components tree, Header, Sidebar, and MainContent all call getCurrentUser() during a single SSR render pass; how do we deduplicate those repeated server-component reads per render request using React cache()?"
+  - id: neighbor.cross-pack-cr-premise-vs-backend-cache
+    kind: neighbor
+    resembles: backend-engineering.data.design-safe-caches-and-invalidation
+    expect: code-review.maintainability.weigh-complexity-and-scope
+    text: "Pull request review: a diff adds 180 lines of fingerprinted TTL cache and in-flight deduplication machinery to speed up a pre-check subprocess; how should a reviewer evaluate whether the added complexity is justified in scope?"
