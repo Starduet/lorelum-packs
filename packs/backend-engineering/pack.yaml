@@ -1,6 +1,6 @@
 name: backend-engineering
-version: 0.1.0
-description: Make backend decisions about task lifetimes, concurrency, message delivery, LLM usage, optional work, and state transitions.
+version: 0.2.0
+description: Make cross-language backend decisions across ingress parsing and webhooks, HTTP shared caching and proxy framing, error and pipeline boundaries, pagination and idempotent mutations, transactions and executor propagation, query bounds and dynamic SQL safety, numeric precision, caching and stale-refill races, rolling and local upgrades, access control, SSRF, credentials and signed tokens, ingress and outbound resilience, WebSockets/SSE, metric cardinality and async traces, health probes, atomic files, path containment, subprocesses, clocks and scheduled jobs, task lifetimes, locks, delivery, side effects, state transitions, and LLM usage accounting.
 author:
   name: Lorelum
 license: CC-BY-4.0

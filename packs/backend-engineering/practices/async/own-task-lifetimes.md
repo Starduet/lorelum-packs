@@ -1,29 +1,24 @@
 ---
 id: backend-engineering.async.own-task-lifetimes
-title: Give Every Background Task a Lifetime Owner
+title: Give Every Background Task a Lifetime Owner and Clean Shutdown
 stage: implementation
 severity: warn
 tech_stack: [backend]
-applies_when: starting or detaching backend tasks or changing cancellation, joining, error handling, or shutdown
+applies_when: spawning or detaching background tasks, goroutines, or async workers, or changing task cancellation, joining, unhandled rejection observation, or graceful service shutdown
 anti_patterns:
   - id: backend-engineering.async.unowned-work
     name: Start work without an owner after the caller exits
-    description: Work keeps using resources or fails after its caller exits without anyone responsible for observing, stopping, or joining it.
+    description: Background work keeps using closed dependencies, blocks forever on unread channels, leaks silently, or fails unhandled after its caller exits because no owner observes, cancels, or joins it.
     severity: warn
 ---
 
-## Decision
+**Decision:** Assign every background task a concrete lifetime owner (request, job record, supervisor, or process), defining when it stops, who observes its errors, and who joins it before shared pools/files close on shutdown.
+- **Cancellation signals do not prove exit—check blocking sites & shutdown order:** Inspect blocked I/O, retries, and **channel sends** (`ch <- item` without `select` on `ctx.Done()` hangs shutdown forever if the consumer exits early). Shut down in order: stop admitting work -> drain/cancel in-flight tasks under a deadline -> join workers -> close DB pools/handles last (never report clean drain if deadline expired with live workers).
+- **Runtime cancellation & error traps:**
+  - **Python `asyncio`:** Loop keeps only weak refs—store strong refs and observe exceptions; `TaskGroup` awaits children and cancels siblings on non-`CancelledError` failures (do not swallow `CancelledError`); `asyncio.shield` shields the inner task while caller still gets `CancelledError` and must not close shared resources.
+  - **Node / Go:** `void refresh()` drops promise rejections (attach error handling/supervisor). Go `CancelFunc` only closes `ctx.Done()` without waiting—select on `ctx.Done()` in loops/channels and join goroutines (`WaitGroup`/`errgroup`) before closing pools.
+  - **Rust `tokio`:** Dropping an unspawned future stops polling at `.await`; `tokio::spawn` detaches work if `JoinHandle` is dropped; `abort()` cancels only at the next runtime yield (running `spawn_blocking` cannot be aborted mid-run). `JoinSet` surfaces cancellation/panics via `JoinError` (still check inner `Result::Err`), while `TaskTracker::wait()` joins without returning errors.
 
-Name the owner before starting the task: the request, a job, a supervisor, or the process. Decide whether the task stops or continues when that owner finishes, fails, or receives cancellation. If the task must continue, transfer ownership explicitly. Identify who observes errors and who waits for the task to finish before its dependencies close.
+**Limits:** In-process ownership does not provide crash durability (`SIGKILL`/OOM) or stale-write protection. In review, check whether the called helper or framework supervisor already observes errors and joins tasks before flagging.
 
-## Follow cancellation through shutdown
-
-A cancellation request is not proof that work has stopped. Check the paths through blocked I/O, loops, and cleanup, including how the owner observes completion. On shutdown, stop admitting work, then drain or request cancellation according to policy, join workers, and close dependencies they still use only after they have stopped. Define what happens if the shutdown deadline expires; do not report a clean drain while workers remain active.
-
-- In Python `asyncio`, retain a strong reference to detached tasks until completion and observe their results; the event loop keeps weak references. Python 3.11+ `TaskGroup` awaits its tasks on exit and cancels siblings on a non-cancellation failure. `shield` prevents caller cancellation from propagating through that await to the inner task, but the caller still gets `CancelledError` and the inner task can still be cancelled directly. Arrange cleanup or hand ownership to a supervisor.
-- In JavaScript, `void refresh()` does not observe a rejected promise. Attach a rejection handler that handles the failure, or submit the work to a supervisor that observes the result. Check the host's unhandled-rejection policy rather than assuming a request error handler will catch it.
-- In Go, a `context.CancelFunc` signals cancellation and does not wait for work to stop. Pass the context to operations that honor it, check cancellation in loops and blocking paths, and join goroutines separately.
-
-## Example and limits
-
-A request shields a worker using its connection and then closes the connection on cancellation. If the worker must stop before cleanup, cancel and join it before closing the connection. A job intended to continue can instead run under a supervisor with its own resources, error handling, and shutdown policy. Neither arrangement makes the task durable across process loss or authorizes it to write stale results.
+**Example:** A Go producer sends to an unbuffered channel without `select` on `ctx.Done()`; when the consumer exits early and cancels, `wg.Wait()` hangs shutdown. Selecting on `ctx.Done()` and joining before closing the DB pool prevents leaks and use-after-close crashes.

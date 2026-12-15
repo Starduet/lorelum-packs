@@ -4,26 +4,19 @@ title: Navigate Backend Changes During Review
 stage: review
 severity: info
 tech_stack: [code-review]
-applies_when: a review involves backend request handling, persistent state, background tasks, messaging, or external service calls
+applies_when: a review involves backend request handling, persistent state, concurrency, background tasks, messaging, CLI daemons, or external service calls
 anti_patterns:
   - id: code-review.navigation.backend-as-checklist
     name: Treat backend mechanisms as defects
-    description: Report concurrency or asynchronous work without establishing the actual contract and effect.
+    description: Report concurrency, retries, or asynchronous work without establishing the actual contract, existing protections, and observable effect.
     severity: warn
 ---
 
-When changes affect backend behavior, understand the primary operation and its consumers first. Follow mechanisms affected by the change; unchanged code matters when it changes the outcome. Select relevant topics rather than checking every item.
+**Trace the primary operation, callers, and failure contract first.** Group the diff by behavior, follow unchanged code that controls the outcome, and pick only matching lenses:
+- **Premise check on optimization/caching layers:** If the diff adds substantial caching, dedup state machines, or retry/sync layers to optimize or work around an existing step, check first whether that underlying step can be removed directly (`code-review.maintainability.weigh-complexity-and-scope`).
+- **Admission, execution, and release:** Trace locks, busy flags, semaphores, queue gates, and SQL row locks across success, early return, error, timeout, cancellation, and shutdown. When locking or admission changes, run `lore query` naming the shared invariant, competing callers, and release/transaction scope.
+- **State writes and invariants:** Check the final atomic write predicate (an earlier read before `await` does not guard a later write). When concurrent updates, retries, or recreated records can overwrite newer/terminal state, run `lore query` describing competing writers and write predicates.
+- **Retries, delivery, and recovery:** Place a crash or lost response between every pair of steps (DB commit, external call, publish, ack/offset, dedupe mark). When commit/ack ordering or replay changes, run `lore query` describing the crash window and broker/API guarantee.
+- **Main work, side products, and task lifetimes:** Check whether each side product must finish before returning, survive crashes, or run best effort; verify task owners, error observers, and shutdown joins before closing shared pools. When optional work sits on a response path, LLM usage spans retries/streams, or shutdown changes, run `lore query` describing the runtime mechanism.
 
-Group the changed code by behavior, not file. A single diff can change several paths; do not let the first plausible concern stand in for the others. Once you see a changed boundary but have not judged it, state the engineering question using the affected operation, the changed mechanism, and what you need to determine. Query for that question without a review-stage filter. Read candidates that help answer the question and check their applicability against the code; a matching term alone is not enough.
-
-**Admission, execution, and release.** Trace who can start or continue, when ownership or capacity changes hands, and what releases it on ordinary and exceptional paths. Admission and execution are different boundaries. A field that controls progress matters even when the code has no explicit lock.
-
-**State writes.** Trace the final write predicate and the state or identity it expects. Checking whether a mutation can become stale does not tell you whether an otherwise valid caller can still proceed.
-
-**Retries and recovery.** Trace operation identity, repeatable effects, and existing deduplication or recovery. The absence of a field named idempotency key does not prove missing protection.
-
-**Main work and side products.** Follow the consumer, completion responsibility, delay, and failure of each result. Check the project contract before deciding whether a side effect can be dropped, must survive failure, or must complete before the caller proceeds.
-
-**Persistent state and external work.** Trace writes, external calls, events, and acknowledgements across intermediate failure or process exit. Check actual transaction boundaries, atomic updates, and recovery; absence of one transaction is not alone a defect.
-
-**Lifecycle.** When work moves to a background task or cancellation, timeout, or shutdown changes, identify who owns the task and observes completion or failure. Background execution is not itself durable.
+**Adjacent checks & query discipline:** Fetch `code-review.async.*`, `security.*`, `contracts.*`, or `correctness.*` only on a concrete risk signal. Phrase `lore query` around the mechanism and decision (not "code review"), skip weak hits, read applicable hits in full (`lore get <id>` without `head`/truncation), and verify against actual code.

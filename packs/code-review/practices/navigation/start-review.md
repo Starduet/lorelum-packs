@@ -10,27 +10,33 @@ anti_patterns:
     name: Block on a mechanism without establishing its impact
     description: Request changes because a mechanism can fail in principle without showing how it affects a supported use or violates an agreed contract.
     severity: warn
+  - id: code-review.navigation.downgrade-proven-regression
+    name: Downgrade a proven non-crashing regression
+    description: Label a statically proven contract break, silent wrong result, overwritten diagnostic, or missing access check as non-blocking merely because it does not crash or could not be run locally.
+    severity: warn
 ---
 
-Start with the requested review scope, the result users or callers need, and the current contract. Inspect the diff to identify which behaviors changed and use the routes below to decide what to trace. You do not need a suspected defect to start. On re-review, verify the requested fixes against the current diff and check the paths they affected.
+**Start with behavior, premise, and real callers.** Group the diff by changed behavior (not file order) and trace real callers, config, and tests before judging. When a PR adds substantial caching, state machinery, retries, or new layers to optimize or work around an existing step, check first whether that underlying step can be removed directly instead of only tuning the workaround. On re-review, verify each fix against every affected path.
 
-For each new state field, gate, or safeguard that matters to the change, ask what reachable failure it prevents, whether an existing guarantee already covers it, and what it costs on the normal or recovery path. Prefer removing a redundant addition when the simpler path still meets the contract and acceptance criteria. Keep protections that cover a real gap.
+**Classify by supported action (read-only evidence bar):** Static code + contract proof is enough to block without running tests; list unverified runtime assumptions as open questions—never block on speculation.
+- **Fix in this PR (blocking):** Breaks an agreed outcome, security/tenant boundary, data integrity, compatibility, or contract on a reachable path—including non-crashing silent breaks (wrong result, lost/overwritten diagnostic, dropped input, partial state, dropped regression coverage, or heavy machinery masking a removable step).
+- **Non-blocking suggestion:** Concrete in-scope improvement when current code still meets its contract.
+- **Separate follow-up:** Substantiated pre-existing or out-of-scope defect (including untouched optional-auth/local-dev defaults). Never hold a focused fix hostage to legacy debt unless this PR worsens or relies on it.
+- **Do not report:** Unverified suspicions, pure style preferences, artificial limits outside supported workloads, or filler nits on a clean PR.
 
-Before reporting a finding, identify the trigger, changed code, applicable contract, existing protection, and observable consequence. Classify it by the action the evidence supports.
+**Plain-language feedback:** Lead with what breaks and for whom, exact location, trigger path, and smallest fix. Deduplicate root causes, stay peer-to-peer, and note verification limits separately.
 
-- **Fix in this PR** if the change breaks an agreed outcome or introduces a material, reachable regression. Silently dropping supported input and reporting success breaks that contract even if the common case works.
-- **Non-blocking suggestion** for an improvement within scope with a concrete benefit when the current change still meets its contract.
-- **Separate follow-up** for a substantiated independent problem outside this change. Report urgent independent problems separately through the appropriate channel.
-- **Do not report** a suspicion without relevant evidence or a preference without a consequence. Being able to hit a capacity limit with deliberately oversized input is insufficient to block unless supported workloads or the documented failure behavior are affected. State material limits on what you could verify separately from findings.
+**Select 1–3 `code-review` Practices sparingly (never sweep every category).** `lore get` accepts **one ID per call** (for two, run `lore get <id1>; lore get <id2>`); **read each Practice in full—never pipe `lore get` to `head`, truncate it, or mix it with file dumps:**
+- *Domain nav (at most 1; skip for narrow diffs):* `code-review.navigation.backend` (handlers, persistence, concurrency, jobs, messaging, external calls) | `code-review.navigation.ui` (UI state, interactions, async data, rendering).
+- *Targeted checks (0–2 on concrete signals):*
+  - `code-review.maintainability.weigh-complexity-and-scope` — new caching/state machinery/layers optimizing or working around an existing step, redundant safeguards, duplicated state, or narrow fixes in messy legacy code.
+  - `code-review.correctness.check-control-flow-and-fallbacks` — branches/fallbacks/exits risking overwritten outcomes, swallowed errors, or partial state.
+  - `code-review.testing.check-test-changes` — changed, removed, skipped, or mocked tests risking false-green CI.
+  - `code-review.contracts.check-compatibility-and-migrations` — changed public APIs, CLI/config defaults, wire formats, or schemas.
+  - `code-review.security.check-auth-and-tenant-boundaries` — new/exposed protected paths, changed auth/permissions, or tenant scoping.
+  - `code-review.async.choose-when-work-finishes` — work newly awaited, detached, or moved across a commit/response boundary.
+  - `code-review.logging.check-log-changes` — changed logging, redaction, audit events, or log middleware order.
 
-Read only the follow-up guidance that matches the diff. Use `lore get` with the exact ID.
+**Query domain Packs selectively (at most 1–2 `lore query` calls per PR).** Before finalizing a blocking finding or approval turning on concurrency/locks, async lifecycle/delivery crash windows, stale state or UI races, optional side effects, framework/web semantics, or a disputed safeguard/layer, run one targeted `lore query` naming the mechanism and decision (not "code review")—even when familiar. Skip weak/off-stack hits; read applicable hits in full via `lore get` and verify against repo code. Skip `lore query` for straightforward diffs.
 
-- `code-review.navigation.backend` for changed request handling, persistence, background jobs, messaging, or service calls.
-- `code-review.navigation.ui` for changed interaction, interface state, or rendering in web, desktop, or terminal UIs.
-- `code-review.async.choose-when-work-finishes` when a change moves work across a completion boundary.
-- `code-review.logging.check-log-changes` when logging changes affect diagnosis or behavior.
-- `code-review.testing.check-test-changes` when tests, mocks, or assertions change and failures must still be detected.
-
-For a specific engineering question whose Practice is unknown, use `lore query` once you have the relevant evidence. If `agentic-coding` is available, use `lore get agentic-coding.planning.organize-work-around-the-solution` for a deeper design and delivery tradeoff, `lore get agentic-coding.implementation.justify-added-checks` for a disputed safeguard, or `lore get agentic-coding.review.validate-findings-before-action` for a disputed finding. Continue with this Practice and repository evidence if optional guidance is unavailable.
-
-For snapshot-bound evidence, review handoff, or the Pack's optional helper, see the [review workflow](resource:references/review-workflow.md).
+For snapshot-bound evidence or handoff details, see [review workflow](resource:references/review-workflow.md).

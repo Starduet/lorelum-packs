@@ -1,27 +1,22 @@
 ---
 id: backend-engineering.side-effects.isolate-optional-work
-title: Isolate Optional Work from the Primary Result
+title: Isolate Optional Side Effects from the Primary Result
 stage: design
 severity: warn
 tech_stack: [backend]
-applies_when: a backend response depends on notifications, analytics, logging, cache work, or other ancillary operations
+applies_when: a primary backend operation or committed transaction triggers optional or best-effort side effects (notifications, webhooks, emails, enrichment, analytics, telemetry, cache warming) whose failure, timeout, or concurrency combinator could fail or stall the primary result
 anti_patterns:
   - id: backend-engineering.side-effects.failure-controls-primary-result
     name: Make committed work look failed after an optional operation
-    description: An ancillary exception or delay turns a completed primary operation into a failure or timeout and may induce a duplicate submission.
+    description: An exception, timeout, or full queue in best-effort side-effect work turns a completed primary operation into a failure or hang and induces duplicate retries.
     severity: warn
 ---
 
-## Decision
+**Decision:** Confirm ancillary work is truly **best effort** (never demoting required audit, auth, billing, or consistency writes), then isolate it after primary commit so its exceptions, latency, or full queues cannot fail or stall the primary response.
+- **Isolate both exceptions and latency:** Catching throws does not stop a hanging webhook or notification client from timing out a committed order and triggering duplicate caller retries—give inline best-effort work a strict bounded share of the request deadline with cancellation on expiry.
+- **Watch all-or-nothing concurrency combinators:** Joining primary and optional work leaks failures across them—JS `Promise.all` rejects without cancelling sibling promises (primary commit may still finish after returning an error); Python `asyncio.TaskGroup` cancels siblings on non-`CancelledError` failures; Go `errgroup.WithContext` cancels its derived context on first error (and on `Wait()` return). Run optional work with isolated error capture and its own budget.
+- **Check queue overflow & crash durability:** On bounded queues/exporters/network sinks, inspect full-buffer behavior (block/drop/throw) and pick bounded non-blocking behavior for best-effort paths. In-process detached tasks are not durable across crashes—if a side effect must happen eventually, use durable delivery rather than fire-and-forget.
 
-Locate the primary commit and classify the ancillary work by its contract. It may be best effort, required eventually, or required before reporting success. Do not classify audit, authorization, billing, or a cache update needed for consistency as optional merely because it runs outside the primary function.
+**Limits:** Optional work with an already-verified tight deadline, non-blocking bounded queue, and isolated error capture needs no extra broker; standard non-blocking local log calls or in-memory counters need no ad-hoc `try/catch` wrappers.
 
-## Isolate failure and waiting separately
-
-Once the primary operation has committed, a best-effort failure should not become a failed primary response. Catching an exception handles rejection, not an operation that never returns. Give inline optional work a bounded share of the request deadline and define what happens to work still running after that budget. In JavaScript, `Promise.all` rejects when a member rejects without automatically cancelling the other work. The primary operation may already have committed or may still commit after the response fails.
-
-Check what the configured exporter or full queue does: block, drop, or return an error. Define the overload behavior rather than assuming an enqueue or log call is cheap or non-throwing. An in-process framework background task is not by itself a durable handoff; check what survives worker shutdown, crash, or restart. Work that must happen eventually needs a reliable handoff with a recovery path, not just detachment. If acceptance depends on that handoff, arrange for it to be durable before reporting success and avoid a gap between the primary commit and recording the obligation.
-
-## Example
-
-An endpoint commits an order, awaits best-effort analytics, and returns an error when analytics rejects. Retrying the apparent failure can submit the order twice. Returning the committed result through a bounded, non-throwing best-effort path fixes that failure mode. If the secondary write is a required audit record, use the audit contract to choose between synchronous completion and durable handoff instead of discarding it.
+**Example:** An order endpoint commits DB state, then awaits a best-effort webhook with no timeout; a webhook stall returns `500` and the client retries, placing a duplicate order. Returning the committed order through a bounded, non-throwing best-effort path prevents the duplicate.

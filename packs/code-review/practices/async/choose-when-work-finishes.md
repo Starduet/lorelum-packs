@@ -4,16 +4,16 @@ title: Check What Must Finish Before the Main Task Returns
 stage: review
 severity: warn
 tech_stack: [code-review]
-applies_when: a diff awaits, serializes, detaches, or moves work to the background, or changes the order of completion, commit, or response
+applies_when: reviewing a diff that awaits, serializes, detaches, or moves work to the background, or changes the order of completion, commit, or response
 anti_patterns:
   - id: code-review.async.wrong-completion-boundary
     name: Work crosses the wrong completion boundary
-    description: Required results arrive too late or unrelated work blocks a completed task.
+    description: Required results arrive too late or are lost after detachment, or unrelated work blocks a completed task.
     severity: warn
 ---
 
-Follow the main result and each side product to its consumer. Which must exist before the caller can continue, and which can finish later? Check the actual contract, not whether the code happens to use `await`.
+**Decision:** Trace the primary result and every side product to its consumer: which must finish before returning, which must complete eventually with durable recovery, and which is strictly best effort? Judge by contract, not merely whether `await` appears.
+- **Report concrete boundary breaks:** Flag required work whose result can be lost on process exit, tied to the wrong operation, or read too early—and flag best-effort work that stalls or fails an already-completed primary operation when separation is permitted.
+- **Verify existing guarantees first:** Check joins, task ownership, deadlines, error handling, cancellation, and durable handoff/reconciliation before flagging. Detaching an in-process task is not durable across crash; logs and usage records are not automatically optional.
 
-Report a concrete case where required work or its result can be lost, associated with the wrong operation, or read too early; also report optional work that delays or fails an already-completed task when the contract permits separation. A task may run concurrently and be joined only where its result is needed.
-
-Before reporting, check existing joins, ownership, error handling, cancellation, and durable handoff or reconciliation. A background task is not itself durable; neither logs nor usage records are automatically optional.
+**Limits:** Concurrent tasks joined before their results are needed are valid. When the verdict hinges on optional side-effect isolation or shutdown draining, run `lore query` naming the runtime mechanism and contract before deciding.

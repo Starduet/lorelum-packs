@@ -1,31 +1,22 @@
 ---
 id: backend-engineering.delivery.align-effects-and-acknowledgements
-title: Align Durable Effects and Message Acknowledgements
+title: Align Durable Effects, Retries, and Message Acknowledgements
 stage: design
 severity: warn
 tech_stack: [backend]
-applies_when: changing a business commit, external effect, publish, acknowledgement, offset commit, inbox, outbox, or deduplication rule
+applies_when: designing or modifying message queues, event consumers, background job workers, outbox/inbox tables, webhook delivery retries, broker acknowledgements or offset commits, or effect deduplication
 anti_patterns:
   - id: backend-engineering.delivery.partial-success-window
     name: Leave a crash window between delivery and the effect
-    description: A retry loses required work or repeats an effect because acknowledgement and durable state advance independently without recovery.
+    description: A crash or retry loses required work, repeats a non-idempotent external effect, advances an offset past unfinished records, or loops forever on a poison message.
     severity: warn
 ---
 
-## Decision
+**Decision:** Define whether loss or duplicate execution is acceptable, place a crash/lost response between every pair of steps (DB commit, external call, publish, ack/offset, outbox/inbox mark), and enforce business-scoped deduplication atomically at the write boundary.
+- **Ack order & transactional outbox/inbox:** Acking before local commit loses work on crash; committing before acking can replay. An inbox dedupe row in the same tx makes local DB replays safe; an outbox row in the same tx guarantees durable event emission—but relays can still double-publish if crashing before marking sent, so consumers must deduplicate on a business key.
+- **External effects need downstream idempotency AND recovery:** Marking a local inbox *before* an external API call drops work on crash; marking *after* repeats completed calls on timeout. Pass a stable business idempotency key downstream (check its retention window) **and** maintain retry/reconciliation for ambiguous timeouts.
+- **Broker progress & poison messages:** **Kafka:** track a **per-partition contiguous commit frontier** so async out-of-order completion of record 12 never commits past unfinished record 10, and guard against evicted workers after rebalance. **SQS:** un-deleted messages past visibility timeout **can become visible and be received again** (Standard queues can duplicate even within visibility). Never `nack` permanently malformed poison messages forever—cap attempts and route to DLQ, failed-state record, or documented discard.
 
-Define the business operation that must survive retry, and whether loss or repetition is acceptable. A delivery ID is useful only if it identifies the intended effect across retries. Scope the deduplication key to that effect (including tenant or destination where needed), enforce uniqueness at the write boundary, and keep the record for the supported retry and replay window.
+**Limits:** Loss-tolerant signals, naturally idempotent overwrites, and paths already covered by transactional inbox/outbox, verified external idempotency, or reconciliation need no extra outbox table or dedicated DLQ broker.
 
-## Put a crash between each pair of steps
-
-Trace database commit, external effect, publish, ack or offset commit, and inbox marking in their actual order. At each boundary, ask what survives, what will be retried, and what proves earlier success. Include lost responses: the external system or broker may have accepted the request even if the caller saw a timeout.
-
-- Ack before the required commit can lose work; commit before ack can replay it. An inbox record and database effect in one transaction can make replay safe for that database effect.
-- Write the outbox record in the same transaction as the business state when an accepted state change must produce an event. The relay can still publish twice if it crashes after publishing but before marking the row sent; give consumers a stable key or another way to tolerate the replay.
-- Marking a local inbox before calling an external API can suppress work that never happened. Marking it after the call can repeat a completed action. Use the external API's actual idempotency contract, or design to reconcile ambiguous outcomes; a local marker alone does not make the external effect exactly once.
-
-For Kafka, inspect the actual client and broker versions, auto/manual commit settings, `poll` and batching behavior, and what happens to in-flight work on rebalance. An offset must not get ahead of required effects for earlier records in its partition; consumed position is not proof of completion. For Amazon SQS, check queue type and the actual interval from receive to delete. Work can outlast visibility and be delivered again. Standard queues can duplicate even within visibility; extensions can help with long work but cannot replace idempotency.
-
-## Example and limits
-
-An order commits but the process dies before publishing the fulfillment event. If fulfillment is required and no recovery path discovers the order, use a transactional outbox or another recovery mechanism that closes that window. Verify replay after publish as well. Loss-tolerant signals, duplicate-tolerant effects, and paths with existing transactional protection, external idempotency, or reconciliation do not automatically need an outbox. Judge severity by what is actually lost or repeated.
+**Example:** An order commits with an outbox row, crashes before publish, and the relay later publishes; the consumer's payment API call times out after charging the card. Atomic outbox + relay recovery + stable order-scoped downstream idempotency/reconciliation covers the full crash timeline.
