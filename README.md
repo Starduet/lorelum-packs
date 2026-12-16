@@ -5,7 +5,7 @@ This repository is the official public catalog for installable Lorelum Knowledge
 ## Catalog
 
 - [`plain-language@0.1.0`](./packs/plain-language/README.md) — two Practices for explaining engineering work and summarizing the evidence a reader needs to act.
-- [`code-review@0.1.1`](./packs/code-review/README.md) — six Practices. Start a review of existing changes with `lore get code-review.navigation.start-review`, then select follow-up guidance from the diff.
+- [`code-review`](./packs/code-review/README.md) — six review Practices in the `0.1.1` release. The `0.2.0` candidate expands coverage to ten Practices (adding access/tenant boundaries, contract compatibility, control-flow/fallback regressions, and maintainability/scope proportionality), sharpens read-only severity calibration, and adds cross-Pack `lore query` cues.
 - [`backend-engineering@0.1.0`](./packs/backend-engineering/README.md) — six Practices for task lifetimes, concurrency, delivery, LLM usage, side effects, and state writes.
 - [`frontend-engineering@0.1.0`](./packs/frontend-engineering/README.md) — two framework-independent Practices for asynchronous result ownership and interaction cost.
 - [`modern-web-guidance@0.1.0`](./packs/modern-web-guidance/README.md) — 14 Practices distilled from the upstream Modern Web Guidance guides.

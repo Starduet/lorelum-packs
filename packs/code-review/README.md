@@ -1,10 +1,10 @@
 # Code Review
 
-`code-review@0.1.1` contains six Practices covering the review entry point, backend and UI navigation, task completion boundaries, changed tests, and logging. Findings require reachable scenarios, relevant contracts, and concrete consequences.
+`code-review@0.2.0` (unreleased candidate; `0.1.1` remains the latest official Registry release) contains ten Practices covering the review entry point, backend and UI navigation, auth and tenant boundaries, contract compatibility and migrations, control-flow and fallback regressions, maintainability and scope proportionality, task completion boundaries, changed tests, and logging. Findings require reachable scenarios, relevant contracts, and concrete consequences.
 
 ## Review entry point
 
-The installed Catalog points to `lore get code-review.navigation.start-review` whenever the task is to assess existing code changes: a first review, a focused review, or a re-review. Read it before searching for guidance on specific issues. It tells you what evidence to trace, which findings should block, and which follow-up Practice fits the diff. For PR wording alone, use writing guidance; when asked for both, use the review entry for the code assessment.
+The installed Catalog points to `lore get code-review.navigation.start-review` (in its own command, not combined with file dumps or diffs) whenever the task is to assess existing code changes: a first review, a focused review, or a re-review. Read it before searching for guidance on specific issues. It sets the read-only evidence bar, calibrates blocking versus non-blocking severity (including non-crashing silent failures and pre-existing debt/optional-auth boundaries), describes plain-language collaborative reporting, guides selective fetching of only the 1–3 follow-up `code-review` Practices where real risk sits (one ID per `lore get`, at most two separated by `;` in a clean shell call, never mixed with file dumps), and cues targeted `lore query` calls into installed domain Packs. For PR wording alone, use writing guidance; when asked for both, use the review entry for the code assessment.
 
 When delegating, pass the requested review scope and the entry ID or the applicable guidance. The [workflow](resource:references/review-workflow.md) covers scope, repository evidence, and reviewer dispatch.
 
@@ -12,7 +12,7 @@ For an explicit request to consult domain guidance, the [delivery helper](resour
 
 ## Use
 
-Install `0.1.1` from the official Registry. The entry and its five follow-up Practices work with `code-review` alone. Add either companion to the same Store when its domain is relevant:
+To install the latest published Registry release (`0.1.1`) alongside optional companion Packs:
 
 ```sh
 lore pack install code-review@0.1.1
@@ -20,10 +20,14 @@ lore pack install backend-engineering@0.1.0
 lore pack install frontend-engineering@0.1.0
 ```
 
-If `code-review@0.1.0` is already installed from the official Registry, upgrade with `lore pack update code-review`.
+For local testing of this unreleased `0.2.0` candidate, install it into an isolated Lorelum Store:
 
-For isolated evaluation, use the same explicit `--store-root` on each command. For React-specific guidance, optionally install `react-web-craft@0.1.1` into that Store.
+```sh
+lore pack install --path ./packs/code-review --store-root <isolated-store>
+```
 
-Use navigation to identify distinct changed behavior paths, then query for the domain decisions that need guidance using the observed mechanism, without a review-stage filter. Check each match against the repository's actual contracts. Adding a domain Practice does not require editing CR navigation.
+All ten Practices work with `code-review` alone. Add companion Packs to the same Store when their domain is relevant (for example, `backend-engineering`, `frontend-engineering`, `react-web-craft`, `modern-web-guidance`, `agentic-coding`, and `plain-language`).
 
-[Sources](./SOURCES.md) records the references used to write the Practices.
+Use navigation and focused review Practices to trace distinct changed behavior paths, then run `lore query` phrased around the observed mechanism and engineering decision (not "code review") when a non-trivial runtime, framework, or design mechanism needs deeper domain guidance. Fetch relevant hits one `lore get` per command and verify each against the repository's actual contracts. Adding a domain Practice does not require editing CR navigation.
+
+[Sources](./SOURCES.md) records the references and synthesis boundaries used to write the Practices.
