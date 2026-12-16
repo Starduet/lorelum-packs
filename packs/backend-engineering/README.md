@@ -1,22 +1,22 @@
 # Backend Engineering
 
-`backend-engineering@0.2.0` (unreleased candidate; `0.1.0` remains the latest official Registry release) covers design, implementation, and review decisions across **68** cross-language backend Practices organized into **11 domains** using a **two-tier structure**:
+`backend-engineering@0.2.0` covers design, implementation, and review decisions across **68** cross-language backend Practices organized into **11 domains** using a **two-tier structure**:
 
 - **55 Universal Core Decisions**: broad, high-reuse engineering and architectural choices spanning topology, domain invariants and concurrent edits, API/HTTP/proxy contracts, storage/capacity/recovery, authorization/delegation/sandboxing, billing, concurrency, distributed workflows and control-plane reconciliation, resilience, SQLite/object/path safety, and backend verification (prose opens with `**Decision:**`).
 - **13 Compact Pitfall Micro-Reminders** *(labeled `[Micro]` in this README catalog index; prose opens with `**Reminder:**`—no extra frontmatter tag is added on `alpha.8`)*: ultra-short, high-signal guardrails for narrow, high-impact code traps—designed for zero truncation and graded for future deterministic trigger compatibility (see [Trigger Readiness](references/TRIGGER-READINESS.md)).
 
 ## Use
 
-To install the latest published Registry release (`0.1.0`):
+To install `backend-engineering@0.2.0` from the official Registry:
 
 ```sh
-lore pack install backend-engineering@0.1.0
+lore pack install backend-engineering@0.2.0
 ```
 
-For local testing of this unreleased `0.2.0` candidate, install it into an isolated Lorelum Store:
+To upgrade an existing installation from `0.1.0`:
 
 ```sh
-lore pack install --path ./packs/backend-engineering --store-root <isolated-store>
+lore pack update backend-engineering
 ```
 
 Query using the actual operation, mechanism, shared resource, and uncertainty, then read an applicable result in full with `lore get <practice-id>`.

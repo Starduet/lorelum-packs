@@ -1,6 +1,6 @@
 # Code Review
 
-`code-review@0.2.0` (unreleased candidate; `0.1.1` remains the latest official Registry release) contains ten Practices covering the review entry point, backend and UI navigation, auth and tenant boundaries, contract compatibility and migrations, control-flow and fallback regressions, maintainability and scope proportionality, task completion boundaries, changed tests, and logging. Findings require reachable scenarios, relevant contracts, and concrete consequences.
+`code-review@0.2.0` contains ten Practices covering the review entry point, backend and UI navigation, auth and tenant boundaries, contract compatibility and migrations, control-flow and fallback regressions, maintainability and scope proportionality, task completion boundaries, changed tests, and logging. Findings require reachable scenarios, relevant contracts, and concrete consequences.
 
 ## Review entry point
 
@@ -12,18 +12,18 @@ For an explicit request to consult domain guidance, the [delivery helper](resour
 
 ## Use
 
-To install the latest published Registry release (`0.1.1`) alongside optional companion Packs:
+To install `code-review@0.2.0` from the official Registry alongside optional companion Packs:
 
 ```sh
-lore pack install code-review@0.1.1
-lore pack install backend-engineering@0.1.0
+lore pack install code-review@0.2.0
+lore pack install backend-engineering@0.2.0
 lore pack install frontend-engineering@0.1.0
 ```
 
-For local testing of this unreleased `0.2.0` candidate, install it into an isolated Lorelum Store:
+To upgrade an existing installation from `0.1.1`:
 
 ```sh
-lore pack install --path ./packs/code-review --store-root <isolated-store>
+lore pack update code-review
 ```
 
 All ten Practices work with `code-review` alone. Add companion Packs to the same Store when their domain is relevant (for example, `backend-engineering`, `frontend-engineering`, `react-web-craft`, `modern-web-guidance`, `agentic-coding`, and `plain-language`).
