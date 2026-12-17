@@ -1,6 +1,6 @@
 name: code-review
-version: 0.2.0
-description: "Start any review of existing code changes by running `lore get code-review.navigation.start-review` in its own command (do not combine with file dumps or diffs), before searching for guidance on specific problems. The Pack helps assess changes in repository context across correctness, contracts, access boundaries, maintainability, tests, and domain navigation, with optional Practice delivery. PR wording alone is not a code review."
+version: 0.2.1
+description: "Start any review of existing code changes by running `lore get code-review.navigation.start-review` in its own command (do not combine with file dumps or diffs), before searching for guidance on specific problems. The Pack helps assess changes in repository context across correctness, contracts, access boundaries, maintainability, tests, and domain or large/mixed PR navigation, with optional Practice delivery. PR wording alone is not a code review."
 author:
   name: Lorelum
 license: CC-BY-4.0
