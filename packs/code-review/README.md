@@ -1,6 +1,6 @@
 # Code Review
 
-`code-review@0.2.2` (unreleased candidate; `0.2.1` remains the latest official Registry release) contains twelve Practices covering the review entry point, backend/UI and large/mixed PR navigation, auth and tenant boundaries, contract compatibility and migrations (including additive-looking wire/enum/serialization breaks and strict external-consumer decoders), resource bounds/external calls/cache boundaries, control-flow and boundary-value regressions, maintainability and scope proportionality, task completion boundaries, changed tests, and logging. Findings require reachable scenarios, relevant contracts, and concrete consequences.
+`code-review@0.2.2` contains twelve Practices covering the review entry point, backend/UI and large/mixed PR navigation, auth and tenant boundaries, contract compatibility and migrations (including additive-looking wire/enum/serialization breaks and strict external-consumer decoders), resource bounds/external calls/cache boundaries, control-flow and boundary-value regressions, maintainability and scope proportionality, task completion boundaries, changed tests, and logging. Findings require reachable scenarios, relevant contracts, and concrete consequences.
 
 ## Review entry point
 
@@ -12,24 +12,18 @@ For an explicit request to consult domain guidance, the [delivery helper](resour
 
 ## Use
 
-To install `code-review@0.2.1` from the official Registry alongside optional companion Packs:
+To install `code-review@0.2.2` from the official Registry alongside optional companion Packs:
 
 ```sh
-lore pack install code-review@0.2.1
+lore pack install code-review@0.2.2
 lore pack install backend-engineering@0.2.0
 lore pack install frontend-engineering@0.1.0
 ```
 
-To upgrade an existing installation to the latest published release (`0.2.1`):
+To upgrade an existing installation from `0.2.1`:
 
 ```sh
 lore pack update code-review
-```
-
-To test the unreleased `0.2.2` candidate, install it into an isolated Lorelum Store:
-
-```sh
-lore pack install --path ./packs/code-review --store-root <isolated-store>
 ```
 
 All twelve Practices work with `code-review` alone. Add companion Packs to the same Store when their domain is relevant (for example, `backend-engineering`, `frontend-engineering`, `react-web-craft`, `modern-web-guidance`, `agentic-coding`, and `plain-language`).

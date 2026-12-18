@@ -84,7 +84,7 @@ packs:
         ref: issue-pr-etiquette-v0.1.1
         path: packs/issue-pr-etiquette
   - name: code-review
-    description: "Start any review of existing code changes by running `lore get code-review.navigation.start-review` in its own command (do not combine with file dumps or diffs), before searching for guidance on specific problems. The Pack helps assess changes in repository context across correctness, contracts, access boundaries, maintainability, tests, and domain or large/mixed PR navigation, with optional Practice delivery. PR wording alone is not a code review."
+    description: "Start any review of existing code changes by running `lore get code-review.navigation.start-review` in its own command (do not combine with file dumps or diffs), before searching for guidance on specific problems. The Pack helps assess changes in repository context across correctness, contracts, reliability bounds, access boundaries, maintainability, tests, and domain or large/mixed PR navigation, with optional Practice delivery. PR wording alone is not a code review."
     releases:
       - version: 0.1.0
         ref: code-review-v0.1.0
@@ -97,6 +97,9 @@ packs:
         path: packs/code-review
       - version: 0.2.1
         ref: code-review-v0.2.1
+        path: packs/code-review
+      - version: 0.2.2
+        ref: code-review-v0.2.2
         path: packs/code-review
   - name: backend-engineering
     description: Make cross-language backend decisions across eleven domains with a two-tier structure of 55 universal core decisions and 13 compact pitfall micro-reminders covering architecture and boundaries, domain modeling/aggregate ownership/concurrent edit conflicts, ingress/HTTP/proxy/API contracts, database transactions/indexes/capacity/backups/bulk streams/timeouts/caching/projections/migrations, security/auth lifecycles/delegated identity/untrusted workload sandboxing/SSRF/CORS/deserialization/PII/pooled tenant isolation, billing/precision/metered usage/auditable ledgers, concurrency/async runtimes/subprocesses/shared memory, distributed delivery/provider sync/reconciliation/webhooks/events/workflows/realtime/scheduling, resilience/stampedes/telemetry/health probes, object storage/path containment/SQLite/local atomic files, and backend testing.
