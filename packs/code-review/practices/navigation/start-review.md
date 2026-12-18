@@ -31,7 +31,7 @@ anti_patterns:
 - *Scale/scope nav (only on large cross-module, compaction-risk, or mixed/noisy PRs):* `code-review.navigation.large-or-mixed-pr`.
 - *Targeted checks (0–2 on concrete signals; up to 3 on a single-domain large PR within the 5-Practice follow-up cap):*
   - `code-review.maintainability.weigh-complexity-and-scope` — new caching/state machinery/layers optimizing or working around an existing step, redundant safeguards, duplicated state, or narrow fixes in messy legacy code.
-  - `code-review.correctness.check-control-flow-and-fallbacks` — branches/fallbacks/exits risking overwritten outcomes, swallowed errors, or partial state.
+  - `code-review.correctness.check-control-flow-and-fallbacks` — branches/fallbacks/exits, falsy defaults, empty-collection checks, or numeric/time boundaries risking wrong results, overwritten outcomes, swallowed errors, or partial state.
   - `code-review.testing.check-test-changes` — changed, removed, skipped, or mocked tests risking false-green CI.
   - `code-review.contracts.check-compatibility-and-migrations` — changed public APIs, payloads/enums (including additive fields or serialization tweaks), wire formats, CLI/config defaults, or schemas.
   - `code-review.reliability.check-bounds-and-external-calls` — queries, loops/buffers, outbound HTTP/RPC/subprocess calls, retries, resource handles, or caches.
