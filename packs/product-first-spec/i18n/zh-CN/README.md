@@ -51,5 +51,6 @@ lore get product-first-spec.planning.decide-spec-and-product-plan-gate
 ## 发布历史
 
 - `0.1.0` 为首个官方 Registry 正式发布版本（不可变发布 ref：`product-first-spec-v0.1.0`）。
+- `0.1.1`（未发布候选版）将中英文 Practice 正文体量精简过半（去除正文中冗余的 `When to apply` / `Anti-pattern` / `Why` 与叙述性示例，保留精炼 frontmatter `anti_patterns`、高密度 `Decision` 要点与 `Limits` 边界），并在 `decide-spec-and-product-plan-gate` 补入每阶段 1–3 条检索预算与批量 `lore get` 指引，全部 14 个 Practice ID 保持兼容不变。
 
 溯源与蒸馏边界见 [SOURCES.md](../../SOURCES.md)。
