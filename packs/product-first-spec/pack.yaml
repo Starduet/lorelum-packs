@@ -1,0 +1,8 @@
+name: product-first-spec
+version: 0.1.0
+description: "Before designing or coding a behavior-changing feature, start with `lore get product-first-spec.planning.decide-spec-and-product-plan-gate` (or `lore get product-first-spec.planning.explore-current-specs-before-proposing` when exploring), and browse all 14 Practices with `lore pack list product-first-spec`. Tool-free Markdown + Git Practices: define concrete product expectations first and derive living behavioral specs from them without vacuum speculation, implementation leakage, sandbox workarounds, silent narrowing during coding, or premature doc publishing."
+author:
+  name: Lorelum
+license: CC-BY-4.0
+applies_to:
+  - spec-driven-development

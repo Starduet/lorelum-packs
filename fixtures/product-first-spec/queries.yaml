@@ -1,0 +1,342 @@
+fixture_set: product-first-spec-queries
+evaluation_only: true
+description: Uncontaminated retrieval hypotheses for the 14 product-first-spec 0.1.0 working-tree Practices. Every Practice has 3 positive and 2 neighbor queries using fresh multi-domain scenarios (CLIs, HTTP APIs, web apps, services, single-file RFCs) without copying titles, applies_when, or Practice examples. Evaluation only, not runtime input or proof of downstream quality.
+target_pack: product-first-spec@0.1.0
+top_k: 3
+min_top3: 0.85
+queries:
+  # planning.explore-current-specs-before-proposing
+  - id: planning.explore-current-specs-before-proposing.p1
+    kind: positive
+    expect: product-first-spec.planning.explore-current-specs-before-proposing
+    text: "the user says our webhook delivery queue feels fragile and wants to brainstorm fixes; should I inspect existing specs and source first before asking clarifying questions, and can I start refactoring once they reply?"
+  - id: planning.explore-current-specs-before-proposing.p2
+    kind: positive
+    expect: product-first-spec.planning.explore-current-specs-before-proposing
+    text: "someone brought a rough idea for multi-workspace theme sharing — how do I check current repository constraints, order the blocking scope questions, and avoid editing files prematurely during brainstorming?"
+  - id: planning.explore-current-specs-before-proposing.p3
+    kind: positive
+    expect: product-first-spec.planning.explore-current-specs-before-proposing
+    text: "during an open design discussion, the user answered my question about file size limits; does that answer authorize scaffolding a change folder or modifying code yet?"
+  - id: planning.explore-current-specs-before-proposing.n1
+    kind: neighbor
+    resembles: product-first-spec.planning.explore-current-specs-before-proposing
+    expect: product-first-spec.planning.decide-spec-and-product-plan-gate
+    text: "we finished exploring and agreed on the exact user outcome; now I need to decide whether this change can skip formal planning as a direct fix or needs a lightweight product plan and spec delta"
+  - id: planning.explore-current-specs-before-proposing.n2
+    kind: neighbor
+    resembles: product-first-spec.planning.explore-current-specs-before-proposing
+    expect: product-first-spec.planning.keep-change-layers-distinct-and-synced
+    text: "a formal change is already open, and midway through review we decided to pivot its entire purpose from read-only monitoring to an automated repair worker; should we mutate the existing plan or start fresh?"
+
+  # planning.decide-spec-and-product-plan-gate
+  - id: planning.decide-spec-and-product-plan-gate.p1
+    kind: positive
+    expect: product-first-spec.planning.decide-spec-and-product-plan-gate
+    text: "we are adding a scheduled CSV export endpoint and want to know whether we need a lightweight product plan and spec delta before coding, without spinning up five mandatory files like proposal.md and tasks.md"
+  - id: planning.decide-spec-and-product-plan-gate.p2
+    kind: positive
+    expect: product-first-spec.planning.decide-spec-and-product-plan-gate
+    text: "we are changing how an internal notification worker drains queues on shutdown with no new flags — can we split it into small PRs to skip planning, or should we open a formal change with a compact 20-line product note?"
+  - id: planning.decide-spec-and-product-plan-gate.p3
+    kind: positive
+    expect: product-first-spec.planning.decide-spec-and-product-plan-gate
+    text: "correcting a misspelled label or fixing a tiny parser bug with hypothetical edge cases versus altering default HTTP status codes across two services — where is the line for formal product and spec planning?"
+  - id: planning.decide-spec-and-product-plan-gate.n1
+    kind: neighbor
+    resembles: product-first-spec.planning.decide-spec-and-product-plan-gate
+    expect: product-first-spec.planning.keep-change-layers-distinct-and-synced
+    text: "formal planning is already underway for our OAuth scope feature, and during review we renamed a query parameter in the design section while the product plan and contract section still list the old name"
+  - id: planning.decide-spec-and-product-plan-gate.n2
+    kind: neighbor
+    resembles: product-first-spec.planning.decide-spec-and-product-plan-gate
+    expect: product-first-spec.planning.explore-current-specs-before-proposing
+    text: "the user only dropped a rough thought that onboarding feels slow and has not settled on any goal yet; how should I read existing code and sequence clarifying questions before proposing anything?"
+
+  # planning.keep-change-layers-distinct-and-synced
+  - id: planning.keep-change-layers-distinct-and-synced.p1
+    kind: positive
+    expect: product-first-spec.planning.keep-change-layers-distinct-and-synced
+    text: "midway through building an OAuth endpoint we changed the conflict status from 400 to 422 in design notes, leaving the older payload examples in the product plan and spec delta out of sync"
+  - id: planning.keep-change-layers-distinct-and-synced.p2
+    kind: positive
+    expect: product-first-spec.planning.keep-change-layers-distinct-and-synced
+    text: "our feature plan started as a read-only quota dashboard, but review feedback pivoted it into an automatic billing throttler; should we keep patching the old plan or open a fresh change?"
+  - id: planning.keep-change-layers-distinct-and-synced.p3
+    kind: positive
+    expect: product-first-spec.planning.keep-change-layers-distinct-and-synced
+    text: "we use one lean Markdown change doc instead of separate files, and I want to keep user walkthroughs, testable contract clauses, and optional design trade-offs cleanly separated and synchronized as edits happen"
+  - id: planning.keep-change-layers-distinct-and-synced.n1
+    kind: neighbor
+    resembles: product-first-spec.planning.keep-change-layers-distinct-and-synced
+    expect: product-first-spec.closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping
+    text: "all active planning sections inside the change folder agree cleanly, and now the author wants to publish the proposed feature guide onto the public documentation portal before the code lands"
+  - id: planning.keep-change-layers-distinct-and-synced.n2
+    kind: neighbor
+    resembles: product-first-spec.planning.keep-change-layers-distinct-and-synced
+    expect: product-first-spec.execution.protect-agreed-behavior-during-implementation
+    text: "the product plan and spec delta are fully aligned, but while coding I hit a tricky SQLite write-lock timing issue and am tempted to quietly drop that verification step and mark the slice finished"
+
+  # product.trace-end-to-end-user-journeys-with-concrete-examples
+  - id: product.trace-end-to-end-user-journeys-with-concrete-examples.p1
+    kind: positive
+    expect: product-first-spec.product.trace-end-to-end-user-journeys-with-concrete-examples
+    text: "my feature plan says the key-rotation wizard displays clear confirmation copy and structured metadata, but reviewers ask for verbatim UI text, real JSON snippets, and separate walkthroughs for brand-new versus expiring keys"
+  - id: product.trace-end-to-end-user-journeys-with-concrete-examples.p2
+    kind: positive
+    expect: product-first-spec.product.trace-end-to-end-user-journeys-with-concrete-examples
+    text: "before coding a doctor subcommand used by humans and AI coding assistants, how concretely should I lay out the starting state, invocation, exact text output, machine payload, and first-run versus repeat-run differences"
+  - id: product.trace-end-to-end-user-journeys-with-concrete-examples.p3
+    kind: positive
+    expect: product-first-spec.product.trace-end-to-end-user-journeys-with-concrete-examples
+    text: "I am writing the normal walkthrough of an API export flow and need to decide which caller variants deserve separate paths and whether to paste exact response bodies"
+  - id: product.trace-end-to-end-user-journeys-with-concrete-examples.n1
+    kind: neighbor
+    resembles: product-first-spec.product.trace-end-to-end-user-journeys-with-concrete-examples
+    expect: product-first-spec.product.define-realistic-failures-and-recovery
+    text: "the happy-path walkthrough and exact JSON snippets are finished; now I need to decide which disk-full and network-drop errors to specify and how to ensure existing archives remain undamaged"
+  - id: product.trace-end-to-end-user-journeys-with-concrete-examples.n2
+    kind: neighbor
+    resembles: product-first-spec.product.trace-end-to-end-user-journeys-with-concrete-examples
+    expect: product-first-spec.product.state-defaults-consent-ownership-and-invariants
+    text: "the normal journey and sample payloads are already written; what is still missing is which setting overrides which by default, whether --confirm prompts again, and which old API routes stay untouched"
+
+  # product.define-realistic-failures-and-recovery
+  - id: product.define-realistic-failures-and-recovery.p1
+    kind: positive
+    expect: product-first-spec.product.define-realistic-failures-and-recovery
+    text: "our desktop exporter plan spends pages on exotic kernel limits while describing mid-export disk-full errors only as 'aborts with failure,' leaving users unsure if their source archive survived or what to do next"
+  - id: product.define-realistic-failures-and-recovery.p2
+    kind: positive
+    expect: product-first-spec.product.define-realistic-failures-and-recovery
+    text: "when an optional loyalty-points webhook times out during web checkout, what should the shopper see and how do we make sure the primary order still finishes cleanly without corrupting cart records"
+  - id: product.define-realistic-failures-and-recovery.p3
+    kind: positive
+    expect: product-first-spec.product.define-realistic-failures-and-recovery
+    text: "how should I structure the error handling table in a feature plan so every real outage names the exact visible error, confirms prior saved records stay intact, and gives one concrete recovery action"
+  - id: product.define-realistic-failures-and-recovery.n1
+    kind: neighbor
+    resembles: product-first-spec.product.define-realistic-failures-and-recovery
+    expect: product-first-spec.spec.restrain-speculative-defenses-and-sandbox-workarounds
+    text: "a spec reviewer wants to add a five-attempt retry loop, a background watchdog poller, and a restricted-CI fallback state into our behavioral spec just in case outbound DNS is blocked in tests"
+  - id: product.define-realistic-failures-and-recovery.n2
+    kind: neighbor
+    resembles: product-first-spec.product.define-realistic-failures-and-recovery
+    expect: product-first-spec.product.state-defaults-consent-ownership-and-invariants
+    text: "the error recovery table is settled; now we need to clarify whether repository garbage collection runs dry-run by default, whether --prune skips interactive prompts, and which layer owns exclusion rules"
+
+  # product.state-defaults-consent-ownership-and-invariants
+  - id: product.state-defaults-consent-ownership-and-invariants.p1
+    kind: positive
+    expect: product-first-spec.product.state-defaults-consent-ownership-and-invariants
+    text: "the repository garbage-collector plan promises sensible defaults without saying whether dry-run or deletion runs automatically, whether passing --prune still asks interactively, or which config layer owns saved exclusion lists"
+  - id: product.state-defaults-consent-ownership-and-invariants.p2
+    kind: positive
+    expect: product-first-spec.product.state-defaults-consent-ownership-and-invariants
+    text: "we are changing a default session timeout for team accounts and need plain product wording for org-versus-account override order, migration impact on existing tenants, and which auth endpoints stay untouched"
+  - id: product.state-defaults-consent-ownership-and-invariants.p3
+    kind: positive
+    expect: product-first-spec.product.state-defaults-consent-ownership-and-invariants
+    text: "for an internal queue refactor, how do I declare which public endpoints and saved queue formats remain unaffected while explicitly parking priority lanes and batch retries outside this phase"
+  - id: product.state-defaults-consent-ownership-and-invariants.n1
+    kind: neighbor
+    resembles: product-first-spec.product.state-defaults-consent-ownership-and-invariants
+    expect: product-first-spec.product.trace-end-to-end-user-journeys-with-concrete-examples
+    text: "defaults, override order, and non-goals are settled, but readers still cannot picture what the dashboard copy or exact JSON payload looks like on first setup versus repeat use"
+  - id: product.state-defaults-consent-ownership-and-invariants.n2
+    kind: neighbor
+    resembles: product-first-spec.product.state-defaults-consent-ownership-and-invariants
+    expect: product-first-spec.product.define-realistic-failures-and-recovery
+    text: "default precedence is written down; now we need to specify what shoppers see when card authorization times out and guarantee no duplicate charge or partial order is saved"
+
+  # spec.derive-requirements-from-product-expectations
+  - id: spec.derive-requirements-from-product-expectations.p1
+    kind: positive
+    expect: product-first-spec.spec.derive-requirements-from-product-expectations
+    text: "working straight from a vague team audit-log feature title, our draft spec grew five archive formats, pluggable storage adapters, and custom filter modes that nobody in the product plan ever asked for"
+  - id: spec.derive-requirements-from-product-expectations.p2
+    kind: positive
+    expect: product-first-spec.spec.derive-requirements-from-product-expectations
+    text: "we have an agreed user journey and realistic failures for our billing portal, and now I am converting them into a formal contract — how do I stop myself from inventing extra switches and hypothetical future states"
+  - id: spec.derive-requirements-from-product-expectations.p3
+    kind: positive
+    expect: product-first-spec.spec.derive-requirements-from-product-expectations
+    text: "our traditional spec-driven drafts keep bloating with unused error sub-codes and generic plugin hooks; how do I anchor spec clauses to concrete product functionality instead of open-ended guessing"
+  - id: spec.derive-requirements-from-product-expectations.n1
+    kind: neighbor
+    resembles: product-first-spec.spec.derive-requirements-from-product-expectations
+    expect: product-first-spec.spec.write-observable-behavior-without-implementation-leakage
+    text: "every clause in our spec already maps cleanly to a real user expectation, except two requirements mandate a specific internal TokenBucketLimiter class and ioredis Lua script instead of HTTP 429 behavior"
+  - id: spec.derive-requirements-from-product-expectations.n2
+    kind: neighbor
+    resembles: product-first-spec.spec.derive-requirements-from-product-expectations
+    expect: product-first-spec.spec.restrain-speculative-defenses-and-sandbox-workarounds
+    text: "our feature scope is already tight with no extra modes, yet a reviewer wants to add a five-attempt retry daemon and a restricted-CI fallback mode into the spec because a test container blocked sockets"
+
+  # spec.write-observable-behavior-without-implementation-leakage
+  - id: spec.write-observable-behavior-without-implementation-leakage.p1
+    kind: positive
+    expect: product-first-spec.spec.write-observable-behavior-without-implementation-leakage
+    text: "our rate-limit spec mandates a TokenBucketLimiter class using ioredis Lua scripts and a 50ms refill tick, so moving to an in-memory counter with identical HTTP 429 and Retry-After responses looks like a contract break"
+  - id: spec.write-observable-behavior-without-implementation-leakage.p2
+    kind: positive
+    expect: product-first-spec.spec.write-observable-behavior-without-implementation-leakage
+    text: "I am reviewing a brand-new capability spec whose purpose is a three-word stub and whose clauses dictate internal worker pools instead of what external callers actually observe"
+  - id: spec.write-observable-behavior-without-implementation-leakage.p3
+    kind: positive
+    expect: product-first-spec.spec.write-observable-behavior-without-implementation-leakage
+    text: "how do I write our repository's strict outbound-network privacy boundary into the capability spec without coupling the contract to internal HTTP client wrappers or parser helper functions"
+  - id: spec.write-observable-behavior-without-implementation-leakage.n1
+    kind: neighbor
+    resembles: product-first-spec.spec.write-observable-behavior-without-implementation-leakage
+    expect: product-first-spec.spec.make-requirements-normative-and-scenario-testable
+    text: "the spec has zero internal classes or libraries, but its requirements say 'should reject stale tokens appropriately' with no concrete WHEN/THEN scenarios and mix in an unapproved roadmap paragraph"
+  - id: spec.write-observable-behavior-without-implementation-leakage.n2
+    kind: neighbor
+    resembles: product-first-spec.spec.write-observable-behavior-without-implementation-leakage
+    expect: product-first-spec.spec.restrain-speculative-defenses-and-sandbox-workarounds
+    text: "the spec describes only external behavior, yet it adds a restricted-CI fallback mode and five-attempt background reconnect poller solely because a test runner blocked local sockets"
+
+  # spec.make-requirements-normative-and-scenario-testable
+  - id: spec.make-requirements-normative-and-scenario-testable.p1
+    kind: positive
+    expect: product-first-spec.spec.make-requirements-normative-and-scenario-testable
+    text: "our pagination spec says the API should gracefully cap oversized limits and may add next links when helpful, with no concrete pass-fail scenarios, so two engineers coded different behaviors"
+  - id: spec.make-requirements-normative-and-scenario-testable.p2
+    kind: positive
+    expect: product-first-spec.spec.make-requirements-normative-and-scenario-testable
+    text: "someone wrote only 'update quota rule as discussed' for a modified limit, omitted migration impact for a retired v1 auth header, and slipped an unapproved GraphQL future plan into the normative clauses"
+  - id: spec.make-requirements-normative-and-scenario-testable.p3
+    kind: positive
+    expect: product-first-spec.spec.make-requirements-normative-and-scenario-testable
+    text: "how do I rewrite hedged requirement prose and optional caller query parameters into decidable SHALL/MUST obligations with testable WHEN/THEN scenarios"
+  - id: spec.make-requirements-normative-and-scenario-testable.n1
+    kind: neighbor
+    resembles: product-first-spec.spec.make-requirements-normative-and-scenario-testable
+    expect: product-first-spec.spec.write-observable-behavior-without-implementation-leakage
+    text: "every clause already uses SHALL and crisp WHEN/THEN scenarios, but the requirements name internal cache structs, mutex guards, and a specific ORM plugin"
+  - id: spec.make-requirements-normative-and-scenario-testable.n2
+    kind: neighbor
+    resembles: product-first-spec.spec.make-requirements-normative-and-scenario-testable
+    expect: product-first-spec.closure.verify-on-the-real-supported-user-path
+    text: "the SHALL clauses and WHEN/THEN scenarios are already finalized and covered by mocked Jest tests; now I need to decide whether we can close the change without running the real built app"
+
+  # spec.restrain-speculative-defenses-and-sandbox-workarounds
+  - id: spec.restrain-speculative-defenses-and-sandbox-workarounds.p1
+    kind: positive
+    expect: product-first-spec.spec.restrain-speculative-defenses-and-sandbox-workarounds
+    text: "a locked-down CI container blocks outbound DNS and local sockets, so the agent proposed adding a restricted-CI degraded mode, automatic retry loop, and watchdog poller into our behavioral spec"
+  - id: spec.restrain-speculative-defenses-and-sandbox-workarounds.p2
+    kind: positive
+    expect: product-first-spec.spec.restrain-speculative-defenses-and-sandbox-workarounds
+    text: "we want to cut speculative self-healing loops and extra confirmation prompts for hypothetical glitches out of the spec while still keeping atomic writes and zero default data exfiltration"
+  - id: spec.restrain-speculative-defenses-and-sandbox-workarounds.p3
+    kind: positive
+    expect: product-first-spec.spec.restrain-speculative-defenses-and-sandbox-workarounds
+    text: "should our behavioral spec introduce a background repair daemon and five retries for rare disk hiccups, or specify a clean bounded skip without weakening saved-record safety"
+  - id: spec.restrain-speculative-defenses-and-sandbox-workarounds.n1
+    kind: neighbor
+    resembles: product-first-spec.spec.restrain-speculative-defenses-and-sandbox-workarounds
+    expect: product-first-spec.product.define-realistic-failures-and-recovery
+    text: "we already kept speculative retries out of the spec; now in the product plan I need to write the exact shopper-facing error text and single next action when payment authorization times out"
+  - id: spec.restrain-speculative-defenses-and-sandbox-workarounds.n2
+    kind: neighbor
+    resembles: product-first-spec.spec.restrain-speculative-defenses-and-sandbox-workarounds
+    expect: product-first-spec.spec.write-observable-behavior-without-implementation-leakage
+    text: "there are no retries or sandbox modes in the spec, yet the requirements prescribe an internal EventDispatcher class and SQLite WAL pragma order instead of external outcomes"
+
+  # execution.protect-agreed-behavior-during-implementation
+  - id: execution.protect-agreed-behavior-during-implementation.p1
+    kind: positive
+    expect: product-first-spec.execution.protect-agreed-behavior-during-implementation
+    text: "while coding an approved mobile offline-sync feature, conflict rollback turned out harder than expected; can I quietly log a warning, defer rollback to later, and mark the task done?"
+  - id: execution.protect-agreed-behavior-during-implementation.p2
+    kind: positive
+    expect: product-first-spec.execution.protect-agreed-behavior-during-implementation
+    text: "implementing a promised tenant-isolation check needs changes in two extra upstream packages outside our planned tasks — should I silently absorb the scope or pause and surface options first?"
+  - id: execution.protect-agreed-behavior-during-implementation.p3
+    kind: positive
+    expect: product-first-spec.execution.protect-agreed-behavior-during-implementation
+    text: "reviewers edited product.md yesterday and I am starting code today; how do I handle a requirement that looks inconvenient to implement without letting code and spec drift apart?"
+  - id: execution.protect-agreed-behavior-during-implementation.n1
+    kind: neighbor
+    resembles: product-first-spec.execution.protect-agreed-behavior-during-implementation
+    expect: product-first-spec.closure.verify-on-the-real-supported-user-path
+    text: "every promised requirement is fully coded with zero shortcuts and mocked tests pass; now I need to decide whether executing the compiled binary against real staging flows must happen prior to wrap-up"
+  - id: execution.protect-agreed-behavior-during-implementation.n2
+    kind: neighbor
+    resembles: product-first-spec.execution.protect-agreed-behavior-during-implementation
+    expect: product-first-spec.planning.keep-change-layers-distinct-and-synced
+    text: "we have not started coding yet; during design review we renamed a query parameter in design notes and need to propagate that rename backward into the product plan and spec delta"
+
+  # closure.verify-on-the-real-supported-user-path
+  - id: closure.verify-on-the-real-supported-user-path.p1
+    kind: positive
+    expect: product-first-spec.closure.verify-on-the-real-supported-user-path
+    text: "all 60 mocked Jest tests and the OpenAPI schema validator pass for our new SSO callback, and I am deciding whether that is enough to close the change and merge the delta spec into living specs"
+  - id: closure.verify-on-the-real-supported-user-path.p2
+    kind: positive
+    expect: product-first-spec.closure.verify-on-the-real-supported-user-path
+    text: "before closing a desktop sync feature, what live end-to-end checks must run on the packaged app for normal sync and corrupted-token recovery, and how do I report a Windows installer path unreachable from macOS"
+  - id: closure.verify-on-the-real-supported-user-path.p3
+    kind: positive
+    expect: product-first-spec.closure.verify-on-the-real-supported-user-path
+    text: "schema linting passed and stubbed HTTP handlers are green, yet nobody has walked the product plan flows on a real staging deployment before promoting the change spec"
+  - id: closure.verify-on-the-real-supported-user-path.n1
+    kind: neighbor
+    resembles: product-first-spec.closure.verify-on-the-real-supported-user-path
+    expect: product-first-spec.closure.merge-deltas-into-living-specs-and-retire-change-plans
+    text: "live staging runs passed for both normal and failure flows; now I need to apply our ADDED and REMOVED clauses into specs/auth/spec.md without leaving delta headings or stale change folders behind"
+  - id: closure.verify-on-the-real-supported-user-path.n2
+    kind: neighbor
+    resembles: product-first-spec.closure.verify-on-the-real-supported-user-path
+    expect: product-first-spec.product.define-realistic-failures-and-recovery
+    text: "coding has not begun yet; I am writing product.md and picking which common offline errors deserve coverage along with what single recovery button each should show"
+
+  # closure.merge-deltas-into-living-specs-and-retire-change-plans
+  - id: closure.merge-deltas-into-living-specs-and-retire-change-plans.p1
+    kind: positive
+    expect: product-first-spec.closure.merge-deltas-into-living-specs-and-retire-change-plans
+    text: "verification passed and we retired our heavy spec CLI; how do I fold ADDED and MODIFIED clauses into specs/payments/spec.md cleanly and dispose of the temporary change directory so old plans stop polluting search?"
+  - id: closure.merge-deltas-into-living-specs-and-retire-change-plans.p2
+    kind: positive
+    expect: product-first-spec.closure.merge-deltas-into-living-specs-and-retire-change-plans
+    text: "removing our last legacy v1 endpoint leaves zero obligations in specs/v1-auth/spec.md — should I leave an empty Requirements shell or delete the file, and where should completed change plans go?"
+  - id: closure.merge-deltas-into-living-specs-and-retire-change-plans.p3
+    kind: positive
+    expect: product-first-spec.closure.merge-deltas-into-living-specs-and-retire-change-plans
+    text: "we have 20 finished change directories sitting in the repo and agents keep reading superseded proposals as current behavior; how do we keep living capability specs as the sole behavioral truth?"
+  - id: closure.merge-deltas-into-living-specs-and-retire-change-plans.n1
+    kind: neighbor
+    resembles: product-first-spec.closure.merge-deltas-into-living-specs-and-retire-change-plans
+    expect: product-first-spec.closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping
+    text: "living specs are cleanly updated and the temporary change folder is deleted; now we need to update both English and Japanese developer portal guides without copying the spec into internal runbooks"
+  - id: closure.merge-deltas-into-living-specs-and-retire-change-plans.n2
+    kind: neighbor
+    resembles: product-first-spec.closure.merge-deltas-into-living-specs-and-retire-change-plans
+    expect: product-first-spec.closure.verify-on-the-real-supported-user-path
+    text: "we have not verified the compiled release build on real happy or failure flows yet — can we merge the delta spec into specs/ right now just because unit tests passed?"
+
+  # closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping
+  - id: closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping.p1
+    kind: positive
+    expect: product-first-spec.closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping
+    text: "while opening an RFC for a new parquet export option, should I publish its tutorial in our public help center right away or wait until the feature actually lands"
+  - id: closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping.p2
+    kind: positive
+    expect: product-first-spec.closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping
+    text: "a new API endpoint shipped yesterday and only the English developer portal was updated while the Japanese page stayed outdated and someone pasted the full spec table into internal runbooks"
+  - id: closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping.p3
+    kind: positive
+    expect: product-first-spec.closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping
+    text: "how should public workflow guides, internal architecture notes, and the authoritative behavior contract relate after release so they stop drifting apart"
+  - id: closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping.n1
+    kind: neighbor
+    resembles: product-first-spec.closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping
+    expect: product-first-spec.planning.keep-change-layers-distinct-and-synced
+    text: "nothing is going onto the public help site yet; inside our active change directory, changing a field name in the technical design left the product plan and contract file still showing the old field"
+  - id: closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping.n2
+    kind: neighbor
+    resembles: product-first-spec.closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping
+    expect: product-first-spec.closure.verify-on-the-real-supported-user-path
+    text: "public help docs are still untouched, and before closing the PR I need to know whether green mocked unit tests can replace running the real packaged service end to end"
