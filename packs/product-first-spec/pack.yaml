@@ -1,0 +1,8 @@
+name: product-first-spec
+version: 0.1.0
+description: "Before designing or coding a new feature or behavior change, start with `lore get product-first-spec.planning.decide-spec-and-product-plan-gate` (or `lore get product-first-spec.planning.explore-current-specs-before-proposing` when exploring an open-ended idea). Lightweight, tool-free Practices for product-first, spec-driven software development—replacing heavy spec-CLI ceremonies with plain Markdown and Git. Start from concrete product expectations and derive living behavioral specs from them so scope stays bounded to real user functionality instead of vacuum speculation. Covers proportional change gating, bidirectional layer sync (and update vs. start fresh), concrete user journeys, realistic failure recovery, defaults/consent, product-derived normative specs without internal leakage or speculative defenses, protecting agreed behavior during implementation, real-path verification, merging deltas into living specs with history isolation, and keeping unshipped proposals out of published user docs."
+author:
+  name: Lorelum
+license: CC-BY-4.0
+applies_to:
+  - spec-driven-development
