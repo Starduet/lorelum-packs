@@ -1,6 +1,6 @@
 # Code Review
 
-`code-review@0.2.1` contains eleven Practices covering the review entry point, backend/UI and large/mixed PR navigation, auth and tenant boundaries, contract compatibility and migrations, control-flow and fallback regressions, maintainability and scope proportionality, task completion boundaries, changed tests, and logging. Findings require reachable scenarios, relevant contracts, and concrete consequences.
+`code-review@0.2.2` (unreleased candidate; `0.2.1` remains the latest official Registry release) contains twelve Practices covering the review entry point, backend/UI and large/mixed PR navigation, auth and tenant boundaries, contract compatibility and migrations (including additive-looking wire/enum/serialization breaks and strict external-consumer decoders), resource bounds/external calls/cache boundaries, control-flow and boundary-value regressions, maintainability and scope proportionality, task completion boundaries, changed tests, and logging. Findings require reachable scenarios, relevant contracts, and concrete consequences.
 
 ## Review entry point
 
@@ -20,13 +20,19 @@ lore pack install backend-engineering@0.2.0
 lore pack install frontend-engineering@0.1.0
 ```
 
-To upgrade an existing installation from `0.2.0`:
+To upgrade an existing installation to the latest published release (`0.2.1`):
 
 ```sh
 lore pack update code-review
 ```
 
-All eleven Practices work with `code-review` alone. Add companion Packs to the same Store when their domain is relevant (for example, `backend-engineering`, `frontend-engineering`, `react-web-craft`, `modern-web-guidance`, `agentic-coding`, and `plain-language`).
+To test the unreleased `0.2.2` candidate, install it into an isolated Lorelum Store:
+
+```sh
+lore pack install --path ./packs/code-review --store-root <isolated-store>
+```
+
+All twelve Practices work with `code-review` alone. Add companion Packs to the same Store when their domain is relevant (for example, `backend-engineering`, `frontend-engineering`, `react-web-craft`, `modern-web-guidance`, `agentic-coding`, and `plain-language`).
 
 Use navigation and focused review Practices to trace distinct changed behavior paths, then run `lore query` phrased around the observed mechanism and engineering decision (not "code review") when a non-trivial runtime, framework, or design mechanism needs deeper domain guidance. Fetch relevant hits one `lore get` per command and verify each against the repository's actual contracts. Adding a domain Practice does not require editing CR navigation.
 

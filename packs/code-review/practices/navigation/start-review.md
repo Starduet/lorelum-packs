@@ -20,7 +20,7 @@ anti_patterns:
 
 **Classify by supported action (read-only evidence bar):** Static code + contract proof is enough to block without running tests; list unverified runtime assumptions as open questions—never block on speculation.
 - **Fix in this PR (blocking):** Breaks an agreed outcome, security/tenant boundary, data integrity, compatibility, or contract on a reachable path—including non-crashing silent breaks (wrong result, lost/overwritten diagnostic, dropped input, partial state, dropped regression coverage, or heavy machinery masking a repo-verified removable step).
-- **Non-blocking suggestion:** Concrete in-scope improvement when current code still meets its contract.
+- **Non-blocking suggestion / conditional risk note:** Concrete in-scope improvement when current code meets its contract, or a concise compatibility/scale note when the diff touches a known friction boundary (e.g., additive payload fields with unseen external consumers) that repo evidence cannot prove.
 - **Separate follow-up:** Substantiated pre-existing or out-of-scope defect (including untouched optional-auth/local-dev defaults). Never hold a focused fix hostage to legacy debt unless this PR worsens or relies on it.
 - **Do not report:** Unverified suspicions, pure style preferences, artificial limits outside supported workloads, or filler nits on a clean PR.
 
@@ -33,7 +33,8 @@ anti_patterns:
   - `code-review.maintainability.weigh-complexity-and-scope` — new caching/state machinery/layers optimizing or working around an existing step, redundant safeguards, duplicated state, or narrow fixes in messy legacy code.
   - `code-review.correctness.check-control-flow-and-fallbacks` — branches/fallbacks/exits risking overwritten outcomes, swallowed errors, or partial state.
   - `code-review.testing.check-test-changes` — changed, removed, skipped, or mocked tests risking false-green CI.
-  - `code-review.contracts.check-compatibility-and-migrations` — changed public APIs, CLI/config defaults, wire formats, or schemas.
+  - `code-review.contracts.check-compatibility-and-migrations` — changed public APIs, payloads/enums (including additive fields or serialization tweaks), wire formats, CLI/config defaults, or schemas.
+  - `code-review.reliability.check-bounds-and-external-calls` — queries, loops/buffers, outbound HTTP/RPC/subprocess calls, retries, resource handles, or caches.
   - `code-review.security.check-auth-and-tenant-boundaries` — new/exposed protected paths, changed auth/permissions, or tenant scoping.
   - `code-review.async.choose-when-work-finishes` — work newly awaited, detached, or moved across a commit/response boundary.
   - `code-review.logging.check-log-changes` — changed logging, redaction, audit events, or log middleware order.
