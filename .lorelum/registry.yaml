@@ -123,8 +123,11 @@ packs:
         ref: modern-web-guidance-v0.1.0
         path: packs/modern-web-guidance
   - name: product-first-spec
-    description: "Before designing or coding a behavior-changing feature, start with `lore get product-first-spec.planning.decide-spec-and-product-plan-gate` (or `lore get product-first-spec.planning.explore-current-specs-before-proposing` when exploring), and browse all 14 Practices with `lore pack list product-first-spec`. Tool-free Markdown + Git Practices: define concrete product expectations first and derive living behavioral specs from them without vacuum speculation, implementation leakage, sandbox workarounds, silent narrowing during coding, or premature doc publishing."
+    description: "Before designing or coding a behavior-changing feature, run `lore get product-first-spec.planning.decide-spec-and-product-plan-gate` (or `lore get product-first-spec.planning.explore-current-specs-before-proposing` when exploring) for gate triage and retrieval budget, and browse all 14 Practices with `lore pack list product-first-spec`. Tool-free Markdown + Git Practices: define concrete product expectations first and derive living behavioral specs from them—bounded scope, no implementation leakage, no sandbox workarounds, no silent narrowing during coding, and no premature doc publishing."
     releases:
       - version: 0.1.0
         ref: product-first-spec-v0.1.0
+        path: packs/product-first-spec
+      - version: 0.1.1
+        ref: product-first-spec-v0.1.1
         path: packs/product-first-spec

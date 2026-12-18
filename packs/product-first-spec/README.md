@@ -1,6 +1,6 @@
 # Product-First Spec
 
-`product-first-spec@0.1.0` is a lightweight, tool-free, repository-neutral Knowledge Pack for engineers and AI Agents who plan, specify, implement, verify, and ship software changes starting from user behavior. It distills the valuable engineering discipline of spec-driven workflows (living capability specs, change-scoped deltas, pre-proposal exploration, contract-faithful implementation, and history isolation) without requiring a heavy spec CLI, metadata files, or mandatory multi-file ceremony.
+`product-first-spec@0.1.1` is a lightweight, tool-free, repository-neutral Knowledge Pack for engineers and AI Agents who plan, specify, implement, verify, and ship software changes starting from user behavior. It distills the valuable engineering discipline of spec-driven workflows (living capability specs, change-scoped deltas, pre-proposal exploration, contract-faithful implementation, and history isolation) without requiring a heavy spec CLI, metadata files, or mandatory multi-file ceremony.
 
 Canonical English · [简体中文 companion](./i18n/zh-CN/README.md)
 
@@ -31,10 +31,16 @@ Copy-to-workspace starter templates (covering both full and compact product plan
 
 ## Use
 
-Install `product-first-spec@0.1.0` from the official Registry:
+Install `product-first-spec@0.1.1` from the official Registry:
 
 ```sh
-lore pack install product-first-spec@0.1.0
+lore pack install product-first-spec@0.1.1
+```
+
+Upgrade an existing `0.1.0` installation:
+
+```sh
+lore pack update product-first-spec
 ```
 
 Browse all 14 Practices or start directly from the planning gate:
@@ -51,6 +57,6 @@ This Pack does not require any spec CLI, schema validator, or mandatory folder h
 ## Release history
 
 - `0.1.0` is the initial official Registry release (immutable release ref `product-first-spec-v0.1.0`).
-- `0.1.1` (unreleased candidate) trims Practice bodies by more than half across English and Simplified Chinese (dropping redundant body `When to apply` / `Anti-pattern` / `Why` / narrative `Example` sections while keeping concise frontmatter `anti_patterns`, dense `Decision` bullets, and `Limits`), and adds a 1–3 Practice per-phase retrieval budget + batched `lore get` hint to `decide-spec-and-product-plan-gate`, preserving all 14 Practice IDs.
+- `0.1.1` (immutable release ref `product-first-spec-v0.1.1`) trims Practice bodies by more than half across English and Simplified Chinese (dropping redundant body `When to apply` / `Anti-pattern` / `Why` / narrative `Example` sections while keeping concise frontmatter `anti_patterns`, dense `Decision` bullets, and `Limits`), and adds a 1–3 Practice per-phase retrieval budget + batched `lore get` hint to `decide-spec-and-product-plan-gate`, preserving all 14 Practice IDs.
 
 See [SOURCES.md](./SOURCES.md) for provenance and distillation boundaries.

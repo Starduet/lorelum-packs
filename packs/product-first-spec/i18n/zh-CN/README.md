@@ -1,6 +1,6 @@
 # 产品先行与契约驱动开发
 
-`product-first-spec@0.1.0` 是一个轻量、零工具依赖、仓库中立的知识包，面向从用户行为出发规划、编写规格、实现、验证并交付软件变更的工程师与 AI Agent。它蒸馏了契约驱动工作流真正有价值的工程纪律（现行能力主规格、变更增量、立项前探索、实现期忠实履约与历史方案隔离），同时彻底甩掉沉重的 spec CLI、元数据文件与强制多文件仪式。
+`product-first-spec@0.1.1` 是一个轻量、零工具依赖、仓库中立的知识包，面向从用户行为出发规划、编写规格、实现、验证并交付软件变更的工程师与 AI Agent。它蒸馏了契约驱动工作流真正有价值的工程纪律（现行能力主规格、变更增量、立项前探索、实现期忠实履约与历史方案隔离），同时彻底甩掉沉重的 spec CLI、元数据文件与强制多文件仪式。
 
 [Canonical English](../../README.md) · 当前为简体中文配套阅读版
 
@@ -31,10 +31,16 @@
 
 ## 安装与使用
 
-从官方 Registry 安装 `product-first-spec@0.1.0`：
+从官方 Registry 安装 `product-first-spec@0.1.1`：
 
 ```sh
-lore pack install product-first-spec@0.1.0
+lore pack install product-first-spec@0.1.1
+```
+
+从 `0.1.0` 升级已有安装：
+
+```sh
+lore pack update product-first-spec
 ```
 
 浏览全部 14 条 Practice，或直接从规划分流入口开始：
@@ -51,6 +57,6 @@ lore get product-first-spec.planning.decide-spec-and-product-plan-gate
 ## 发布历史
 
 - `0.1.0` 为首个官方 Registry 正式发布版本（不可变发布 ref：`product-first-spec-v0.1.0`）。
-- `0.1.1`（未发布候选版）将中英文 Practice 正文体量精简过半（去除正文中冗余的 `When to apply` / `Anti-pattern` / `Why` 与叙述性示例，保留精炼 frontmatter `anti_patterns`、高密度 `Decision` 要点与 `Limits` 边界），并在 `decide-spec-and-product-plan-gate` 补入每阶段 1–3 条检索预算与批量 `lore get` 指引，全部 14 个 Practice ID 保持兼容不变。
+- `0.1.1`（不可变发布 ref：`product-first-spec-v0.1.1`）将中英文 Practice 正文体量精简过半（去除正文中冗余的 `When to apply` / `Anti-pattern` / `Why` 与叙述性示例，保留精炼 frontmatter `anti_patterns`、高密度 `Decision` 要点与 `Limits` 边界），并在 `decide-spec-and-product-plan-gate` 补入每阶段 1–3 条检索预算与批量 `lore get` 指引，全部 14 个 Practice ID 保持兼容不变。
 
 溯源与蒸馏边界见 [SOURCES.md](../../SOURCES.md)。
