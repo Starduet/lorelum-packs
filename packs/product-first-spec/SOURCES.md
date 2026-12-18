@@ -4,9 +4,9 @@ This Pack distills the high-value engineering discipline of OpenSpec (`explore`,
 
 ## Evidence labels
 
-- **OpenSpec distillation** means a Practice extracts a pure engineering or workflow decision from OpenSpec's core skills (`explore`, `propose`, `apply-change`, `update-change`, `sync-specs`, `archive-change`) while stripping CLI plumbing and mandatory ceremony.
-- **Rule-explicit** means a governing rule in the main Lorelum repository explicitly states the requirement (`AGENTS.md` change-scale gate, product-first planning, UX/failure handling, and `documentation-governance` contract).
-- **Exemplar-derived** means a Practice generalizes patterns demonstrated by mature product plans (full user-facing plans like `define-cli-version-update-policy` and compact 25-line refactor plans like `reclaim-idle-model-memory`).
+- **OpenSpec distillation** means a Practice extracts a pure engineering or workflow decision from [OpenSpec](https://github.com/Fission-AI/OpenSpec)'s core skills (`explore`, `propose`, `apply-change`, `update-change`, `sync-specs`, `archive-change`) while stripping CLI plumbing and mandatory ceremony.
+- **Rule-explicit** means a governing rule in the public Lorelum main repository explicitly states the requirement: [`lorelum/lorelum` AGENTS.md](https://github.com/lorelum/lorelum/blob/main/AGENTS.md) (change-scale gate, product-first planning, UX/failure handling) and [`lorelum/lorelum` openspec/specs/documentation-governance/spec.md](https://github.com/lorelum/lorelum/blob/main/openspec/specs/documentation-governance/spec.md).
+- **Exemplar-derived** means a Practice generalizes patterns observed in maintainer working-tree change plans (sanitized from active/historical Lorelum product plans such as CLI version-update policy and idle model memory reclamation; these working-tree plans are not cited as immutable public URLs and all repository-private details are stripped).
 - **Author generalization** means repository-specific filenames, CLI-only phrasing, or archive mechanics were abstracted into tool-free, multi-domain decisions (CLIs, HTTP APIs, web apps, services, SDKs, single-file RFCs).
 
 ## Practice map

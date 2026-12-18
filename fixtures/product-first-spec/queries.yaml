@@ -75,7 +75,7 @@ queries:
     kind: neighbor
     resembles: product-first-spec.planning.keep-change-layers-distinct-and-synced
     expect: product-first-spec.execution.protect-agreed-behavior-during-implementation
-    text: "the product plan and spec delta are fully aligned, but while coding I hit a tricky Windows wrapper quirk and am tempted to quietly drop that verification step and mark the slice finished"
+    text: "the product plan and spec delta are fully aligned, but while coding I hit a tricky SQLite write-lock timing issue and am tempted to quietly drop that verification step and mark the slice finished"
 
   # product.trace-end-to-end-user-journeys-with-concrete-examples
   - id: product.trace-end-to-end-user-journeys-with-concrete-examples.p1

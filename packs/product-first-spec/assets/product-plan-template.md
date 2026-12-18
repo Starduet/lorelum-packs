@@ -1,6 +1,6 @@
 # Product Experience Plan Template
 
-Copy this starter into your active change workspace (for example `changes/<change>/product.md`, a single change Markdown file, or a PR planning section) before editing. Scale the sections to the change: use the **Full Plan** for new user-visible capabilities, or the **Compact Variant** at the bottom for contract-preserving internal refactors. No separate `proposal.md` is required—goal, scope, and non-goals live here. For the decisions behind these sections, retrieve the `product-first-spec.product.*` and `product-first-spec.closure.*` Practices.
+Copy this starter into your active change workspace (for example `changes/<change>/product.md`, a single change Markdown file, or a PR planning section) before editing. Scale the sections to the change: use the **Full Plan** for new user-visible capabilities, or the **Compact Variant** at the bottom for contract-preserving internal refactors. No separate `proposal.md` is required—goal, scope, and non-goals live here. To browse the product-planning and closure Practices behind these sections, run `lore pack list product-first-spec` or query the specific decision with `lore query`.
 
 ---
 

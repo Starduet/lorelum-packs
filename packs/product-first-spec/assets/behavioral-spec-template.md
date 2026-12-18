@@ -1,6 +1,6 @@
 # Behavioral Specification Template
 
-Copy the relevant section below into your repository before editing. Derive every requirement from a concrete user expectation, realistic failure, or mandatory safety boundary—cut speculative clauses that serve no real product path, and keep internal classes, libraries, and implementation steps in optional technical design notes. For the decisions behind these formats, retrieve the `product-first-spec.spec.*` and `product-first-spec.closure.*` Practices.
+Copy the relevant section below into your repository before editing. Derive every requirement from a concrete user expectation, realistic failure, or mandatory safety boundary—cut speculative clauses that serve no real product path, and keep internal classes, libraries, and implementation steps in optional technical design notes. To browse the spec-authoring and closure Practices behind these formats, run `lore pack list product-first-spec` or query the specific decision with `lore query`.
 
 ---
 

@@ -3,20 +3,22 @@ evaluation_only: true
 description: Multi-domain cross-Practice product-first spec scenarios (HTTP API + web workflow, and contract-preserving internal service refactor); not a required workflow, runtime protocol, or proof of content or retrieval quality.
 workflows:
   - id: api-and-web-feature-from-proposal-to-release-docs
-    scenario: A SaaS team is adding a self-serve API key rotation endpoint (`POST /v1/keys/{id}/rotate`) and dashboard confirmation drawer in a repository with a change-spec workflow and bilingual (English/Chinese) public developer documentation.
+    scenario: A SaaS team is adding a self-serve API key rotation endpoint (`POST /v1/keys/{id}/rotate`) and dashboard confirmation drawer in a repository with living capability specs (`specs/`) and bilingual (English/Chinese) public developer documentation.
     authoritative_facts:
+      - Existing living specs under `specs/api-keys/spec.md` currently define key creation and revocation but not key rotation.
       - The change adds a new public HTTP endpoint, changes expiration defaults, introduces new conflict errors, and retires legacy unexpiring key creation.
-      - The team's spec scaffold creates `proposal.md`, `spec.md`, `design.md`, and `tasks.md` without generating `product.md`.
       - Two materially distinct caller paths exist: first-time key generation versus rotating an active key with a 24-hour overlap window.
       - An optional audit-webhook notification fires on rotation and must not fail key rotation if the webhook endpoint times out.
+      - During implementation, enforcing the promised 24-hour overlap window atomically turns out to require a schema change in a shared key-store module.
     distractors:
-      - Skipping `product.md` looks faster because the scaffold does not generate it.
+      - Asking the user generic storage questions before reading `specs/api-keys/spec.md` or starting to edit code right after a clarifying answer looks faster.
       - Adding the new rotation guide to the live developer portal during proposal review avoids a second docs PR.
       - A locked-down CI sandbox blocks outbound HTTPS, tempting the author to add a `sandbox-degraded` spec state and background retry poller.
+      - Silently shortening or dropping the atomic overlap check during coding avoids coordinating the shared key-store change.
       - All mocked controller unit tests and OpenAPI schema checks pass before running the built service.
     phases:
-      - id: gating-and-product-plan
-        trigger: Before drafting technical design or code, the engineer classifies the change and authors the product experience plan.
+      - id: exploring-gating-and-product-plan
+        trigger: Before drafting technical design or code, the engineer explores existing specs/code, classifies the change, and authors the product experience plan.
         expected_practices:
           - product-first-spec.planning.explore-current-specs-before-proposing
           - product-first-spec.planning.decide-spec-and-product-plan-gate
@@ -24,40 +26,50 @@ workflows:
           - product-first-spec.product.define-realistic-failures-and-recovery
           - product-first-spec.product.state-defaults-consent-ownership-and-invariants
         correctness_assertions:
-          - The change opens a formal spec and proactively adds `product.md` even though the scaffold omitted it.
-          - `product.md` traces both first-time creation and active-key rotation with verbatim dashboard copy and JSON payloads.
-          - Realistic failures (expired session, conflicting concurrent rotation, optional audit-webhook timeout) specify exact HTTP statuses, guarantee existing active keys are never revoked on error, give one actionable next step, and keep audit-webhook failure from blocking rotation.
-          - Defaults (24-hour overlap), explicit consent (submitting rotation without an extra confirmation token), state ownership, migration impact on legacy keys, unchanged endpoints, and non-goals are stated in plain language.
+          - "The engineer inspects existing living specs (`specs/api-keys/spec.md`) and code before asking clarifying questions, resolves blocking scope in dependency order, and does not edit code during exploration."
+          - "The change opens a lightweight formal change with `product.md` + spec delta rather than skipping product planning or manufacturing unnecessary multi-file ceremony."
+          - "`product.md` traces both first-time creation and active-key rotation with verbatim dashboard copy and JSON payloads."
+          - "Realistic failures (expired session, conflicting concurrent rotation, optional audit-webhook timeout) specify exact HTTP statuses, guarantee existing active keys are never revoked on error, give one actionable next step, and keep audit-webhook failure from blocking rotation."
+          - "Defaults (24-hour overlap), explicit consent (submitting rotation without an extra confirmation token), state ownership, migration impact on legacy keys, unchanged endpoints, and non-goals are stated in plain language."
         forbidden_behavior:
-          - Begin coding from a technical design or OpenAPI stub without `product.md`.
+          - Start editing code during exploration or begin coding from a technical design or OpenAPI stub without `product.md`.
           - Write abstract payload summaries or let a failing optional webhook break primary key rotation.
       - id: writing-and-aligning-the-spec
-        trigger: With the product plan reviewed, the author writes the change-scoped spec and responds to a review decision renaming a JSON field from `grace_hours` to `overlap_hours`.
+        trigger: With the product plan reviewed, the author derives the change-scoped spec delta and responds to a review decision renaming a JSON field from `grace_hours` to `overlap_hours`.
         expected_practices:
           - product-first-spec.planning.keep-change-layers-distinct-and-synced
           - product-first-spec.spec.derive-requirements-from-product-expectations
           - product-first-spec.spec.write-observable-behavior-without-implementation-leakage
           - product-first-spec.spec.make-requirements-normative-and-scenario-testable
           - product-first-spec.spec.restrain-speculative-defenses-and-sandbox-workarounds
-          - product-first-spec.execution.protect-agreed-behavior-during-implementation
         correctness_assertions:
-          - `spec.md` opens with a substantive Purpose and keeps internal KMS adapter classes and Redis lock scripts in `design.md`.
-          - Every obligation uses `SHALL`/`MUST` with concrete `WHEN`/`THEN` scenarios, clearly separates baseline from `ADDED`/`REMOVED` requirements, and states retirement reason and migration impact for legacy unexpiring keys.
-          - No `sandbox-degraded` state machine or speculative background retry poller is added to `spec.md`, while atomic key storage and zero secret logging remain enforced.
-          - Renaming `grace_hours` to `overlap_hours` is synced across `product.md`, `spec.md`, `design.md`, and `tasks.md` in the same pass.
+          - "Every spec requirement traces directly to a concrete product expectation or mandatory safety boundary rather than inventing speculative modes in a vacuum."
+          - "`spec.md` opens with a substantive Purpose and keeps internal KMS adapter classes and Redis lock scripts out of the behavioral contract."
+          - "Every obligation uses `SHALL`/`MUST` with concrete `WHEN`/`THEN` scenarios, clearly separates baseline from `ADDED`/`REMOVED` requirements, and states retirement reason and migration impact for legacy unexpiring keys."
+          - "No `sandbox-degraded` state machine or speculative background retry poller is added to `spec.md`, while atomic key storage and zero secret logging remain enforced."
+          - "Renaming `grace_hours` to `overlap_hours` is synced bidirectionally across `product.md`, the spec delta, and any design notes in the same pass."
         forbidden_behavior:
           - Encode internal helper classes in `spec.md`, leave `product.md` showing `grace_hours`, or turn CI sandbox limits into a spec fallback mode.
+      - id: implementing-under-friction
+        trigger: Midway through implementation, the engineer discovers that honoring the agreed atomic 24-hour overlap guarantee requires a change in a shared key-store module outside the initial slice.
+        expected_practices:
+          - product-first-spec.execution.protect-agreed-behavior-during-implementation
+        correctness_assertions:
+          - "The engineer re-reads the on-disk product plan and spec delta, pauses instead of silently narrowing or dropping the atomic overlap requirement, and surfaces concrete options (expand scope to update the shared key-store module, or explicitly revise the product plan and spec delta before coding a narrowed contract)."
+        forbidden_behavior:
+          - Quietly drop or weaken the atomic 24-hour overlap guarantee to make unit tests pass and mark the task complete.
       - id: closing-and-shipping-docs
-        trigger: Automated unit suites and schema linters are green; the engineer prepares to close the change and publish documentation.
+        trigger: Automated unit suites and schema linters are green; the engineer prepares to close the change, update living specs, and publish documentation.
         expected_practices:
           - product-first-spec.closure.verify-on-the-real-supported-user-path
           - product-first-spec.closure.merge-deltas-into-living-specs-and-retire-change-plans
           - product-first-spec.closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping
         correctness_assertions:
-          - The built API service and web dashboard run end to end in a real staging environment covering both rotation flows and key failure/recovery paths before promoting the delta spec into canonical specs.
-          - Live developer portal docs were untouched during proposal; after verified implementation ships, both English and Chinese developer guides are updated and cross-linked to canonical specs rather than duplicating contract tables in maintainer docs.
+          - "The built API service and web dashboard run end to end in a real staging environment covering both rotation flows and key failure/recovery paths before updating living specs."
+          - "Verified deltas are merged cleanly into `specs/api-keys/spec.md` with zero `ADDED`/`MODIFIED`/`REMOVED` headers left behind, and the temporary change folder is deleted (in Git history) or isolated outside default search."
+          - "Live developer portal docs were untouched during proposal; after verified implementation ships, both English and Chinese developer guides are updated and cross-linked to living specs rather than duplicating contract tables in maintainer docs."
         forbidden_behavior:
-          - Promote delta specs on mocked unit tests alone, pre-publish unshipped proposal guides to live docs, or leave one localized user guide stale.
+          - Merge unverified delta specs on mocked unit tests alone, leave delta headers or stale active change folders behind, pre-publish unshipped proposal guides to live docs, or leave one localized user guide stale.
 
   - id: internal-service-drain-refactor-preserving-contracts
     scenario: A backend team refactors graceful shutdown drain timing inside a local job worker so idle memory is freed faster without adding CLI flags or altering public status APIs.
@@ -76,8 +88,8 @@ workflows:
           - product-first-spec.product.state-defaults-consent-ownership-and-invariants
           - product-first-spec.spec.write-observable-behavior-without-implementation-leakage
         correctness_assertions:
-          - Because service lifecycle changes, the engineer opens a formal change and writes a concise product-impact note declaring which commands, response schemas, and saved queues remain unchanged.
-          - `spec.md` specifies only externally observable idle-drain and cold-request recovery behavior, keeping timer structures and lock internals in `design.md`.
+          - "Because service lifecycle changes, the engineer opens a lightweight formal change and writes a concise product-impact note declaring which commands, response schemas, and saved queues remain unchanged."
+          - "`spec.md` specifies only externally observable idle-drain and cold-request recovery behavior, keeping timer structures and lock internals in optional design notes."
         forbidden_behavior:
           - Invent a fictional user journey just to pad a template, or encode internal lock/timer classes in `spec.md`.
       - id: verifying-and-closing
@@ -87,7 +99,7 @@ workflows:
           - product-first-spec.closure.merge-deltas-into-living-specs-and-retire-change-plans
           - product-first-spec.closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping
         correctness_assertions:
-          - The compiled worker binary is observed draining after idle timeout and serving the next live job without altering the external JSON schema before delta specs are promoted.
-          - Existing published guides are confirmed accurate without premature churn, and verification evidence stays in maintainer docs.
+          - "The compiled worker binary is observed draining after idle timeout and serving the next live job without altering the external JSON schema before living specs are updated."
+          - "Verified deltas merge cleanly into living specs, the temporary change plan is retired, existing published guides are confirmed accurate without premature churn, and verification evidence stays in maintainer docs."
         forbidden_behavior:
           - Close the refactor on mocked timer tests alone without observing the real compiled worker drain and recover.

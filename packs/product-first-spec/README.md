@@ -19,12 +19,13 @@ Traditional spec-driven development—and heavy spec-CLI frameworks—typically 
 
 ## Scope
 
-The 14 Practices span four stages:
+The 14 Practices span five stages:
 
 - **`planning/` (3):** Explore current living specs and code before proposing; gate behavior-changing work and scale artifact weight proportionally; keep active product/contract/design layers distinct, bidirectionally synced, and start fresh when intent changes.
 - **`product/` (3):** Walk end-to-end user journeys with verbatim outputs across key situations; specify realistic failures, data safety, auxiliary isolation, and one actionable next step; state defaults, explicit consent, state ownership, migration impact, unchanged contracts, and non-goals.
 - **`spec/` (4):** Derive spec scope from product expectations instead of vacuum speculation; specify externally observable behavior without internal implementation leakage; write normative `SHALL`/`MUST` + `WHEN`/`THEN` clauses with complete `MODIFIED` and `REMOVED` handling; keep speculative defenses and test-sandbox workarounds out of specs while holding data/privacy safety floors.
-- **`closure/` (4):** Protect agreed behavior during implementation instead of silently narrowing or deferring it; verify happy and realistic failure flows on a real supported environment before closure; merge verified deltas cleanly into living capability specs and retire/isolate temporary change plans; keep unshipped proposals out of published user docs and sync user/maintainer docs cleanly after shipping.
+- **`execution/` (1):** Protect agreed behavior during implementation instead of silently narrowing, deferring, or bypassing it when coding hits friction.
+- **`closure/` (3):** Verify happy and realistic failure flows on a real supported environment before closure; merge verified deltas cleanly into living capability specs and retire/isolate temporary change plans; keep unshipped proposals out of published user docs and sync user/maintainer docs cleanly after shipping.
 
 Copy-to-workspace starter templates (covering both full and compact product plans, and both living capability specs and change deltas) are bundled under `assets/`.
 
