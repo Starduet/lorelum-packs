@@ -29,12 +29,27 @@ The 14 Practices span five stages:
 
 Copy-to-workspace starter templates (covering both full and compact product plans, and both living capability specs and change deltas) are bundled under `assets/`.
 
+## Use
+
+Install `product-first-spec@0.1.0` from the official Registry:
+
+```sh
+lore pack install product-first-spec@0.1.0
+```
+
+Browse all 14 Practices or start directly from the planning gate:
+
+```sh
+lore pack list product-first-spec
+lore get product-first-spec.planning.decide-spec-and-product-plan-gate
+```
+
 ## Non-goals
 
 This Pack does not require any spec CLI, schema validator, or mandatory folder hierarchy. Project-specific architectural constraints (such as forbidden protocols, deployment targets, or documentation site paths) belong in each repository's own documentation or project-local Pack. Templates under `assets/` are starting points to adapt, not mandatory forms.
 
 ## Release history
 
-- `0.1.0` is the initial working-tree version; it is not yet an official Registry release.
+- `0.1.0` is the initial official Registry release (immutable release ref `product-first-spec-v0.1.0`).
 
 See [SOURCES.md](./SOURCES.md) for provenance and distillation boundaries.

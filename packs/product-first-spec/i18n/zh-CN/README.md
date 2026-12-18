@@ -29,12 +29,27 @@
 
 `assets/` 中附带可复制改编的完整版/极简版产品方案模板，以及现行主规格/变更增量双格式规格模板。
 
+## 安装与使用
+
+从官方 Registry 安装 `product-first-spec@0.1.0`：
+
+```sh
+lore pack install product-first-spec@0.1.0
+```
+
+浏览全部 14 条 Practice，或直接从规划分流入口开始：
+
+```sh
+lore pack list product-first-spec
+lore get product-first-spec.planning.decide-spec-and-product-plan-gate
+```
+
 ## 非目标
 
 本 Pack 不要求安装任何 spec CLI、schema 校验器或固定目录结构。各仓库私有的架构红线（如特定禁用协议、部署目标或官网文档目录）属于仓库自己的规范或项目本地 Pack。`assets/` 中的模板是起点，不是强制表单。
 
 ## 发布历史
 
-- `0.1.0` 为初始工作树版本，尚未作为官方 Registry 版本发布。
+- `0.1.0` 为首个官方 Registry 正式发布版本（不可变发布 ref：`product-first-spec-v0.1.0`）。
 
 溯源与蒸馏边界见 [SOURCES.md](../../SOURCES.md)。
