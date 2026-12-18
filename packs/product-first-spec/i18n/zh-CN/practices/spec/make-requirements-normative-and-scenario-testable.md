@@ -16,10 +16,10 @@
   必须说明下线原因以及老调用方/存量数据的迁移影响。需要骨架时复制
   [行为规格模板](resource:assets/behavioral-spec-template.md)。
 
-**示例：** `## ADDED` —— _`POST /v1/webhooks` SHALL 在未传 `replace: true` 时拒绝重复 `name`。_
-`#### Scenario: 拒绝重名` —— **WHEN** `invoice-paid` 已存在且省略 `replace`，**THEN** 返回 HTTP
-`409` 并保持原订阅不变。`## REMOVED` —— _旧版 `http://` 注册_（**原因：** 明文暴露负载；**迁移：**
-存量订阅运行至下线日，新建强制要求 `https://`）。
+**示例：** `## ADDED Requirements` —— _`POST /v1/webhooks` SHALL 在未传 `replace: true` 时拒绝重复
+`name`。_ `#### Scenario: 拒绝重名` —— **WHEN** `invoice-paid` 已存在且省略 `replace`，**THEN**
+返回 HTTP `409` 并保持原订阅不变。`## REMOVED Requirements` —— _旧版 `http://` 注册_（**原因：**
+明文暴露负载；**迁移：** 存量订阅运行至下线日，新建强制要求 `https://`）。
 
 **边界：** 调用方可选行为放进 `WHEN` 条件里，系统义务本身仍保持规范词（如
 `WHEN 省略 format，THEN SHALL 返回 application/json`）。正文可用团队协作语言，按仓库惯例保留

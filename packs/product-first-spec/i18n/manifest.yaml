@@ -26,7 +26,7 @@ locales:
       - path: practices/spec/derive-requirements-from-product-expectations.md
         source_digest: sha256:705d00a1611cd25d969e55be1a71f18670aca7b783138bf87b377286962609bc
       - path: practices/spec/make-requirements-normative-and-scenario-testable.md
-        source_digest: sha256:26864dddc97a9494be6f6c2ec11cf2a14bc2fe3cf7ea954e4e9a24798ee5cfe2
+        source_digest: sha256:387a458472381675c665c09be0b58f6c9b3c2c874f99347682d2e372cb9bb642
       - path: practices/spec/restrain-speculative-defenses-and-sandbox-workarounds.md
         source_digest: sha256:92b923476e0776505dfe707d10f9145170713040b8d613e9de9a883de08bfc50
       - path: practices/spec/write-observable-behavior-without-implementation-leakage.md

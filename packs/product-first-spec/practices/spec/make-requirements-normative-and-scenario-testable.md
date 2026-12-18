@@ -32,11 +32,11 @@ self-contained and removals explicit about migration.
   state the retirement reason and migration/impact for existing callers or stored data. Copy
   [behavioral spec template](resource:assets/behavioral-spec-template.md) if you need a starter.
 
-**Example:** `## ADDED` — _`POST /v1/webhooks` SHALL reject duplicate `name` without
+**Example:** `## ADDED Requirements` — _`POST /v1/webhooks` SHALL reject duplicate `name` without
 `replace: true`._ `#### Scenario: Duplicate rejected` — **WHEN** `invoice-paid` exists and `replace`
-is omitted, **THEN** return HTTP `409` and leave the existing webhook intact. `## REMOVED` — _Legacy
-`http://` registration_ (**Reason:** plaintext exposure; **Migration:** existing hooks run until
-sunset, new hooks require `https://`).
+is omitted, **THEN** return HTTP `409` and leave the existing webhook intact.
+`## REMOVED Requirements` — _Legacy `http://` registration_ (**Reason:** plaintext exposure;
+**Migration:** existing hooks run until sunset, new hooks require `https://`).
 
 **Limits:** Put optional caller choices in `WHEN` while keeping the system obligation normative
 (`WHEN format is omitted, THEN return application/json`). Prose may use the team's language while

@@ -51,6 +51,6 @@ This Pack does not require any spec CLI, schema validator, or mandatory folder h
 ## Release history
 
 - `0.1.0` is the initial official Registry release (immutable release ref `product-first-spec-v0.1.0`).
-- `0.1.1` (unreleased candidate) reduces Practice file size by 46.7% (Markdown body by 57.7%, `zh-CN` companions by 48.7%) by dropping redundant body `When to apply` / `Anti-pattern` / `Why` / narrative `Example` sections while keeping concise frontmatter `anti_patterns`, dense `Decision` bullets, and `Limits`, and adds a 1–3 Practice per-phase retrieval budget + batched `lore get` hint to `decide-spec-and-product-plan-gate`, preserving all 14 Practice IDs.
+- `0.1.1` (unreleased candidate) trims Practice bodies by more than half across English and Simplified Chinese (dropping redundant body `When to apply` / `Anti-pattern` / `Why` / narrative `Example` sections while keeping concise frontmatter `anti_patterns`, dense `Decision` bullets, and `Limits`), and adds a 1–3 Practice per-phase retrieval budget + batched `lore get` hint to `decide-spec-and-product-plan-gate`, preserving all 14 Practice IDs.
 
 See [SOURCES.md](./SOURCES.md) for provenance and distillation boundaries.
