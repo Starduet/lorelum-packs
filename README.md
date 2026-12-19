@@ -207,6 +207,14 @@ python scripts/pack-release product-first-spec 0.1.2 --pr 65 --dry-run
 python scripts/pack-release product-first-spec 0.1.2 --pr 65
 ```
 
+`scripts/eval-transcripts` aggregates exact turn, tool-call, `lore`/`openspec` invocation, and token metrics from Antigravity `transcript.jsonl` logs (accepting conversation IDs or direct file paths, with `--baseline` percentage deltas and `--markdown` table output):
+
+```sh
+python scripts/eval-transcripts --run openspec=<cid1> --run pack=<cid2> --baseline openspec --markdown tmp/tokens.md
+```
+
+`scripts/workflows/pack-dev-loop/` provides an Antigravity `run_workflow` script (`run.py` + `workflow.json`) that automates the post-brief Pack development cycle in an isolated worktree: Author implementation, `pack-check` deterministic self-fix (with an Anti-Goodhart fixture guard), optional parallel blind-vs-injected behavioral smoke probes, a zero-history Adversarial Critic <-> Author convergence loop (up to 2 rounds), `eval-transcripts` token accounting, and automated `pr-body.md` generation / optional `OPEN` PR creation (never auto-merges).
+
 ## Repository layout
 
 ```text
@@ -221,8 +229,11 @@ scripts/
   eval-queries
   eval-decisions
   eval-project-layer
+  eval-transcripts
   pack-check
   pack-release
+  workflows/
+    pack-dev-loop/
 packs/
   agentic-coding/
     pack.yaml

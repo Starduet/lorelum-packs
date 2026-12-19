@@ -1,0 +1,117 @@
+{
+  "name": "pack-dev-loop",
+  "description": "Low-intervention Knowledge Pack development loop: isolated worktree -> Author -> deterministic pack-check self-fix -> optional parallel behavioral probes -> zero-history Adversarial Critic <-> Author convergence -> PR packaging (never auto-merges).",
+  "entry": "run.py",
+  "args": {
+    "type": "object",
+    "required": ["pack", "branch", "brief"],
+    "additionalProperties": false,
+    "properties": {
+      "pack": {
+        "type": "string",
+        "description": "Pack directory name under packs/ (e.g. product-first-spec)."
+      },
+      "branch": {
+        "type": "string",
+        "description": "New Git branch name to create from base_ref (fails fast if the local branch already exists)."
+      },
+      "brief": {
+        "type": "string",
+        "description": "Frozen human-approved change brief (goal, target version, scope, non-goals, key constraints)."
+      },
+      "base_ref": {
+        "type": "string",
+        "default": "origin/main",
+        "description": "Git ref to branch from, target for PR base, and compare UTF-8/diff deltas against."
+      },
+      "eval_mode": {
+        "type": "string",
+        "enum": ["none", "keyword", "semantic", "both"],
+        "default": "keyword",
+        "description": "Retrieval evaluation mode passed to scripts/pack-check."
+      },
+      "require_format": {
+        "type": "boolean",
+        "default": false,
+        "description": "Pass --require-format to scripts/pack-check."
+      },
+      "run_probes": {
+        "type": "boolean",
+        "default": true,
+        "description": "Run bounded blind-vs-injected behavioral smoke probes from fixtures/<pack>/practice-catalog.yaml when present."
+      },
+      "probe_limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 12,
+        "default": 4,
+        "description": "Maximum number of practice-catalog entries to probe."
+      },
+      "max_check_fix_rounds": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 3,
+        "default": 2,
+        "description": "Maximum automatic Author self-fix turns when scripts/pack-check fails."
+      },
+      "max_critic_rounds": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 2,
+        "default": 2,
+        "description": "Maximum Critic-driven Author fix cycles (each fix cycle is followed by a verification Critic review)."
+      },
+      "allow_fixture_edits": {
+        "type": "boolean",
+        "default": false,
+        "description": "Anti-Goodhart guard: when false, flags and blocks unauthorized edits under fixtures/."
+      },
+      "allowed_extra_paths": {
+        "type": "array",
+        "items": {"type": "string"},
+        "default": [],
+        "description": "Optional extra repo-relative paths outside packs/<pack>/ allowed for this brief (e.g. [\"README.md\"])."
+      },
+      "open_pr": {
+        "type": "boolean",
+        "default": false,
+        "description": "When true (and gates + Critic approve), push to remote and open an OPEN PR without merging. Default false stops at a verified local branch + generated pr-body.md."
+      },
+      "remote": {
+        "type": "string",
+        "default": "fork",
+        "description": "Git remote to push to when open_pr is true."
+      },
+      "repo": {
+        "type": "string",
+        "default": "lorelum/lorelum-packs",
+        "description": "Target GitHub repo for gh pr create when open_pr is true."
+      },
+      "pr_title": {
+        "type": "string",
+        "description": "Optional explicit PR title (defaults to Conventional Commit title derived from pack and brief)."
+      },
+      "model": {
+        "type": "string",
+        "enum": ["inherit", "flash_lite", "flash", "pro"],
+        "default": "inherit",
+        "description": "Model tier for Author and Adversarial Critic agents."
+      },
+      "eval_model": {
+        "type": "string",
+        "enum": ["inherit", "flash_lite", "flash", "pro"],
+        "default": "flash",
+        "description": "Model tier for parallel behavioral probe responder agents."
+      },
+      "cleanup_worktree": {
+        "type": "boolean",
+        "default": false,
+        "description": "Delete the temporary worktree at the end of the run (automatically true after open_pr succeeds)."
+      },
+      "scripts_dir": {
+        "type": "string",
+        "description": "Optional fallback directory for scripts not yet present in the worktree (worktree scripts always take precedence)."
+      }
+    }
+  }
+}

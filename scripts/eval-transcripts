@@ -1,0 +1,352 @@
+#!/usr/bin/env python3
+"""Aggregate exact token, turn, tool-call, and lore/openspec metrics from Antigravity transcript.jsonl files.
+
+Handles Antigravity's JSON-encoded string values inside `tool_calls[*].args`
+and tokenizes shell command segments cleanly so global boolean flags (such as
+`--json` or `--debug`) never swallow subsequent flags or subcommands.
+
+Usage:
+    python scripts/eval-transcripts --run openspec=<cid1> --run pack011=<cid2> --baseline openspec
+    python scripts/eval-transcripts --run a=/path/to/transcript.jsonl --json --out tmp/tokens.json --markdown tmp/tokens.md
+
+Requires Python 3.9+ (stdlib only).
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as _dt
+import json
+import os
+import re
+import sys
+from pathlib import Path
+from typing import Any
+
+SCHEMA = "eval-transcripts-report/1"
+CMD_SPLIT_RE = re.compile(r"(?:&&|\|\||[;|\r\n]+)")
+TOKEN_RE = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|[^\s]+')
+LORE_VALUED_FLAGS = {"--store-root", "--log-level", "--registry", "--project-root", "--config", "--cwd"}
+LORE_KNOWN_SUBCOMMANDS = {"get", "query", "pack", "validate", "format", "i18n", "index", "describe", "backend", "doctor"}
+
+
+def _now() -> str:
+    return _dt.datetime.now(_dt.timezone.utc).replace(microsecond=0).isoformat()
+
+
+def _default_brain_dir() -> Path:
+    env = os.environ.get("ANTIGRAVITY_BRAIN_DIR")
+    if env:
+        return Path(env)
+    return Path.home() / ".gemini" / "antigravity" / "brain"
+
+
+def resolve_transcript(spec: str, brain_dir: Path) -> Path:
+    """Resolve either a direct transcript path or a conversation ID under brain_dir."""
+    p = Path(spec)
+    if p.is_file():
+        return p.resolve()
+    if p.is_dir():
+        cand = p / ".system_generated" / "logs" / "transcript.jsonl"
+        if cand.is_file():
+            return cand.resolve()
+    cand = brain_dir / spec / ".system_generated" / "logs" / "transcript.jsonl"
+    if cand.is_file():
+        return cand.resolve()
+    raise FileNotFoundError(f"transcript not found for `{spec}` (checked direct path and {cand})")
+
+
+def _unwrap_json_value(val: Any) -> Any:
+    """Unwrap JSON-encoded string values emitted by Antigravity transcript.jsonl tool_calls.args."""
+    if isinstance(val, str) and len(val) >= 2 and val[0] == '"' and val[-1] == '"':
+        try:
+            decoded = json.loads(val)
+            if isinstance(decoded, str):
+                return decoded
+        except json.JSONDecodeError:
+            pass
+    return val
+
+
+def _parse_args_dict(tc: dict[str, Any]) -> dict[str, Any]:
+    raw = tc.get("args") or tc.get("arguments") or {}
+    if isinstance(raw, str):
+        try:
+            raw = json.loads(raw)
+        except json.JSONDecodeError:
+            return {}
+    if not isinstance(raw, dict):
+        return {}
+    return {k: _unwrap_json_value(v) for k, v in raw.items()}
+
+
+def _strip_quotes(tok: str) -> str:
+    if len(tok) >= 2 and tok[0] == tok[-1] and tok[0] in ("'", '"'):
+        return tok[1:-1]
+    return tok
+
+
+def _extract_cli_invocations(cmd: str) -> tuple[list[str], int]:
+    """Return (lore_subcommands_found, openspec_command_count) from a shell command string."""
+    lore_subs: list[str] = []
+    openspec_count = 0
+
+    for segment in CMD_SPLIT_RE.split(cmd):
+        seg = segment.strip()
+        if not seg or seg.startswith("#"):
+            continue
+        tokens = TOKEN_RE.findall(seg)
+        if not tokens:
+            continue
+
+        # Skip leading PowerShell call operator `&`, shell env assignments (`FOO=bar`), or variable assignment (`$x = ...`)
+        idx = 0
+        if len(tokens) >= 3 and tokens[0].startswith("$") and tokens[1] == "=":
+            idx = 2
+        while idx < len(tokens):
+            t = tokens[idx]
+            if t == "&" or (re.match(r"^[A-Za-z_][A-Za-z0-9_]*=", t) and not t.startswith("-")):
+                idx += 1
+                continue
+            break
+        if idx >= len(tokens):
+            continue
+
+        exe_raw = _strip_quotes(tokens[idx]).replace("\\", "/")
+        exe_name = exe_raw.rsplit("/", 1)[-1].lower()
+        rest = [_strip_quotes(t) for t in tokens[idx + 1 :]]
+
+        if exe_name in ("lore", "lore.exe"):
+            # Walk global options cleanly without letting boolean flags swallow the next flag
+            j = 0
+            sub: str | None = None
+            while j < len(rest):
+                tok = rest[j]
+                if tok.startswith("--"):
+                    if "=" in tok:
+                        j += 1
+                        continue
+                    if tok in LORE_VALUED_FLAGS:
+                        j += 2
+                        continue
+                    j += 1
+                    continue
+                if tok.startswith("-"):
+                    j += 1
+                    continue
+                sub = tok.lower()
+                break
+            if sub in LORE_KNOWN_SUBCOMMANDS:
+                lore_subs.append(sub)
+            elif sub is not None or rest:
+                lore_subs.append("other")
+        elif exe_name in ("openspec", "openspec.exe"):
+            openspec_count += 1
+
+    return lore_subs, openspec_count
+
+
+def _basename(path_str: str) -> str:
+    cleaned = path_str.strip().replace("\\", "/")
+    return cleaned.rsplit("/", 1)[-1] if cleaned else ""
+
+
+def analyze_transcript(path: Path, label: str, extract_signals: bool = False) -> dict[str, Any]:
+    events = [json.loads(line) for line in path.read_text(encoding="utf-8", errors="replace").splitlines() if line.strip()]
+    uncached_in = 0
+    cache_read = 0
+    output_tokens = 0
+    turns = 0
+    tool_calls = 0
+    tool_errors = 0
+    lore_breakdown: dict[str, int] = {"get": 0, "query": 0, "pack": 0, "validate": 0, "other": 0}
+    lore_invocations = 0
+    openspec_invocations = 0
+    files_written: list[str] = []
+    seen_files: set[str] = set()
+    models: set[str] = set()
+
+    for ev in events:
+        if ev.get("input_tokens") is not None or ev.get("output_tokens") is not None:
+            turns += 1
+            uncached_in += int(ev.get("input_tokens") or 0)
+            cache_read += int(ev.get("cache_read_tokens") or 0)
+            output_tokens += int(ev.get("output_tokens") or 0)
+        if ev.get("model"):
+            models.add(str(ev["model"]))
+        if ev.get("status") == "ERROR" or (ev.get("exit_code") not in (None, 0)):
+            tool_errors += 1
+
+        for tc in ev.get("tool_calls") or []:
+            tool_calls += 1
+            tname = str(tc.get("name") or "")
+            targs = _parse_args_dict(tc)
+            if tname == "run_command":
+                cmd = str(targs.get("CommandLine") or "")
+                lore_subs, os_cnt = _extract_cli_invocations(cmd)
+                if lore_subs:
+                    lore_invocations += 1
+                    for sub in lore_subs:
+                        if sub in lore_breakdown:
+                            lore_breakdown[sub] += 1
+                        else:
+                            lore_breakdown["other"] += 1
+                if os_cnt:
+                    openspec_invocations += os_cnt
+            elif tname in ("write_file", "edit_file"):
+                fp = str(targs.get("Path") or "").strip()
+                if fp and fp not in seen_files:
+                    seen_files.add(fp)
+                    files_written.append(fp)
+
+    total_prompt = uncached_in + cache_read
+    row: dict[str, Any] = {
+        "label": label,
+        "transcript": str(path),
+        "events": len(events),
+        "models": sorted(models),
+        "turns": turns,
+        "tool_calls": tool_calls,
+        "tool_errors": tool_errors,
+        "lore_shell_calls": lore_invocations,
+        "lore_subcommands": lore_breakdown,
+        "openspec_shell_calls": openspec_invocations,
+        "uncached_input_tokens": uncached_in,
+        "cache_read_tokens": cache_read,
+        "total_prompt_tokens": total_prompt,
+        "output_tokens": output_tokens,
+        "files_touched_count": len(files_written),
+        "files_touched": [_basename(f) for f in files_written],
+    }
+    if extract_signals:
+        signals: list[str] = []
+        if turns > 30:
+            signals.append(f"high_turns ({turns} > 30)")
+        if lore_invocations > 6:
+            signals.append(f"high_lore_calls ({lore_invocations} shell calls)")
+        if lore_breakdown["query"] > 4:
+            signals.append(f"high_lore_queries ({lore_breakdown['query']} queries)")
+        if tool_errors > 2:
+            signals.append(f"elevated_tool_errors ({tool_errors})")
+        row["signals"] = signals
+    return row
+
+
+def _pct_delta(now: int, base: int) -> float | None:
+    if base == 0:
+        return None
+    return round((now - base) / base * 100, 1)
+
+
+def compute_deltas(rows: list[dict[str, Any]], baseline_label: str) -> dict[str, dict[str, float | None]]:
+    base_matches = [r for r in rows if r["label"] == baseline_label]
+    if not base_matches:
+        raise ValueError(f"--baseline `{baseline_label}` not found in runs ({[r['label'] for r in rows]})")
+    base = base_matches[0]
+    out: dict[str, dict[str, float | None]] = {}
+    for r in rows:
+        if r["label"] == baseline_label:
+            continue
+        out[r["label"]] = {
+            "turns_pct": _pct_delta(r["turns"], base["turns"]),
+            "tool_calls_pct": _pct_delta(r["tool_calls"], base["tool_calls"]),
+            "total_prompt_tokens_pct": _pct_delta(r["total_prompt_tokens"], base["total_prompt_tokens"]),
+            "uncached_input_tokens_pct": _pct_delta(r["uncached_input_tokens"], base["uncached_input_tokens"]),
+            "cache_read_tokens_pct": _pct_delta(r["cache_read_tokens"], base["cache_read_tokens"]),
+            "output_tokens_pct": _pct_delta(r["output_tokens"], base["output_tokens"]),
+        }
+    return out
+
+
+def render_markdown(rows: list[dict[str, Any]], baseline_label: str | None, deltas: dict[str, dict[str, float | None]]) -> str:
+    lines = [
+        "| Run | Turns | Tool calls | `lore` / `openspec` | Total Prompt | Uncached In | Cache Read | Output | Files |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    for r in rows:
+        cli_col = f"{r['lore_shell_calls']} / {r['openspec_shell_calls']}"
+        lines.append(
+            f"| {r['label']} | {r['turns']} | {r['tool_calls']} | {cli_col} | "
+            f"{r['total_prompt_tokens']:,} | {r['uncached_input_tokens']:,} | "
+            f"{r['cache_read_tokens']:,} | {r['output_tokens']:,} | {r['files_touched_count']} |"
+        )
+    if baseline_label and deltas:
+        lines.append("")
+        lines.append(f"**Deltas vs. `{baseline_label}`:**")
+        for lbl, d in deltas.items():
+            parts = []
+            for key, title in (
+                ("turns_pct", "turns"),
+                ("total_prompt_tokens_pct", "total prompt"),
+                ("uncached_input_tokens_pct", "uncached in"),
+                ("output_tokens_pct", "output"),
+            ):
+                val = d.get(key)
+                if val is not None:
+                    parts.append(f"{title} `{val:+.1f}%`")
+            lines.append(f"- `{lbl}`: " + ", ".join(parts))
+    return "\n".join(lines) + "\n"
+
+
+def parse_args() -> argparse.Namespace:
+    p = argparse.ArgumentParser(description="Compute exact token, turn, and CLI-call metrics from Antigravity transcript.jsonl logs.")
+    p.add_argument(
+        "--run",
+        action="append",
+        required=True,
+        help="Labeled run as `label=conversation_id_or_path` (repeatable)",
+    )
+    p.add_argument("--brain-dir", type=Path, default=_default_brain_dir(), help="Base Antigravity brain directory for conversation ID resolution")
+    p.add_argument("--baseline", help="Optional label from --run to compute percentage deltas against")
+    p.add_argument("--extract-signals", action="store_true", help="Attach high-churn / RSI signal flags per run")
+    p.add_argument("--json", action="store_true", help="Print JSON report to stdout")
+    p.add_argument("--out", type=Path, help="Write JSON report to file")
+    p.add_argument("--markdown", type=Path, help="Write Markdown comparison table to file")
+    return p.parse_args()
+
+
+def main() -> int:
+    args = parse_args()
+    rows: list[dict[str, Any]] = []
+    for item in args.run:
+        if "=" in item:
+            label, spec = item.split("=", 1)
+        else:
+            label, spec = item, item
+        tpath = resolve_transcript(spec.strip(), args.brain_dir)
+        rows.append(analyze_transcript(tpath, label.strip(), extract_signals=args.extract_signals))
+
+    deltas = compute_deltas(rows, args.baseline) if args.baseline else {}
+    report = {
+        "schema": SCHEMA,
+        "generated": _now(),
+        "baseline": args.baseline,
+        "runs": rows,
+        "deltas": deltas,
+    }
+    md = render_markdown(rows, args.baseline, deltas)
+
+    if args.out:
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        args.out.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    if args.markdown:
+        args.markdown.parent.mkdir(parents=True, exist_ok=True)
+        args.markdown.write_text(md, encoding="utf-8")
+
+    if args.json:
+        print(json.dumps(report, indent=2, ensure_ascii=False))
+    else:
+        print(md, end="")
+        if args.extract_signals:
+            for r in rows:
+                if r.get("signals"):
+                    print(f"signals [{r['label']}]: {', '.join(r['signals'])}")
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except Exception as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        raise SystemExit(1)
