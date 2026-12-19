@@ -1,6 +1,6 @@
 # `pack-creator` 简体中文审阅版
 
-这里是 `pack-creator@0.4.0`（未发布候选版；Registry 当前最新已发布版本为 `0.3.1`）的 28 条 Practice 中文审阅稿。`0.4.0` 保留全部 28 个 Practice ID、阶段、严重级别与资源链接，将中英文正文精炼为高密度决策与边界结构，并把上下文与召回预算、机械检查上移脚本/CI、防磁铁与 Anti-Goodhart 召回评估以及四层实证证据框架融入现有条目。Registry 发布与打 tag 为独立发布步骤，待 `0.4.0` 正式发布后再从 `0.3.1` 升级。
+这里是 `pack-creator@0.4.0`（不可变发布 tag `pack-creator-v0.4.0`）的 28 条 Practice 中文审阅稿。`0.4.0` 保留全部 28 个 Practice ID、阶段、严重级别与资源链接，将中英文正文精炼为高密度决策与边界结构，并把上下文与召回预算、机械检查上移脚本/CI、防磁铁与 Anti-Goodhart 召回评估以及四层实证证据框架融入现有条目。已有 `0.3.1` 安装可通过 `lore pack update pack-creator` 升级。
 
 [`../../practices`](../../practices/) 中的英文 canonical 文件是运行时权威：Practice ID、anti-pattern ID、trigger、动作、例外和发布含义都由英文文件控制。中文文件通过相同相对路径与 canonical 对应，不复制 runtime frontmatter。若中英文意义冲突，应先修正 canonical，再重新同步译文，不能只在中文中另写规则。
 

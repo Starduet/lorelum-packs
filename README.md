@@ -13,7 +13,7 @@ This repository is the official public catalog for installable Lorelum Knowledge
 - [`modern-web-guidance@0.1.0`](./packs/modern-web-guidance/README.md) — 14 Practices distilled from the upstream Modern Web Guidance guides.
 - `issue-pr-etiquette@0.1.1` — 12 repository-neutral Practices for filing issues, opening pull requests, and taking part in reviews: single-problem convergence with testable acceptance criteria, cited evidence, gate classification, single declared scope, conventional titles, cold-reviewer PR bodies, diff hygiene, review discipline, and honest AI-assistance disclosure. Bundles issue and PR skeleton templates as `assets/` resources.
   - [简体中文本地化](./packs/issue-pr-etiquette/i18n/zh-CN/README.md) is available as non-runtime companion content.
-- `pack-creator@0.3.1` — 28 Practices for creating and evaluating Packs. This release updates the resource checklist for evaluating domain Packs in code review. Immutable release ref `pack-creator-v0.3.1`.
+- `pack-creator@0.3.1` — 28 Practices for creating and evaluating Packs, slimmed for high-density decision/boundary guidance with context/retrieval budgets, anti-magnet/Anti-Goodhart retrieval evaluation, and four-layer evidence separation. Immutable release ref `pack-creator-v0.3.1`.
   - [简体中文本地化](./packs/pack-creator/i18n/zh-CN/README.md) is available as non-runtime companion content.
   - [0.3.0 release verification](./fixtures/pack-creator/pack-creator-0.3.0-release.md) records the official Registry upgrade from `0.2.1`, Practice readback, and resource check.
 - `react-web-craft@0.1.1` — 24 Practices for React web application design and performance across component state, async data flow, code loading, rendering, and component composition.
