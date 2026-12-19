@@ -4,8 +4,8 @@ An on-demand, strictly read-only Antigravity `run_workflow` script that harvests
 
 ## What it does (zero repo mutations)
 
-1. **Harvest Signals** — runs `scripts/harvest-signals` across selected sources (`packs`, `github`, `transcripts`), reusing `scripts/pack-check` static checks and `scripts/eval-transcripts` churn detection with automatic redaction of local paths and secret tokens.
-2. **Propose RSI Actions** — invokes a single zero-history read-only Proposer agent that routes every evidence-backed finding into one of three buckets:
+1. **Harvest Signals** — runs `scripts/harvest-signals` across selected sources (`packs`, `github`, `transcripts`), reusing `scripts/pack-check` static checks and `scripts/eval-transcripts` churn detection while filtering out internal workflow/subagent transcripts, scoping `brain-dir` scans to the target repo, and redacting local paths and secret tokens.
+2. **Propose RSI Actions** — invokes a single zero-history Proposer agent inside Antigravity's host-enforced read-only, no-network `research` sandbox (`type_name="research"`), wrapping harvested external data in explicit `<UNTRUSTED_SIGNAL_DATA>` framing and checking `git status` before/after to verify zero mutations. Findings are routed into three buckets:
    - **Deterministic Gate Rules** (mechanical checks that belong in `scripts/pack-check` / CI rather than prose);
    - **Ranked Pack Brief Drafts** (Top-N copy-pasteable `pack-dev-loop` `Args` JSON blocks with `"open_pr": false`);
    - **Meta `pack-creator` Upgrades** (cross-Pack authoring/evaluation lessons).

@@ -45,14 +45,26 @@ except ImportError:  # pragma: no cover
 
 SCHEMA = "signals-report/1"
 CORRECTION_CUE_RE = re.compile(
-    r"(过度防御|误报|漏了|漏掉|太长|太重|不通用|Request changes|Blocking|over-?defens|false positive|bloat|regression|missing|broken)",
+    r"(过度防御|误报|漏了|漏掉|太长|太重|不通用|Request changes|需在本 PR 修复|over-?defens|false positive|bloat|regression)",
     re.IGNORECASE,
 )
+INTERNAL_AGENT_MARKERS = (
+    "When you are done, call the finish tool",
+    "You are a read-only RSI",
+    "You are an independent, zero-history Adversarial Critic",
+    "You are the Knowledge Pack Author",
+    "You are answering a single blind",
+    "You are scoring a blind-vs-injected",
+)
 REDACT_PATTERNS = [
+    (re.compile(r"-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----"), "<redacted-private-key>"),
     (re.compile(r"[A-Za-z]:\\Users\\[^\s\"'`<>]+"), "<local-path>"),
+    (re.compile(r"[A-Za-z]:/(?:Users|home)/[^\s\"'`<>]+"), "<local-path>"),
     (re.compile(r"[A-Za-z]:\\(?:[^\\\s\"'`<>]+\\)+[^\s\"'`<>]*"), "<local-path>"),
+    (re.compile(r"[A-Za-z]:/(?:[^/\s\"'`<>]+/)+[^\s\"'`<>]*"), "<local-path>"),
     (re.compile(r"/Users/[A-Za-z0-9._-]+/[^\s\"'`<>]*"), "<local-path>"),
     (re.compile(r"/home/[A-Za-z0-9._-]+/[^\s\"'`<>]*"), "<local-path>"),
+    (re.compile(r"\bgithub_pat_[A-Za-z0-9_]{20,}\b"), "<redacted-token>"),
     (re.compile(r"\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}\b"), "<redacted-token>"),
     (re.compile(r"\bsk-[A-Za-z0-9_-]{20,}\b"), "<redacted-key>"),
     (re.compile(r"\bAKIA[0-9A-Z]{16}\b"), "<redacted-aws-key>"),
@@ -84,15 +96,63 @@ def _load_sibling_module(scripts_dir: Path, mod_name: str, filename: str) -> Any
     return mod
 
 
+def _extract_first_user_input(tp: Path) -> tuple[str | None, str]:
+    """Return (source, body) for the first USER_INPUT event in a transcript."""
+    try:
+        with tp.open("r", encoding="utf-8", errors="replace") as fh:
+            for line in fh:
+                if not line.strip():
+                    continue
+                try:
+                    ev = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                if ev.get("type") == "USER_INPUT":
+                    content = str(ev.get("content") or "")
+                    m_req = re.search(r"<USER_REQUEST>(.*?)</USER_REQUEST>", content, flags=re.S)
+                    body = (m_req.group(1) if m_req else content).strip()
+                    return ev.get("source"), body
+    except OSError:
+        return None, ""
+    return None, ""
+
+
+def _is_internal_workflow_session(tp: Path) -> bool:
+    """Detect internal workflow/subagent runs so harvest-signals never self-ingests them."""
+    source, body = _extract_first_user_input(tp)
+    if not body:
+        return True
+    if source and source != "USER_EXPLICIT":
+        return True
+    return any(marker in body for marker in INTERNAL_AGENT_MARKERS)
+
+
+def _session_matches_repo_scope(tp: Path, repo_name: str) -> bool:
+    """Check whether a transcript actually involves the target repo (avoid scanning unrelated private repos)."""
+    needle = repo_name.lower()
+    try:
+        with tp.open("r", encoding="utf-8", errors="replace") as fh:
+            for line in fh:
+                low = line.lower()
+                if needle in low:
+                    return True
+    except OSError:
+        return False
+    return False
+
+
 def harvest_transcripts(
     et_mod: Any,
     brain_dir: Path,
     explicit: list[str],
     since_days: int,
     limit: int,
+    repo_scope: str | None = None,
 ) -> dict[str, Any]:
     warnings: list[str] = []
     targets: list[tuple[str, Path]] = []
+    skipped_internal = 0
+    skipped_other_repo = 0
 
     if explicit:
         for spec in explicit:
@@ -115,7 +175,15 @@ def harvest_transcripts(
             if mtime >= cutoff:
                 candidates.append((mtime, cid_dir.name, tp))
         candidates.sort(key=lambda x: -x[0])
-        for _, cid, tp in candidates[:limit]:
+        for _, cid, tp in candidates:
+            if len(targets) >= limit:
+                break
+            if _is_internal_workflow_session(tp):
+                skipped_internal += 1
+                continue
+            if repo_scope and not _session_matches_repo_scope(tp, repo_scope):
+                skipped_other_repo += 1
+                continue
             targets.append((cid, tp))
     else:
         warnings.append(_redact(f"brain directory not found: {brain_dir}"))
@@ -126,9 +194,8 @@ def harvest_transcripts(
         try:
             row = et_mod.analyze_transcript(tp, cid, extract_signals=True)
         except Exception as exc:
-            warnings.append(f"failed to parse transcript {cid}: {exc}")
+            warnings.append(_redact(f"failed to parse transcript {cid}: {exc}"))
             continue
-        # Only keep runs that actually had model turns and either signals or lore/openspec activity
         runs.append(
             {
                 "conversation_id": cid,
@@ -157,9 +224,10 @@ def harvest_transcripts(
             if ev.get("type") != "USER_INPUT":
                 continue
             content = str(ev.get("content") or "")
-            # Strip XML wrapper tags if present
             m_req = re.search(r"<USER_REQUEST>(.*?)</USER_REQUEST>", content, flags=re.S)
             body = m_req.group(1) if m_req else content
+            if any(marker in body for marker in INTERNAL_AGENT_MARKERS):
+                continue
             m_cue = CORRECTION_CUE_RE.search(body)
             if m_cue:
                 correction_cues.append(
@@ -174,6 +242,8 @@ def harvest_transcripts(
     flagged_runs = [r for r in runs if r["signals"]]
     return {
         "scanned": len(runs),
+        "skipped_internal_sessions": skipped_internal,
+        "skipped_other_repo_sessions": skipped_other_repo,
         "flagged_count": len(flagged_runs),
         "flagged_runs": flagged_runs,
         "correction_cues": correction_cues[:25],
@@ -185,45 +255,51 @@ def harvest_github(repo: str, pr_limit: int, issue_limit: int) -> dict[str, Any]
     warnings: list[str] = []
     gh_bin = shutil.which("gh")
     if not gh_bin:
-        return {"open_issues": [], "recent_prs": [], "warnings": ["gh CLI not found on PATH"]}
+        return {"repo": repo, "open_issues": [], "recent_prs": [], "warnings": ["gh CLI not found on PATH"]}
 
     open_issues: list[dict[str, Any]] = []
     recent_prs: list[dict[str, Any]] = []
 
-    iss = subprocess.run(
-        [gh_bin, "issue", "list", "--repo", repo, "--state", "open", "--limit", str(issue_limit), "--json", "number,title,labels,url,updatedAt"],
-        capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=30.0,
-    )
-    if iss.returncode == 0 and iss.stdout.strip():
-        for item in json.loads(iss.stdout):
-            open_issues.append(
-                {
-                    "number": item.get("number"),
-                    "title": item.get("title"),
-                    "labels": [lb.get("name") for lb in (item.get("labels") or []) if lb.get("name")],
-                    "url": item.get("url"),
-                }
-            )
-    else:
-        warnings.append(f"gh issue list failed: {(iss.stderr or iss.stdout).strip()[:200]}")
+    try:
+        iss = subprocess.run(
+            [gh_bin, "issue", "list", "--repo", repo, "--state", "open", "--limit", str(issue_limit), "--json", "number,title,labels,url,updatedAt"],
+            capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=30.0,
+        )
+        if iss.returncode == 0 and iss.stdout.strip():
+            for item in json.loads(iss.stdout):
+                open_issues.append(
+                    {
+                        "number": item.get("number"),
+                        "title": item.get("title"),
+                        "labels": [lb.get("name") for lb in (item.get("labels") or []) if lb.get("name")],
+                        "url": item.get("url"),
+                    }
+                )
+        else:
+            warnings.append(_redact(f"gh issue list failed: {(iss.stderr or iss.stdout).strip()[:200]}"))
+    except (subprocess.TimeoutExpired, OSError, json.JSONDecodeError) as exc:
+        warnings.append(_redact(f"gh issue list degraded: {exc}"))
 
-    prs = subprocess.run(
-        [gh_bin, "pr", "list", "--repo", repo, "--state", "all", "--limit", str(pr_limit), "--json", "number,title,state,reviewDecision,url,mergedAt"],
-        capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=30.0,
-    )
-    if prs.returncode == 0 and prs.stdout.strip():
-        for item in json.loads(prs.stdout):
-            recent_prs.append(
-                {
-                    "number": item.get("number"),
-                    "title": item.get("title"),
-                    "state": item.get("state"),
-                    "review_decision": item.get("reviewDecision") or "",
-                    "url": item.get("url"),
-                }
-            )
-    else:
-        warnings.append(f"gh pr list failed: {(prs.stderr or prs.stdout).strip()[:200]}")
+    try:
+        prs = subprocess.run(
+            [gh_bin, "pr", "list", "--repo", repo, "--state", "all", "--limit", str(pr_limit), "--json", "number,title,state,reviewDecision,url,mergedAt"],
+            capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=30.0,
+        )
+        if prs.returncode == 0 and prs.stdout.strip():
+            for item in json.loads(prs.stdout):
+                recent_prs.append(
+                    {
+                        "number": item.get("number"),
+                        "title": item.get("title"),
+                        "state": item.get("state"),
+                        "review_decision": item.get("reviewDecision") or "",
+                        "url": item.get("url"),
+                    }
+                )
+        else:
+            warnings.append(_redact(f"gh pr list failed: {(prs.stderr or prs.stdout).strip()[:200]}"))
+    except (subprocess.TimeoutExpired, OSError, json.JSONDecodeError) as exc:
+        warnings.append(_redact(f"gh pr list degraded: {exc}"))
 
     return {"repo": repo, "open_issues": open_issues, "recent_prs": recent_prs, "warnings": warnings}
 
@@ -292,6 +368,10 @@ def harvest_packs(pc_mod: Any, repo_root: Path, max_desc_chars: int, max_body_by
     return {"packs": rows, "warnings": []}
 
 
+def _md_cell(text: str) -> str:
+    return text.replace("|", "\\|").replace("\r", " ").replace("\n", " ")
+
+
 def render_markdown(report: dict[str, Any]) -> str:
     lines = [f"# RSI Signal Harvest (`{report['generated']}`)", ""]
     if "packs" in report["sources"]:
@@ -300,7 +380,7 @@ def render_markdown(report: dict[str, Any]) -> str:
         lines.append("| Pack | Ver | Practices | Desc chars | Avg Body (UTF-8 B) | Queries | Baselines | Findings |")
         lines.append("| --- | --- | ---: | ---: | ---: | :---: | ---: | --- |")
         for r in report["sources"]["packs"]["packs"]:
-            f_str = "; ".join(r["findings"]) if r["findings"] else "clean"
+            f_str = _md_cell("; ".join(r["findings"]) if r["findings"] else "clean")
             lines.append(
                 f"| `{r['pack']}` | `{r['version']}` | {r['practice_count']} | {r['description_chars']} | "
                 f"{r['en_body_avg_bytes']:,} | {'yes' if r['has_queries'] else 'no'} | "
@@ -356,6 +436,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--transcript", action="append", default=[], help="Explicit conversation ID or transcript.jsonl path (repeatable)")
     p.add_argument("--since-days", type=int, default=14, help="Lookback window in days when scanning brain-dir")
     p.add_argument("--limit", type=int, default=12, help="Max recent transcripts to scan from brain-dir")
+    p.add_argument("--all-repos", action="store_true", help="When scanning brain-dir, include transcripts outside the target repo scope (default filters to sessions referencing the target repo)")
     p.add_argument("--max-description-chars", type=int, default=650, help="Soft threshold for pack.yaml description length")
     p.add_argument("--max-practice-body-bytes", type=int, default=3200, help="Soft threshold for single Practice body bytes")
     p.add_argument("--repo-root", type=Path, help="Explicit repository root containing packs/ and fixtures/ (default: parent of scripts/)")
@@ -390,7 +471,10 @@ def main() -> int:
     if "transcripts" in selected:
         et_mod = _load_sibling_module(scripts_dir, "eval_transcripts_lib", "eval-transcripts")
         brain_dir = args.brain_dir or et_mod._default_brain_dir()
-        sources_out["transcripts"] = harvest_transcripts(et_mod, brain_dir, args.transcript, args.since_days, args.limit)
+        repo_scope = None if args.all_repos else args.repo.split("/")[-1]
+        sources_out["transcripts"] = harvest_transcripts(
+            et_mod, brain_dir, args.transcript, args.since_days, args.limit, repo_scope=repo_scope
+        )
         warnings.extend(sources_out["transcripts"].get("warnings") or [])
 
     report = {

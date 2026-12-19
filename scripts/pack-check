@@ -552,6 +552,7 @@ def _discover_latest_baseline(
     fixtures_dir: Path | None,
     eval_mode: str,
     pack_name: str,
+    expected_fixture_set: str | None = None,
 ) -> Path | None:
     """Return the newest eval-queries-run/1 baseline JSON under fixtures/<pack>/baselines/."""
     if not fixtures_dir:
@@ -570,6 +571,9 @@ def _discover_latest_baseline(
             continue
         bpack = (data.get("pack") or {}).get("name")
         if bpack and bpack != pack_name:
+            continue
+        bfixture = data.get("fixture_set")
+        if expected_fixture_set and bfixture and bfixture != expected_fixture_set:
             continue
         modes = data.get("modes") or {}
         covered = sum(1 for m in requested if (modes.get(m) or {}).get("results"))
@@ -638,8 +642,12 @@ def check_eval_and_install(
                 qdoc = yaml.safe_load(queries_file.read_text(encoding="utf-8")) or {}
             except (OSError, yaml.YAMLError):
                 qdoc = {}
+            expected_fixture_set = qdoc.get("fixture_set") if isinstance(qdoc, dict) else None
             for cname in (qdoc.get("comparison_packs") or []) if isinstance(qdoc, dict) else []:
-                cdir = repo_root / "packs" / str(cname).split("@", 1)[0]
+                short_name = str(cname).split("@", 1)[0]
+                cdir = pack_root.parent / short_name
+                if not (cdir.is_dir() and (cdir / "pack.yaml").is_file()):
+                    cdir = repo_root / "packs" / short_name
                 if cdir.is_dir() and (cdir / "pack.yaml").is_file():
                     cinst = _run_lore_json(lore, ["pack", "install", "--path", str(cdir)], store_root=store_root)
                     if not cinst["ok"]:
@@ -648,7 +656,7 @@ def check_eval_and_install(
             if eval_baseline:
                 resolved_baseline = Path(eval_baseline)
             elif auto_baseline:
-                resolved_baseline = _discover_latest_baseline(fixtures_dir, eval_mode, pack_name)
+                resolved_baseline = _discover_latest_baseline(fixtures_dir, eval_mode, pack_name, expected_fixture_set)
 
             out_json = Path(tmp) / "eval-run.json"
             cmd = [
@@ -735,6 +743,8 @@ def check_eval_and_install(
                         sanitized["store_root"] = None
                         if queries_file.is_relative_to(repo_root):
                             sanitized["fixtures_path"] = queries_file.relative_to(repo_root).as_posix()
+                        else:
+                            sanitized["fixtures_path"] = queries_file.name
                         for mdata in (sanitized.get("modes") or {}).values():
                             if isinstance(mdata, dict):
                                 mdata.pop("regression", None)
@@ -759,6 +769,8 @@ def check_eval_and_install(
                 errors.append(f"eval-queries failed (exit {proc.returncode}): " + " | ".join(tail))
         elif eval_mode != "none":
             warnings.append("skipped eval-queries (no fixtures/<pack>/queries.yaml found)")
+        elif save_baseline:
+            warnings.append("skipped --save-baseline because --eval-mode is none")
 
         return {
             "ok": not errors,
