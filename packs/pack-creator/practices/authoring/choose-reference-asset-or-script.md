@@ -13,58 +13,32 @@ tech_stack:
 title: Choose a Resource Kind by the Reader's Next Action
 ---
 
-## When to apply
-
-You have decided to include a supporting file with a Practice. Before choosing its directory, ask
-what the reader should do with it: read more detail when needed, copy it into their work, or
-explicitly run it for a specific task with a clear stopping point.
-
 ## Guidance
 
-Put material whose next action is reading in `references/`: examples include a long policy, field
-table, evidence note, compatibility matrix, or runbook. Put material whose next action is making a
-task artifact in `assets/`: examples include a report outline, checklist, config skeleton, or
-starter file; instruct the reader to copy it to the intended workspace before editing. Put a
-repeated, deterministic diagnostic, check, or conversion in `scripts/`; the linking Practice must
-name when it is useful, its inputs and expected output, and any end condition needed for its use.
+**Decision:** Place each supplementary Pack file into `references/`, `assets/`, or `scripts/`
+according to the reader's next action—read on demand, copy before editing, or explicitly run when
+authorized. Matching the directory to the consumption action establishes safe defaults without
+per-file descriptors, avoiding wasted context loading and accidental execution assumptions.
 
-Use the smallest resource that supports the next action. Keep scripts explicit and self-contained
-enough to inspect: do not make installation install dependencies, read credentials, connect to a
-service, or execute a script. Stop when a reader can infer one intended action from the directory
-and the Practice's link text, without treating every resource as an executable instruction.
-
-When an author needs a bounded review inventory, they may explicitly run the
-[resource inventory helper](resource:scripts/inspect-resources.py) with the Pack root as its only
-input. It prints JSON file paths and does not replace `lore validate`; run it only when the current
-task authorizes that inspection.
-
-## Anti-pattern
-
-An incident-response Pack stores its report template, a long severity table, and a Python checker in
-one `references/` folder. The Practice says "use the incident resources." A reader opens the wrong
-file, edits the installed template in place, and assumes the Python file ran during installation.
-Renaming the folder still does not tell the reader what to do with each file or what inputs the
-script needs.
-
-## Why
-
-The three directories communicate different safe defaults without requiring a descriptor for every
-file: reference means read on demand, asset means copy before editing, and script means explicitly
-run only when the task authorizes it. That distinction prevents both unnecessary context loading and
-accidental execution assumptions.
+- **`references/` (read on demand):** Store long policies, field tables, evidence notes,
+  compatibility matrices, or runbooks that readers consult only after the immediate decision
+  requires extra detail.
+- **`assets/` (copy before editing):** Store report outlines, checklists, config skeletons, or
+  starter files, and instruct readers to copy them into the target workspace before editing rather
+  than mutating installed Pack files.
+- **`scripts/` (explicitly run when authorized):** Store repeated, deterministic diagnostics,
+  checks, or conversions; state in the linking Practice when it helps, its inputs and expected
+  output, and any stop condition. Keep scripts self-contained and inspectable—installation must
+  never install dependencies, read credentials, contact services, or auto-execute scripts.
+- **Keep resources minimal and bounded:** For a bounded review inventory, an author may explicitly
+  run the [resource inventory helper](resource:scripts/inspect-resources.py) with the Pack root as
+  its only input (it prints JSON file paths and does not replace `lore validate`; run only when the
+  current task authorizes that inspection).
 
 ## Exceptions and boundaries
 
-An asset may be a binary file and a script can legitimately include unlinked helper files. A static
-JSON fixture may be a reference when it is read as evidence, or an asset when it is copied into the
-caller’s output; choose based on the next action, not its extension. This classification does not
-make a script trusted, sandboxed, or portable across host environments. `lore validate` checks file
-structure but does not run scripts or prove their behavior.
-
-## Example
-
-A deployment-review Practice links a cloud-provider compatibility table from `references/`, tells
-the release manager to copy a change-summary skeleton from `assets/`, and links a deterministic diff
-checker under `scripts/` for repositories with a public API change. The Practice names the diff
-range and expected report, while install and retrieval merely preserve the script bytes. Each file’s
-location matches the reader’s next action.
+**Limits:** Choose the directory by next action, not file extension—a static JSON file belongs in
+`references/` when read as evidence or `assets/` when copied into output; assets may be binary and
+scripts may include unlinked helper files. Placing a file in `scripts/` does not make it trusted,
+sandboxed, or portable, and `lore validate` checks structure without running scripts. Stop when a
+reader can infer one safe next action from the directory and link text alone.

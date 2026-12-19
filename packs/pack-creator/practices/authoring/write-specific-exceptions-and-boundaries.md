@@ -13,41 +13,23 @@ tech_stack:
 title: Name Specific Exceptions and Boundaries
 ---
 
-## When to apply
-
-When a condition materially changes or limits the default action, explain it so readers can
-recognize it. Do not invent exceptions or require a separate section when none is needed.
-
 ## Guidance
 
-For each relevant exception, name the observable condition and explain how the default changes.
-Identify protections that must remain and similar cases that still follow the default when those
-facts matter. Delete categories that cannot be tested from available facts; do not aim to cover
-every imaginable edge case.
+**Decision:** Express every exception as an observable condition paired with how the default rule
+changes and which protections must stay intact—never list vague blanket categories like
+"performance, security, or business needs." Concrete boundaries preserve the strength of the default
+while permitting justified overrides; untestable labels turn the rule optional under pressure.
 
-## Anti-pattern
-
-A frontend Pack recommends using the design system's standard interactive components. To avoid
-sounding rigid, the author adds, "unless performance, accessibility, security, or business needs
-require otherwise." The list feels balanced and acknowledges real concerns, but none of the terms
-says when a custom component is justified or which keyboard and focus protections must remain. Any
-preference can now be presented as an exception.
-
-## Why
-
-A specific boundary preserves the strength of the default while allowing justified departures. Vague
-exception categories make the rule optional precisely when pressure makes a shortcut attractive.
+- **State trigger, override, and invariant:** For each material exception, specify the checkable
+  condition, what changes from the default, what protections still hold, and any close look-alike
+  case that must still follow the default.
+- **Prune untestable categories:** Delete broad escape hatches that cannot be verified from
+  available facts, and avoid padding the section with hypothetical edge cases.
 
 ## Exceptions and boundaries
 
-Some Practices have no known exception; do not invent one to fill the section. A controlling law or
-published contract may define a broad category, but cite the concrete condition it imposes. If an
-exception creates a separate recurring decision, give it its own Practice instead of embedding a
-second rule here.
-
-## Example
-
-An operations Pack recommends retrying transient job failures. Its boundary says not to retry an
-operation that can create a second external charge unless the provider accepts an idempotency key or
-the system has a verified compensating action. A timeout before any external request still follows
-the default. The conditions are observable, and the data-integrity protection remains explicit.
+**Limits:** Some Practices have no real exception—omit or leave boundaries minimal rather than
+inventing exceptions to fill a heading. When a controlling law or published contract names a broad
+category, cite the concrete operational condition it imposes. If an exception introduces its own
+recurring decision, promote it to a separate Practice instead of burying a second rule here. Stop
+when every stated boundary is testable from observable facts.

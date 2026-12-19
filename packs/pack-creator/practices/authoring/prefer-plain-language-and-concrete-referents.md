@@ -13,46 +13,24 @@ tech_stack:
 title: Use Plain Words for Concrete Things
 ---
 
-## When to apply
-
-If a first-time reader would have to decode your wording before knowing what to do, revise the
-sentence. Check not only unfamiliar terms but also passages that classify the problem or compare
-other Practices before explaining the reader's situation. This review concerns how you explain the
-guidance; whether its reason is correct and its Example has enough facts are separate questions.
-
 ## Guidance
 
-Start with the situation the reader can recognize and the action that helps. Say who needs to do
-what, to which file, data, or system, and what result they should look for. A category label may
-help index content, but it does not replace that explanation. Keep distinctions between related
-Practices where they affect the choice, after explaining the useful action. If a necessary technical
-term would be unfamiliar, clarify it where it appears, then use it consistently. Prefer an ordinary
-sentence to a coined label followed by a definition; no separate introduction or summary is
-required. Stop when readers and translators can understand the situation, action, and expected
-result without guessing what the words refer to.
+**Decision:** Name the concrete actor, artifact, action, and observable result in plain words
+instead of abstract nouns, compressed jargon, or coined category labels. Concrete referents make
+guidance immediately actionable and prevent different readers or translations from acting on
+conflicting interpretations of the same impressive phrase.
 
-## Anti-pattern
-
-An operations Pack turns incident guidance into "operationalize the observability posture through
-telemetry harmonization." The phrase resembles the policy source and therefore feels precise and
-defensible. But it does not say whether the engineer should align field names, sampling rates, alert
-thresholds, or dashboards, so different readers and translations produce different actions while
-preserving the same impressive words.
-
-## Why
-
-Readers can act on a description of their situation and what to do about it. Abstract labels can
-hide different interpretations, weakening both retrieval matching and human review across languages.
+- **Lead with situation and action:** Start with what the reader recognizes and what to do to which
+  file, data, or system—not a taxonomy or comparison to other Practices. Place cross-Practice
+  distinctions after the core action and only where they change the choice.
+- **Prefer plain sentences over coined labels:** Clarify necessary unfamiliar technical terms inline
+  where they first appear and use them consistently; do not coin a term just to define it or add
+  boilerplate intros and summaries.
 
 ## Exceptions and boundaries
 
-Keep standard domain terms when practitioners use them consistently and the distinction matters.
-Legal or regulatory wording may need to remain exact, but explain the operational object or action
-it governs. Do not replace precise technical language with a longer but equally vague paraphrase.
-
-## Example
-
-A compliance Pack helps reviewers decide whether an exception is auditable. Its source requires the
-request, approver, and governing policy version to be recorded. Instead of "retain sufficient
-exception provenance," the author writes, "Record who requested and approved the exception and which
-policy version allowed it." Reviewers can check each fact, and no new compliance rule was invented.
+**Limits:** Keep standard domain terms when practitioners use them consistently and the distinction
+matters, and keep exact legal or regulatory phrasing while explaining the operational object or
+action it governs. Never replace precise technical wording with a longer, vaguer paraphrase. Stop
+when readers and translators can identify the situation, action, and expected result without
+decoding abstract nouns.

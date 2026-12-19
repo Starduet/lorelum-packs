@@ -13,57 +13,37 @@ tech_stack:
 title: Keep Different Kinds of Pack Evidence Separate
 ---
 
-## When to apply
-
-Before saying a Pack is ready because several checks passed, ask what each check actually showed. A
-valid file, a domain reviewer's approval, the right Practice appearing in a query, and an Agent
-using it well are different results. Keep those differences visible when reporting them together.
-
 ## Guidance
 
-Keep the results in separate groups. Structural checks can show that frontmatter is valid, paths are
-safe, IDs are unique, and the catalog is covered. Human content review checks whether the guidance
-and any decision-relevant context are correct for the domain, not whether every entry contains a
-fixed list of elements. Retrieval runs show which Practices a particular system selected for stated
-queries; selection alone does not establish that the guidance improves decisions.
+**Decision:** Report each Pack evaluation layer separately and scope every readiness claim to what
+that layer directly observed—never let green structural or retrieval checks imply improved
+downstream Agent behavior. Each layer answers a different failure mode; collapsing them hides
+whether a defect lies in syntax, selection, rule clarity, or real-world execution.
 
-To assess added value, compare representative tasks using the same strong model without the Pack
-and with the relevant Practices, keeping other conditions comparable. Record the tasks, model, Pack
-revision, conditions, and observed decision outcomes, including regressions. For each conclusion,
-say which result supports it and exactly what was observed. If a stronger claim was not tested,
-keep the wording narrow. Do not average these groups into a quality score unless a separate
-evaluation contract defines that score.
-
-## Anti-pattern
-
-A team creates an accessibility Pack. The repository’s schema validator passes, all catalog IDs have
-fixture rows, and the fixture files parse. Because the release checklist needs a simple answer and
-the structural results are objective, the author reports that the Pack “has complete accessibility
-guidance and retrieves correctly.” No accessibility reviewer has checked the advice, no retrieval
-system has run the queries, and no Agent task has used the guidance. The neat structural dashboard
-encourages a claim three layers broader than the evidence.
-
-## Why
-
-Each evidence type answers a different question. Mixing them hides what remains unknown and makes
-later reviewers unable to tell whether a failure comes from file structure, content, selection, or
-downstream use. Separate claims allow progress at one layer without pretending the others have
-passed.
+- **Keep four empirical evidence layers distinct (plus human domain review):**
+  - _Deterministic structural checks (`pack-check`):_ prove valid YAML/frontmatter, safe paths,
+    unique IDs, intact links, format parity, and localization sync—nothing about domain accuracy or
+    usefulness.
+  - _Retrieval selection (`eval-queries` + baseline diffs):_ shows which Practices a retrieval
+    backend selects for declared queries versus a matching baseline—not whether following them
+    improves decisions.
+  - _Compliance-framed single-decision probes:_ compare blind vs. injected decisions on the same
+    strong model, calibrated with a corrupted-body control to verify the model is responding to the
+    Practice's actual rule rather than topic priming.
+  - _Real-repository end-to-end A/B runs:_ compare baseline vs. Pack-assisted runs on representative
+    tasks under comparable conditions, recording both decision quality (including regressions) and
+    prompt-token/turn cost.
+- **Keep human domain review separate:** Domain reviewers judge factual correctness and
+  decision-relevant context (not a fixed body template); expert approval is still judgment, not
+  measured retrieval or runtime behavior.
+- **Record exact scope:** For every reported result, state the tasks, model, Pack revision,
+  conditions, observed outcomes, and untested boundaries. Never average separate layers into one
+  composite score unless an explicit evaluation contract defines it.
 
 ## Exceptions and boundaries
 
-One experiment may produce evidence for more than one layer when it directly observes each one, but
-record the observations separately. Expert review is still judgment, not retrieval behavior. A
-successful downstream task may include retrieval evidence, yet one task does not prove broad content
-coverage. This Practice classifies evidence; it does not prescribe a particular evaluation tool or
-fixed benchmark size.
-
-## Example
-
-A privacy Pack revision passes schema and unique-ID checks. Two privacy engineers then review the
-data-deletion Practices and find one exception too broad. After correction, a retrieval run shows
-that deletion queries select the intended Practice while retention queries select its neighbor. A
-small Agent exercise later follows the retrieved deletion guidance but misses a repository-specific
-approval step. The author reports four separate findings—structure passed, reviewed content was
-corrected, sampled retrieval distinguished the neighbors, and downstream behavior still has one
-gap—instead of calling the Pack simply “validated.”
+**Limits:** One experiment may observe more than one layer if each layer's findings are logged
+separately. A single passing downstream task includes retrieval evidence only for that task and
+never proves Pack-wide coverage. This Practice classifies evidence claims rather than mandating one
+benchmark size or runner. Stop when every claim names its supporting layer and explicitly flags what
+was not tested.

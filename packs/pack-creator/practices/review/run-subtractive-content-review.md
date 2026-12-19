@@ -13,51 +13,36 @@ tech_stack:
 title: Remove Content That Does Not Change a Decision
 ---
 
-## When to apply
-
-Once the draft covers the decisions you intended, remove what does not help readers choose or act,
-before translation and release make revisions more costly. Do not aim for the fewest files. Guidance
-still needs to stay separate when its trigger, action, exception, or consequence of failure differs.
-
 ## Guidance
 
-Read each Practice as if it were retrieved alone. Delete a sentence when removing it does not change
-the action, judgment, stopping point, exception, or reason. Remove introductions that only praise
-good engineering, examples that hide the relevant relationships, repeated warnings already stated
-more specifically elsewhere, and tool ceremony that the decision does not require. Compare
-neighboring Practices before merging them: keep both when a realistic query should select one but
-not the other, and sharpen that difference in their `applies_when` and Guidance. Stop when every
-remaining part affects a decision and every Practice answers a different need when retrieved. Do not
-keep deleting just to reduce word or file counts.
+**Decision:** Before translation or release, cut every sentence, boilerplate section, and ceremony
+that does not change a reader's decision while enforcing concrete context budgets—never merge or
+delete Practices solely to shrink file count. Noise competes for retrieval attention and bloats
+every prompt, whereas over-merging erases distinct decision moments and leaves generic advice that
+helps neither query.
 
-## Anti-pattern
-
-An author is preparing a database-reliability Pack for review. The repository has separate Practices
-for verifying backups before release and restoring service during an incident. Reviewers say the
-Pack feels long, and both files mention restoration, so merging them into “test backups and
-restores” looks like a clean reduction. The merge removes the different timing, evidence, and
-stopping conditions: a release-planning query and an active-recovery query now retrieve the same
-generic paragraph, and neither gets the action it needs.
-
-## Why
-
-Generic and repeated content competes for retrieval attention without changing behavior. But a
-smaller file count is not evidence of better content. Subtractive review improves the Pack only when
-it removes noise while preserving differences that let the right Practice answer the right decision.
+- **Delete non-decisive prose in isolation:** Read each Practice alone and remove any sentence whose
+  deletion leaves the action, judgment, stop condition, exception, or causal reason
+  unchanged—including generic engineering praise, decorative examples, repeated warnings, and tool
+  ceremony.
+- **Enforce concrete context and retrieval budgets:**
+  - Keep `pack.yaml` `description` concise (<= 650 chars) as a routing trigger only, since it loads
+    on every SessionStart.
+  - Keep Practice bodies high-density (soft ceiling <= 3,200 UTF-8 bytes) so retrieved entries stay
+    scannable without bloating context.
+  - Bound multi-Practice workflows to a small retrieval budget using shell-neutral batched fetches
+    such as `lore get <id1>; lore get <id2>`.
+- **Promote mechanical checks to scripts/CI:** Move repeatable mechanical invariants—broken links,
+  YAML syntax, README stage counts, local-path/secret hygiene, and baseline diffs—into deterministic
+  scripts or CI gates instead of spending Practice prose on them.
+- **Preserve distinct retrieval targets:** Compare neighbors before merging; keep both whenever a
+  realistic query should select one and not the other, and sharpen that boundary in `applies_when`
+  and Guidance.
 
 ## Exceptions and boundaries
 
-Brief context may stay when a cold reader needs it to understand the action or exception. Two
-Practices may intentionally repeat a necessary fact if each must work alone, but they should not
-duplicate the same decision. This review does not decide whether the Pack covers the right domain
-decisions in the first place, and it does not replace retrieval evaluation with contrasting queries.
-
-## Example
-
-A frontend-accessibility Pack has one Practice for choosing keyboard focus after a modal opens and
-another for announcing asynchronous validation errors to assistive technology. Both drafts repeat a
-paragraph saying to “test accessibility carefully,” and each includes setup steps for one test
-runner. The author deletes the generic paragraph and runner-specific ceremony, keeps the two
-Practices because their triggers and user effects differ, and rewrites each example around its own
-observable decision. Review stops when no remaining sentence is decorative and the two files still
-answer different queries.
+**Limits:** Retain brief context needed by a cold reader to understand an action or exception, and
+allow two standalone Practices to repeat a shared fact when each must work alone (without
+duplicating the same decision). Subtractive review does not replace checking whether the Pack
+targets the right domain decisions or running contrasting retrieval tests. Stop when every remaining
+part changes a decision and each Practice answers a distinct retrieval need.

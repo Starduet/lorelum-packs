@@ -13,42 +13,24 @@ tech_stack:
 title: Explain the Immediate Cause and Effect
 ---
 
-## When to apply
-
-When readers know what to do but need to understand why it matters, explain the direct consequence
-of doing it or leaving it undone. No separate reason section is required.
-
 ## Guidance
 
-Explain what happens if the reader takes or omits the action, starting with the first important
-change in system behavior or in the decision, then say why it affects the outcome. Keep the causal
-chain short and supported by the scenario or source. Remove mission statements and benefits that
-could describe almost any good Practice. Stop when the reason helps readers recognize a similar
-situation where the rule does not apply, or judge whether an exception is justified.
+**Decision:** State the immediate system or decision consequence of taking or omitting the
+action—never substitute distant business ideals or generic reliability slogans. The direct mechanism
+lets readers recognize when the rule applies to new cases and judge whether an exception is safe,
+whereas a broad benefit cannot guide technical choices.
 
-## Anti-pattern
-
-A database Pack requires large indexes to be built with an online method. The source records show
-that blocking index creation held write locks and delayed orders. Because the Pack supports a
-high-level reliability program, the author writes only that "reliable data platforms protect
-customer trust and business continuity." The statement is true and persuasive, but it does not
-explain the lock mechanism, so readers cannot tell why this index operation differs from a harmless
-metadata change.
-
-## Why
-
-The immediate cause lets readers transfer a rule to new situations and identify when its conditions
-are absent. A distant benefit may motivate agreement but cannot guide the technical decision.
+- **Trace the first concrete effect:** Start with the immediate mechanism (e.g., blocking write
+  locks, cross-service token acceptance) and connect it to the decision outcome in one short,
+  source-backed causal link.
+- **Cut generic rationale:** Remove mission statements or benefits that could justify almost any
+  good engineering rule; no dedicated `## Why` heading is required when the causal reason fits
+  directly into guidance.
 
 ## Exceptions and boundaries
 
-Some policy rules are justified by an external obligation rather than a technical mechanism. Name
-the controlling obligation and the direct compliance consequence instead of inventing engineering
-causality. Do not extend the chain beyond what the source supports.
-
-## Example
-
-A security Pack says to verify a token's audience before accepting it. It explains: "Audience
-verification prevents a token issued for another service from being accepted by this service." That
-direct effect explains both the action and its security boundary; a generic claim that validation
-"improves trust" would not.
+**Limits:** When a rule comes from an external legal, regulatory, or contractual obligation rather
+than a technical mechanism, cite the controlling obligation and its direct compliance consequence
+instead of inventing engineering causality. Do not stretch the causal chain beyond what sources
+support. Stop when the explanation lets readers tell whether a similar case triggers the rule or
+qualifies for an exception.

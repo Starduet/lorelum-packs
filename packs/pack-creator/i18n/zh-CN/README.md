@@ -1,21 +1,21 @@
 # `pack-creator` 简体中文审阅版
 
-这里是 `pack-creator@0.3.1` 的 28 条 Practice 中文审阅稿。`0.3.1` 更新了资源评审清单，提供在普通代码评审中验证领域 Pack 使用情况的方法。
+这里是 `pack-creator@0.4.0`（未发布候选版；Registry 当前最新已发布版本为 `0.3.1`）的 28 条 Practice 中文审阅稿。`0.4.0` 保留全部 28 个 Practice ID、阶段、严重级别与资源链接，将中英文正文精炼为高密度决策与边界结构，并把上下文与召回预算、机械检查上移脚本/CI、防磁铁与 Anti-Goodhart 召回评估以及四层实证证据框架融入现有条目。Registry 发布与打 tag 为独立发布步骤，待 `0.4.0` 正式发布后再从 `0.3.1` 升级。
 
 [`../../practices`](../../practices/) 中的英文 canonical 文件是运行时权威：Practice ID、anti-pattern ID、trigger、动作、例外和发布含义都由英文文件控制。中文文件通过相同相对路径与 canonical 对应，不复制 runtime frontmatter。若中英文意义冲突，应先修正 canonical，再重新同步译文，不能只在中文中另写规则。
 
 Practice 正文可以是简短段落，也可以按具体决定的需要展开；标题、解释、示例、例外和停止条件都不是统一必备项。写作选择不改变运行时必需的元数据或结构化 anti-pattern 字段。
 
-## 导航（28 条）
+## 导航（28 条，7 个阶段）
 
-### 发现（4）
+### 发现 `discovery/`（4）
 
 - [先定义这套 Pack 要改善哪些判断](practices/discovery/define-pack-decision-outcome.md)
 - [选择项目目录层还是 Registry 发布版](practices/discovery/choose-project-local-or-registry-release.md)
 - [每条重要规则都要有可追溯的依据](practices/discovery/ground-content-in-sources-and-observed-needs.md)
 - [找出整套 Pack 应该在什么时候提供帮助](practices/discovery/identify-retrieval-moments.md)
 
-### 设计（5）
+### 设计 `design/`（5）
 
 - [根据任务与知识特点设计 Pack 内容](practices/design/derive-pack-content-from-task-needs.md)
 - [一条 Practice 只处理一个可独立出现的决定](practices/design/decompose-one-decision-per-practice.md)
@@ -23,7 +23,7 @@ Practice 正文可以是简短段落，也可以按具体决定的需要展开�
 - [让每条 Practice 脱离相邻文件也能直接使用](practices/design/keep-each-practice-standalone.md)
 - [把会竞争同一查询的相邻 Practice 区分开](practices/design/separate-neighboring-triggers.md)
 
-### 写作（11）
+### 写作 `authoring/`（11）
 
 - [原因要写动作直接造成的结果](practices/authoring/explain-the-direct-causal-reason.md)
 - [按读者下一步动作选择 reference、asset 或 script](practices/authoring/choose-reference-asset-or-script.md)
@@ -37,22 +37,22 @@ Practice 正文可以是简短段落，也可以按具体决定的需要展开�
 - [`applies_when` 要能选中这一条，而不是整个主题](practices/authoring/write-discriminating-applies-when.md)
 - [例外要写成读者能识别的具体条件](practices/authoring/write-specific-exceptions-and-boundaries.md)
 
-### 评估（4）
+### 审查 `review/`（1）
+
+- [删除不能改变决定的内容](practices/review/run-subtractive-content-review.md)
+
+### 评估 `evaluation/`（4）
 
 - [不同检查结果只能证明各自观察到的事情](practices/evaluation/separate-structural-and-semantic-evidence.md)
 - [在真实项目语境中验证局部 Pack](practices/evaluation/verify-project-local-pack-activation.md)
 - [用应该匹配和不该匹配的查询一起测试召回](practices/evaluation/test-retrieval-with-contrasting-queries.md)
 - [把资源完整性作为独立证据链验证](practices/evaluation/verify-resource-integrity-without-overclaiming.md)
 
-### 本地化（1）
+### 本地化 `localization/`（1）
 
 - [本地化要便于人工审阅，但不能产生第二套运行时含义](practices/localization/localize-for-human-review-without-forking-runtime.md)
 
-### 发布（2）
+### 发布 `release/`（2）
 
 - [内容变化要发布为可追溯的新版本](practices/release/preserve-versioned-content-and-provenance.md)
 - [声称发布前先走通用户真正使用的安装路径](practices/release/verify-the-supported-install-path-before-claiming-release.md)
-
-### 审查（1）
-
-- [删除不能改变决定的内容](practices/review/run-subtractive-content-review.md)

@@ -13,58 +13,27 @@ tech_stack:
 title: Publish Changed Content as a Traceable New Version
 ---
 
-## When to apply
-
-When reviewed canonical content is ready to release, or a published version needs a correction,
-choose a new, unchanging version that identifies the exact files. Let reviewers trace important
-rules to public sources, recurring needs you have observed, or your own clearly labeled synthesis.
-Whether users can actually install that release still needs a separate check.
-
 ## Guidance
 
-Freeze the release candidate at one repository commit. If canonical guidance changed after an
-existing release, choose a new version and new release ref instead of moving the old tag or
-replacing its files. Update the Registry entry and human release notes to point to that version only
-when the release object is ready. Record provenance at enough detail for a reviewer to distinguish
-source-explicit requirements, observations of recurring failures, and the author’s generalized
-judgment; do not describe synthesis as measured effectiveness. Preserve source links and the version
-boundary even when a correction changes only wording or resource bytes, because wording can change
-retrieval and a resource-only change still changes the selected artifact. Record whether a release
-changes canonical Practice content, only `references/`/`assets/`/`scripts/` bytes, or both. Stop
-when the version, commit, release ref, canonical files, resource tree, and provenance record all
-identify the same artifact so it can be reproduced. Installation proof comes next.
+**Decision:** Publish every post-release change to canonical Practice text or Pack resource bytes as
+a new immutable version and ref, paired with provenance that separates source-explicit requirements
+from author synthesis. Because wording shifts retrieval and resource-only edits change materialized
+artifacts, mutating an existing tag breaks reproducible installs while vague citations mask
+unverified synthesis.
 
-## Anti-pattern
-
-A network-security Pack already has version `1.0.0` tagged. A maintainer learns that one TLS
-Practice recommends an obsolete cipher and fixes a single paragraph. Creating a new version,
-Registry row, and release note feels heavy for such a small diff, so moving the old tag seems like
-harmless correction. The old install can now produce different guidance on different days, and the
-updated source note says only “industry best practice,” hiding whether the rule came from current
-vendor documentation or author judgment.
-
-## Why
-
-Pack content changes Agent decisions, so an old version must continue to mean the same bytes and
-guidance. A resource-only update can change the reference, asset, or script the next retrieval
-locates even when a Practice digest remains stable. Clear provenance lets reviewers assess the basis
-and limits of a rule without mistaking a reasonable synthesis for published evidence that the Pack
-works.
+- **Bump version and freeze one commit:** Never move an existing release tag or replace files behind
+  a published version—even for wording-only or `references/`/`assets/`/`scripts/`-only updates.
+  Update Registry metadata and release notes only once the new immutable release object is ready,
+  explicitly stating whether the release modifies Practices, resource bytes, or both.
+- **Keep provenance reviewable:** Record sources with enough precision for reviewers to distinguish
+  governing requirements, recurring observed failures, and generalized author synthesis; never
+  describe synthesis as measured behavioral effectiveness.
 
 ## Exceptions and boundaries
 
-Unreleased drafts may change in place when no Registry release or immutable ref promises
-reproducibility. A broken tag or accidentally exposed secret requires repository governance and
-incident handling; do not preserve harmful data merely for immutability. Provenance need not cite
-every ordinary sentence, but material claims and synthesis boundaries must be reviewable. A
-versioned release object does not prove semantic quality or installability.
-
-## Example
-
-An operations Pack updates its incident-severity guidance after the organization publishes a new
-public response policy and maintainers observe that two existing Practices retrieve for the same
-escalation decision. The author revises the trigger boundary, cites the policy for the explicit
-response times, labels the split between the two Practices as Pack-authoring synthesis, and
-publishes the files at a new commit and version. The old tag remains unchanged, so previous installs
-stay reproducible while reviewers can see which parts came from policy and which came from design
-judgment.
+**Limits:** Unreleased drafts may be edited in place until a Registry release or immutable ref
+promises reproducibility. Broken tags or accidentally exposed secrets require repository governance
+and incident remediation—never retain harmful data for immutability. Provenance need not cite
+routine sentences, only material claims and synthesis boundaries. A traceable versioned release
+proves reproducibility only, never semantic quality or installability. Stop when version, commit,
+ref, canonical files, resource tree, and provenance all identify the same reproducible artifact.

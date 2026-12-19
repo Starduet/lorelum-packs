@@ -13,60 +13,30 @@ tech_stack:
 title: Choose a Project Layer or a Registry Release
 ---
 
-## When to apply
-
-Apply before creating a Pack when the guidance may be useful to more than one person, but it is not
-yet clear whether it belongs to one repository or should be installed independently. Decide how the
-guidance will reach its readers. Creating the local files and choosing parent/child precedence come
-later.
-
 ## Guidance
 
-Use a project-local Pack when the guidance belongs to one source tree: what makes it authoritative,
-its terminology, source files, or responsibility for review need to stay with that tree. Put it
-under `.lorelum/packs/<pack-name>/` in the directory where the guidance should begin to apply. It is
-source content: do not run `lore pack install`, create a Registry release, or commit index/cache
-files merely to make it queryable.
+**Decision:** Keep guidance owned by one source tree in a project-local
+`.lorelum/packs/<pack-name>/` layer; reserve versioned Registry releases for reviewed, immutable
+Packs installed into unrelated repositories. Project layers stay immediately queryable with the code
+without polluting a user's Store or committing index state, while Registry releases solve
+reproducible cross-repo distribution.
 
-Use a versioned Registry release when the same reviewed Pack must be installed into unrelated
-repositories or retained as a reproducible public artifact. That is a separate distribution step:
-prepare a version, immutable ref, Registry entry, and supported installation evidence. A local Pack
-can later be promoted, but copy its reviewed canonical files into a new release candidate instead of
-treating one mutable working tree as a Registry artifact.
-
-State who should use the Pack and how it will be maintained in its README or contribution guidance.
-Stop when readers can tell whether editing repository files changes the rules they should follow,
-and whether a Registry release is deliberately out of scope. For the local starter layout and
-commands, see [the project-local Pack guide](resource:references/project-local-packs.md).
-
-## Anti-pattern
-
-A payments service needs three Practices about its own deployment gates, a private staging
-environment, and a generated contract file. The team wants them available while editing that
-repository. An author creates a Registry entry and tells everyone to install the Pack globally,
-because the Pack already has a name and version. The service guidance now depends on a separate
-install/update step, can become stale relative to the repository, and may appear in unrelated
-projects. The correct boundary is a local `.lorelum/packs/payments-delivery/` Pack; a Registry
-release is useful only if the guidance later becomes independently maintained across repositories.
-
-## Why
-
-Project layers make repository-owned guidance immediately available without polluting a user's Store
-or turning derived index state into source control. Registry releases solve a different problem:
-reproducible distribution of a reviewed immutable artifact.
+- **Use a project-local Pack for single-tree authority:** Place guidance whose terms, files, or
+  review ownership evolve with one source tree under `.lorelum/packs/<pack-name>/` where it should
+  start applying. Treat it as source content—do not run `lore pack install`, publish a Registry
+  entry, or commit index/cache artifacts to make it queryable.
+- **Use a Registry release for independent distribution:** When unrelated repositories must install
+  the same reviewed artifact, prepare a version, immutable ref, Registry entry, and
+  supported-install evidence. Promote a local Pack by copying reviewed canonical files into a fresh
+  release candidate rather than treating a mutable working tree as a Registry artifact.
+- **Document audience and ownership:** State in the README or contribution guide who uses the Pack
+  and how it is maintained. For starter layout and commands, see
+  [the project-local Pack guide](resource:references/project-local-packs.md).
 
 ## Exceptions and boundaries
 
-A repository may intentionally contain a public Pack release candidate, but its local behavior and
-its Registry publication are still different facts. A local Pack does not require Git; ordinary
-directories use the same `.lorelum` contract. Do not use a local layer to silently replace an
-organization-wide release when the broader Pack is the intended authority.
-
-## Example
-
-An infrastructure repository has Terraform modules, a release workflow, and an internal ownership
-map that change together. The maintainers create `.lorelum/packs/infrastructure-delivery/` and keep
-the Practices in the same pull requests as those files. A platform team later extracts two rules
-that apply to every service, reviews them without repository-private assumptions, and publishes a
-separate Registry Pack version. The local Pack remains repository-owned; the release is an
-independent artifact with its own provenance.
+**Limits:** A repository may hold a public Pack release candidate, yet its local behavior and
+Registry publication remain separate facts. Local Packs work in ordinary directories without Git. Do
+not use a local layer to silently override an organization-wide Registry release meant to stay
+authoritative. Stop once readers can tell whether editing repository files changes the active rules
+and whether Registry publication is intentionally out of scope.

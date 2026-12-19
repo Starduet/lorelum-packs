@@ -1,45 +1,24 @@
 # 创建项目局部 Pack
 
-## 适用场景
-
-指导需要随一个仓库维护，就先在仓库里创建 Pack 文件，才能让 Practice 出现在 `lore query` 或
-`lore get`
-中。本条说明怎样创建一个 Pack 根目录；父子目录的规则怎样合并、预期规则是否实际生效，还需要另外处理。
-
 ## 具体指导
 
-在局部层应开始生效的目录中执行一次 `lore init`。它会在缺失时创建可编辑的
-`.lorelum/config.yaml`，已有文件保持不变。然后在 `.lorelum/packs/<pack-name>/`
-下创建普通 Pack 根目录：`pack.yaml` 声明名称和版本，`practices/` 放带必需 YAML 元数据的权威 Markdown
-Practice。Git 不是前提。
+**决策：** 使用 `lore init` 初始化局部层，并将权威源文件放在 `.lorelum/packs/<pack-name>/`
+下，绝不把派生的索引或缓存状态提交进仓库。在工作树中保存规范源文件，能让分支、worktree 和日常代码评审直接管理 Pack，无需全局 Store 安装或清理生成产物。
 
-让项目配置保持最小。省略字段即可使用通常的继承或默认行为；只有该目录必须不用选中的用户 Store 时才加
-`base: none`。不要在 `.lorelum`
-下创建索引、向量、模型或 Backend 文件：Lorelum 把查询所需的派生状态放在用户缓存中，需要时从 Pack 源文件重建。
-
-执行 `lore format .lorelum/packs/<pack-name>` 与
-`lore validate .lorelum/packs/<pack-name>`，再从预期目录检查 `lore context status`。用关键字查询和
-`lore get <practice-id>`
-确认源 Practice 可见，无需模型。Pack 校验通过、预期目录能发现它、仓库只含权威源文件和配置而不含派生索引时停止。可复制的目录树、起始 Practice 和命令见[项目局部 Pack 指南](resource:references/project-local-packs.md)。
-
-## 反模式
-
-一个 API 仓库需要临时但应接受审查的兼容性 Pack。作者把它安装到个人 Store，修改已安装的 Pack 文件，还提交 SQLite 索引让同事看到结果。此后同事需要相同 Store 状态，权威来源在仓库外，每次修改还会造成缓存反复更新。正确做法是提交
-`.lorelum/packs/api-compatibility/pack.yaml`
-及权威 Practice；每个用户的缓存仍是可丢弃、可重建的派生状态。
-
-## 原因
-
-项目层包含归仓库所有、从工作目录发现的指导。把 Pack 根目录和权威 Practice 放在仓库中，就能沿用普通审查、分支、工作树和目录操作，不需要全局安装，也不必清理生成文件。
+- **创建项目层与 Pack 根目录：** 在局部层开始生效的目录下运行一次 `lore init`（缺失时创建
+  `.lorelum/config.yaml`，不覆盖已有文件），再在 `.lorelum/packs/<pack-name>/` 下建立 `pack.yaml`
+  与带必需 frontmatter 的英文规范 `practices/` 文件。不要求仓库使用 Git。
+- **保持配置极简且仓库无缓存：** 省略配置字段以沿用默认继承；仅当该目录必须排除用户 Store 时设置
+  `base: none`。切勿在 `.lorelum/`
+  下创建或提交索引、向量、模型或 Backend 文件——Lorelum 将派生查询状态保存在用户缓存中并可从源重建。
+- **无需模型即可本地验证：** 运行 `lore format .lorelum/packs/<pack-name>` 与
+  `lore validate .lorelum/packs/<pack-name>`，在目标目录检查 `lore context status`，并通过
+  `--mode keyword` 查询与 `lore get <practice-id>`
+  确认可见。可复制的起始目录与命令见[项目局部 Pack 指南](resource:references/project-local-packs.md)。
 
 ## 例外与边界
 
-`lore init` 只创建项目层的标记和配置，不会生成 Pack 文件骨架，也不会配置模型。`--project-root`
-适合测试另一个目录；正常使用应在开发者正在编辑的层中运行。本条不发布 Pack；只有独立安装才是目标时才走 Registry 发布路径。
-
-## 示例
-
-服务仓库根目录中，作者运行 `lore init`，创建 `.lorelum/packs/service-delivery/pack.yaml` 和
-`.lorelum/packs/service-delivery/practices/service-delivery.rollback.md`。该 Practice 说明发布审查何时必须要求回滚计划。格式化和校验后，作者在仓库根运行
-`lore query "does this deployment need a rollback plan" --mode keyword`，再用 `lore get`
-读取返回 ID。无需全局安装 Pack、下载模型或提交仓库缓存文件。
+**边界：** `lore init` 只创建
+`.lorelum/config.yaml`，不生成 Pack 骨架也不配置向量模型。排查其他目录时可用
+`--project-root`，日常工作仍应在所编辑目录中执行。本条只负责创建单个局部 Pack 根目录，父子层叠加优先级与 Registry 发布属于独立决定。当 Pack 通过校验、目标目录可发现它且
+`.lorelum/` 下仅有规范源文件与配置时，即可停止。
