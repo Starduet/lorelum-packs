@@ -1,6 +1,6 @@
 # Pack Creator
 
-`pack-creator@0.3.1` is a domain-neutral Knowledge Pack for creating Lorelum Packs whose Practices can be retrieved independently, understood by humans, used as repository-local project layers or versioned releases, evaluated without confusing format success with semantic or behavioral quality, and supplemented with safely routed Pack-native resources.
+`pack-creator@0.4.0` (unreleased candidate; latest Registry release `0.3.1`) is a domain-neutral Knowledge Pack for creating Lorelum Packs whose Practices can be retrieved independently, understood by humans, used as repository-local project layers or versioned releases, evaluated without confusing format success with semantic or behavioral quality, and supplemented with safely routed Pack-native resources.
 
 Canonical English · [简体中文 companion](./i18n/zh-CN/README.md)
 
@@ -37,6 +37,16 @@ Repository-owned guidance lives under `.lorelum/packs/<pack-name>/`, where a nor
 
 Read [the project-local Pack guide](resource:references/project-local-packs.md) for the starter tree and verification sequence. A local Pack does not need `lore pack install`, a Registry entry, or a tag. Registry publication is for a separately versioned Pack that must be installed into unrelated repositories.
 
+## Structure (28 Practices across 7 stages)
+
+- `discovery/` (4): Pack outcome, local-vs-Registry boundary, source provenance, and retrieval moments.
+- `design/` (5): Task-shaped content and validator boundaries, one-decision decomposition, inherited project layers, standalone usability, and neighbor separation.
+- `authoring/` (11): Discriminating triggers, concrete actions/stop conditions, causal reasons, realistic failure mechanisms, self-contained examples, optional prose anti-patterns/examples, plain language, specific exceptions, local Pack creation, and resource kind/routing.
+- `review/` (1): Subtractive content review, context/retrieval budgets, and promoting mechanical checks to scripts/CI.
+- `evaluation/` (4): Contrasting retrieval queries with negative controls and Anti-Goodhart discipline, layered structural/semantic/probe/A-B evidence, local Pack activation, and resource integrity.
+- `localization/` (1): Human-reviewable localization without forking runtime rules.
+- `release/` (2): Immutable versioning with provenance and supported install-path verification.
+
 ## Release history
 
 - `0.1.0` is the published first release.
@@ -44,6 +54,7 @@ Read [the project-local Pack guide](resource:references/project-local-packs.md) 
 - `0.2.1` revises the guidance for readability and completes the project-local starter and resource checklist.
 - `0.3.0` adds task-shaped Pack design guidance and removes fixed Practice body-section expectations. Format validation and an exploratory authoring comparison do not establish improved downstream behavior.
 - `0.3.1` adds a method to the resource review checklist for evaluating how an ordinary code review retrieves and uses a domain Pack. This release changes one asset. It retains the 28 Practices from `0.3.0`.
+- `0.4.0` (unreleased candidate) preserves all 28 Practice IDs, stages, severities, and resource links while slimming canonical EN and `zh-CN` Practice bodies into high-density decision/boundary guidance and folding in validated lessons on context and retrieval budgets, deterministic validators vs. judgment Practices, anti-magnet/Anti-Goodhart retrieval evaluation, and four-layer evaluation evidence. Registry publication and release tagging remain separate release steps; upgrade existing installs from `0.3.1` only after `0.4.0` is published in the Registry.
 
 ## Release evidence status
 

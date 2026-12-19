@@ -13,50 +13,24 @@ tech_stack:
 title: Make Every Practice Usable on Its Own
 ---
 
-## When to apply
-
-Read a Practice as if it were the only file returned for a request. Would the reader need an earlier
-step, an unexplained term, a constraint, or a conclusion from elsewhere before acting? Do this once
-the Practice has a clear question to answer and limits on its use. Check the whole entry here, not
-just whether its Example supplies enough facts.
-
 ## Guidance
 
-Read the Practice without its directory name, README, neighboring entries, or source open. Replace
-phrases such as "as established above," "use the previous threshold," and unexplained local
-shorthand with the minimum fact needed to decide. Include the context and constraints this decision
-actually depends on; a reason, stopping point, or exception belongs in the entry when it helps make
-that decision, not as a universal checklist. Link detailed background and evidence rather than
-copying a domain manual. Stop when a cold reader can use the entry without missing decisive context.
+**Decision:** Make every Practice actionable when retrieved alone, without relying on Pack order,
+README context, neighboring files, or unexplained local shorthand. Because Lorelum selectively
+retrieves individual entries, hidden sequence dependencies break valid guidance precisely when
+retrieval works as intended.
 
-## Anti-pattern
-
-An incident-response Pack should help on-call engineers decide when and where to escalate an alert.
-It follows the exact order of an internal runbook. To avoid duplication, its third Practice says,
-"After applying the severity from Practice 2, use the earlier ownership rule and continue to
-escalation." The README makes the sequence obvious, and the concise wording looks maintainable. When
-the third entry is retrieved alone for an unowned database alert, the reader has neither the
-severity definition nor the ownership condition and cannot act safely. The author should include the
-decision-critical conditions in that Practice and leave only background detail in the linked
-runbook.
-
-## Why
-
-Lorelum may retrieve one Practice without its neighbors. Hidden ordering turns valid content into
-incomplete instructions precisely when selective retrieval is working as intended.
+- **Audit in isolation:** Read the Practice with the directory name, README, sibling Practices, and
+  source docs closed; replace back-references ("as established above", "use Practice 2's threshold")
+  and local jargon with the minimum facts required to decide.
+- **Carry only decision-critical context:** Inline the constraints, definitions, reasons, limits, or
+  stop conditions this decision actually depends on—not a universal template—and link deeper
+  background rather than copying a manual.
 
 ## Exceptions and boundaries
 
-A Practice may cite a stable public standard, source document, or another entry for additional
-depth. The citation must not carry a fact required for the immediate decision. Do not duplicate an
-entire glossary or workflow in every file; explain only uncommon terms and constraints needed to use
-this Practice correctly.
-
-## Example
-
-A data-retention Pack should help operators decide what scheduled deletion may safely remove. One
-Practice covers backups that may still be under a legal hold. The entry defines a legal hold as a
-recorded instruction to preserve specified data, states that the hold overrides the normal retention
-deadline, tells the operator where the authoritative hold status comes from, and stops once
-protected backups are excluded from the job. It links the full records policy for audit detail, but
-a reader does not need another Practice or Pack order to make the deletion decision.
+**Limits:** A Practice may cite a stable public standard, source document, or sibling entry for
+additional depth, provided the citation never hides a fact needed for the immediate decision. Do not
+duplicate a full glossary or workflow into every file; define only uncommon terms and constraints
+required to apply this entry safely. Stop when a cold reader can act on the retrieved Practice
+without missing decisive facts.

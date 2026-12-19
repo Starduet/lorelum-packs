@@ -13,49 +13,25 @@ tech_stack:
 title: Identify When the Pack Should Be Retrieved
 ---
 
-## When to apply
-
-Once you know which decisions the Pack should improve, look for the points in the reader's work
-where help could change a choice, approval, diagnosis, or report. Do this before turning sources
-into individual Practices. You are finding when readers need help, not yet writing each Practice's
-exact trigger.
-
 ## Guidance
 
-Follow the work where those decisions arise. List the points where a reader is about to decide or
-act, including the conditions that make help useful. Questions, review comments, incidents, and near
-misses often reveal needs that a source's table of contents misses. Merge entries that describe the
-same situation, remove ones that do not serve the Pack's purpose, and flag important decisions where
-guidance is missing and mistakes would have serious consequences. Do not force the work into a fixed
-lifecycle. Stop when the important decisions are covered, without deciding the exact files yet.
+**Decision:** Map the recurring moments in a reader's work where guidance can change a choice,
+approval, diagnosis, or report before decomposing sources into Practices. Retrieval starts from the
+reader's active situation rather than a document's table of contents, so mapping real moments
+exposes gaps and cross-chapter questions early.
 
-## Anti-pattern
-
-A privacy-compliance Pack should help product teams make correct data-handling choices. The accepted
-policy is divided into retention, consent, access, and vendor chapters, so using those headings as
-the retrieval map preserves authority and makes provenance easy. Real questions arrive instead while
-adding a database field, designing account deletion, or approving an analytics vendor. Each question
-crosses several chapters, and queries for those moments retrieve broad policy summaries rather than
-a usable decision. The better map starts from those recurring product choices and links the relevant
-policy facts afterward.
-
-## Why
-
-Retrieval happens from the reader's current situation, not from the author's source navigation.
-Mapping those situations exposes missing help before content is divided into files.
+- **Trace real work, not source outlines:** List points where a reader is about to decide or act and
+  the conditions making help valuable; mine real questions, review comments, incidents, and near
+  misses that policy headings miss.
+- **Deduplicate and prune against the outcome:** Merge moments describing the same decision
+  situation, cut entries that do not serve the Pack's decision outcome, and flag high-consequence
+  moments where guidance is still missing.
+- **Avoid forcing a linear lifecycle:** Reflect how decisions actually arrive (event-driven,
+  review-time, or rare high-risk triggers) instead of inventing stages just to fill a workflow.
 
 ## Exceptions and boundaries
 
-Some Packs support event-driven work, ongoing review, or rare high-risk decisions rather than a
-linear workflow. Their moment map should reflect that reality. A source chapter may also be a
-genuine retrieval moment, but only when readers actually frame their decision that way. This
-Practice does not define one Practice's final trigger wording.
-
-## Example
-
-An on-call operations Pack aims to improve decisions that prevent noisy alerts from becoming missed
-incidents. The author identifies three useful moments: before changing an alert threshold, when
-repeated alerts have no clear owner, and before closing an incident with muted notifications still
-active. These moments guide later Practice discovery. The author does not add a Practice for every
-monitoring-tool menu or assume that alert creation, response, and closure must form a universal
-workflow.
+**Limits:** A source chapter heading can serve as a retrieval moment only when readers genuinely
+frame their decision in those terms. This Practice maps collection-level retrieval moments and does
+not finalize individual Practice files or `applies_when` wording. Stop once the important recurring
+decisions are covered and critical gaps are flagged.

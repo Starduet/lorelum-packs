@@ -13,57 +13,29 @@ tech_stack:
 title: Verify the Supported Install Path before Claiming Release
 ---
 
-## When to apply
-
-Once an immutable release candidate and Registry entry exist, try the path users are told to use
-before calling the Pack published, installable, or available through the supported command. Check
-the whole path for that exact version. Content quality, retrieval behavior, and downstream
-usefulness still need separate evidence.
-
 ## Guidance
 
-Use an isolated destination and the same public install path users are told to use. Resolve the Pack
-through the intended Registry repository and confirm the selected version and release ref. Fetch
-only the supported Pack files from that source, pass the Pack decoder and validation gate, install
-into the intended store, and read back the installed Pack identity and expected Practice IDs. Record
-the resolved commit, version, command or API path, environment, and result. Do not claim the release
-works if the Registry points to a missing or movable ref, the remote source differs from the
-reviewed candidate, files are omitted, decoding fails, or the installed identity is wrong. Stop
-after one representative supported path succeeds for the exact release, plus any additional platform
-checks the release policy requires; repeated installs are not a semantic-quality score.
+**Decision:** Exercise the exact Registry-to-LocalStore install path into an isolated Store and read
+back the installed Pack before calling any version published or installable. Registry resolution,
+immutable refs, remote fetching, decoding, and Store materialization can each fail even when the
+local Pack directory passes every validator.
 
-When the release contains Pack-native resources, retrieve one Practice that links a representative
-file and resolve that target from its returned Pack root. Record the target and observed file bytes
-or digest. This establishes selected-artifact preservation only; it does not execute a script or
-prove retrieval quality.
-
-## Anti-pattern
-
-An author prepares an incident-alerting Pack. The local directory validates, all files appear in the
-catalog, and the README shows the official install command. The release deadline is near, and
-creating the tag after merge seems routine, so the author announces that `0.1.0` is installable. The
-Registry ref was mistyped and does not exist remotely. Every local content check remains green, but
-a user cannot materialize the Pack through the documented path.
-
-## Why
-
-Users install a released Pack through more than its local directory. Registry resolution, the
-immutable ref, remote object retrieval, decoding, and store installation can fail independently.
-Exercising that chain supports an installability claim and nothing broader.
+- **Run the real user install path in isolation:** Resolve the exact version and immutable ref
+  through the target Registry into a clean Store, confirm only supported Pack files materialize,
+  pass decoding and validation, and read back the Pack identity plus expected Practice IDs. Record
+  the resolved commit, version, command/API path, environment, and result.
+- **Block release claims on any mismatch:** Refuse to declare the release installable if the ref is
+  missing or movable, remote bytes differ from the reviewed commit, expected files are omitted,
+  decoding fails, or installed identity is wrong.
+- **Spot-check materialized resources:** When the Pack ships resources, retrieve one Practice
+  linking a representative file, resolve it from the returned Pack root, and record target bytes or
+  digest (proving artifact preservation only—not script execution or retrieval quality).
 
 ## Exceptions and boundaries
 
-A private or offline Registry may require its own supported environment and credentials; verify that
-documented path without exposing secrets. A draft may be described as locally valid before a release
-ref exists when the limitation is explicit. Successful installation does not show that the Practices
-are clear, retrieve for the right queries, or improve Agent decisions, and the number of installed
-entries does not prove coverage.
-
-## Example
-
-A frontend-performance Pack has passed human review and is tagged for release. In a clean temporary
-store, the maintainer installs it through the official Registry name rather than from the working
-tree. The result resolves the reviewed commit and version, materializes the expected canonical
-paths, passes decoding, and reads back the Pack ID and Practice IDs. The maintainer records that
-evidence and then claims the version is installable, while keeping separate statements for semantic
-review and retrieval tests.
+**Limits:** Verify private or offline Registries in their documented environment without exposing
+credentials. Before a release ref exists, describe a candidate only as locally valid with that
+limitation explicit. Passing installation proves installability only—never Practice clarity,
+retrieval accuracy, coverage, or Agent behavioral improvement. Stop after one representative
+supported install succeeds for the exact release plus any platform checks required by release
+policy.

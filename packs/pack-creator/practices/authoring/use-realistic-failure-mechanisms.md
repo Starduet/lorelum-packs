@@ -13,47 +13,23 @@ tech_stack:
 title: Use a Mistake a Capable Practitioner Could Make
 ---
 
-## When to apply
-
-When writing an Anti-pattern, ask whether a capable user could make this mistake under real pressure
-or because of what they see in the repository. Show why the wrong choice would seem reasonable.
-Check that the mistake is believable here; whether the scenario gives enough background to
-understand it is a separate review.
-
 ## Guidance
 
-Start from an observed incident, a documented near miss, or a combination that preserves the facts
-and causes of those cases. Name the choice that seems attractive in that situation, the evidence or
-incentive supporting it, and the failure a superficial review would miss. Preserve that cause and
-effect when details must be anonymized. Reject scenarios that require ignoring an explicit rule or
-making a beginner-level mistake. Stop when a reviewer can explain why a competent person might
-choose the wrong path and how the Practice changes that decision.
+**Decision:** Ground every anti-pattern in a mistake a capable practitioner could plausibly make
+under real local incentives—never use a careless straw-man. Showing why the wrong option looks
+reasonable (reuse, speed, clean local checks) lets readers spot the trap before it passes review,
+whereas obvious negligence teaches nothing.
 
-## Anti-pattern
-
-A compliance Pack should help engineers implement record-retention policy. Its source material
-describes a purge job that also deleted records under legal hold because both shared a storage path.
-To keep the Practice short, the author instead depicts a careless developer who ignores retention
-policy and never deletes anything. The simplified failure is easy to condemn, but it removes the
-attractive reuse decision and no longer prepares a capable engineer for the observed risk.
-
-## Why
-
-A credible incentive distinguishes useful guidance from common sense. It lets the reader recognize
-the wrong choice before clean code, familiar patterns, or passing focused checks make that choice
-look safe.
+- **Build from real causality:** Start from an observed incident, documented near miss, or
+  anonymized composite that preserves the actual facts, attractive shortcut, supporting local cue,
+  and hidden failure a superficial review would miss.
+- **Reject implausible carelessness:** Discard scenarios that require ignoring an explicit rule or
+  making an elementary blunder just to prove the Practice right.
 
 ## Exceptions and boundaries
 
-Foundational Packs may address novice mistakes, but the scenario still needs a believable cause and
-a decision the guidance can change. Do not invent dramatic consequences unsupported by the sources.
-When no recurring or plausible failure exists, reconsider whether the Practice helps readers make a
-choice they could otherwise get wrong.
-
-## Example
-
-A frontend Pack draws on accessibility bugs in a component library. A link-styled button already
-matches the requested visual and is faster to reuse, so an engineer uses it for navigation. Keyboard
-behavior and open-in-new-tab semantics then fail despite a clean visual review. The author preserves
-that incentive and consequence, making the failure more useful than "the engineer forgot
-accessibility."
+**Limits:** Foundational Packs may cover novice mistakes provided the scenario still has a
+believable cause and a decision the guidance can change. Never invent dramatic consequences
+unsupported by sources. If no recurring or plausible failure exists, question whether the Practice
+changes a real decision. Stop when a reviewer can explain both why a competent practitioner would
+take the wrong path and how this Practice redirects them.

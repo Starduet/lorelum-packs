@@ -13,47 +13,25 @@ tech_stack:
 title: Write a Trigger That Selects One Practice
 ---
 
-## When to apply
-
-Before finishing `applies_when`, ask what would be happening when a reader needs this particular
-Practice. Its question should already be clear. Describe that situation, not just the broad topic.
-Finding useful situations across the whole Pack comes earlier; action details belong in the body
-when needed.
-
 ## Guidance
 
-Describe what the reader is about to decide or do, what it affects, and the condition that makes
-this Practice useful. Keep `applies_when` focused on that condition. Add context to the body only
-when needed, without requiring a particular heading. If another Practice could
-match the same request, record a similar but unsuitable request in the retrieval fixture or
-authoring notes. Put only the fact that changes which Practice to use into `applies_when`. Remove
-topic labels that do not narrow its use. Stop when someone reading the Practice for the first time
-can tell when to choose it and when to choose the closest alternative.
+**Decision:** Write `applies_when` around the specific decision moment and discriminating condition
+that selects this Practice over its neighbors—never a broad topic label. Retrieval can route
+accurately only when the trigger names what is happening and what narrows selection to this single
+rule; broad area labels inflate apparent recall while pulling in irrelevant neighbors.
 
-## Anti-pattern
-
-A security Pack is meant to help SaaS teams avoid credential incidents. Its sources include separate
-failures in token storage, rotation, and request validation. The author writes "applies when working
-on authentication" for every related Practice because broad wording appears likely to retrieve them
-all. The result has high apparent recall but no signal for choosing the token-storage rule when an
-engineer is deciding where a new third-party token will be persisted.
-
-## Why
-
-Retrieval can select one Practice reliably only when its trigger names a distinguishable decision. A
-topic label makes neighboring Practices compete for the same query and adds irrelevant guidance at
-the moment of action.
+- **Name action, target, and narrowing condition:** State what the reader is about to decide or do,
+  what artifact or system it affects, and the concrete condition that makes this Practice relevant.
+- **Keep triggers lean and discriminating:** Put only selection-changing facts into `applies_when`,
+  remove broad topic words that fail to distinguish neighbors, and leave action steps or background
+  context in the body where needed.
+- **Capture neighbor contrast:** When another Practice could plausibly match the same query, record
+  a close near-miss query in the retrieval fixtures or authoring notes to test the boundary.
 
 ## Exceptions and boundaries
 
-A Practice may cover several technologies or roles when they face the same decision under the same
-conditions. Do not add implementation instructions merely to make the trigger more specific. If two
-different decisions remain in one trigger, split the Practice before polishing the wording.
-
-## Example
-
-A database-operations Pack contains a Practice about adding an index during a live schema change.
-Migration records show that the risky decision occurs when a proposed index may scan or lock a
-populated table, not during every database change. The author writes the trigger around that
-condition and excludes ordinary metadata-only migrations, leaving index construction steps to
-Guidance.
+**Limits:** One trigger may span multiple technologies or roles when they face the exact same
+decision under the same conditions. Do not stuff implementation steps into `applies_when` just to
+look specific. If two distinct decisions remain inside one trigger, split the Practice before tuning
+wording. Stop when a first-time reader can distinguish when to choose this Practice versus its
+closest neighbor.

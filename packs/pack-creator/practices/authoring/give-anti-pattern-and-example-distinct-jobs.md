@@ -13,45 +13,26 @@ tech_stack:
 title: Give the Anti-Pattern and Example Different Jobs
 ---
 
-## When to apply
-
-When a Practice uses both a prose anti-pattern and an example, check whether they teach different
-things. A prose anti-pattern can show why a recurring wrong choice fails; an example can show how
-to apply the guidance. Neither is required in the body solely to fill a section. Structured
-frontmatter anti-patterns are optional; when present, preserve their required fields.
-
 ## Guidance
 
-Summarize in one sentence what new information each section contributes. Keep the Anti-pattern
-centered on why the wrong choice is tempting, how it fails, and what happens. Use the Example to
-show the correct action, boundary, or output, preferably in a different situation so readers can
-apply the rule beyond the failure case. Remove repeated setup and mirrored sentences. Stop when
-deleting either section would remove a distinct lesson.
+**Decision:** Treat prose `## Anti-pattern` and `## Example` sections as optional when frontmatter
+`anti_patterns` plus clear Guidance and Limits already settle the decision; if you include both,
+give each a distinct job. Repeating one scenario in reverse burns retrieval context without teaching
+how to apply the rule elsewhere.
 
-## Anti-pattern
-
-An operations Pack teaches teams to cap database connection demand. The author uses one checkout
-surge for both sections: the Anti-pattern raises the pool limit until the database collapses, and
-the Example repeats the same surge with a lower limit. Mirroring feels easy to compare, but both
-sections teach only that one number was too high; neither shows how to apply the capacity boundary
-elsewhere.
-
-## Why
-
-Two sections that repeat one scenario take up retrieval context without helping the reader make
-another choice. Different roles let the reader recognize the failure and then apply the correct
-action to a new case.
+- **Omit prose sections that add no new signal:** Rely on concise frontmatter `anti_patterns` for
+  failure framing and direct Guidance/Limits for the decision. Reserve inline examples for cases
+  where exact syntax, structure, or output format is itself the decision.
+- **Give kept prose sections separate jobs:** When a Practice needs both, summarize in one sentence
+  what each adds: use Anti-pattern to show the tempting incentive, failure mechanism, and
+  consequence, and use Example to demonstrate correct application, boundary, or output in a
+  different scenario.
+- **Cut mirrored wording:** Remove duplicated setup and flipped sentences so deleting either kept
+  section would genuinely lose a lesson.
 
 ## Exceptions and boundaries
 
-Both scenarios may use the same domain when that domain is essential, but they should still
-contribute different facts or decisions. Omit a redundant body scenario rather than keeping it
-solely to fill a section; this does not remove the structured frontmatter requirement.
-
-## Example
-
-A security Practice says to recheck authorization at the protected action. Its Anti-pattern explains
-how caching team membership for an entire session seems fast but lets removed members retain access.
-Its Example uses a different case: an export job verifies the requester's current role immediately
-before reading an archive and denies the job after access is revoked. One section reveals the trap;
-the other shows correct placement.
+**Limits:** Both scenarios may share a domain when that domain is essential, provided they
+contribute different facts or decision boundaries. Omitting a redundant body section never alters
+the required fields of structured frontmatter `anti_patterns` when present. Stop when every kept
+prose section carries decision-relevant signal that frontmatter and Guidance do not already cover.
