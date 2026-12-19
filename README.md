@@ -194,7 +194,7 @@ Boundaries: `eval-decisions` needs only `lore query`/`lore get`, both layer-awar
 python scripts/pack-check product-first-spec --eval-mode keyword --pr-stats-md tmp/pr-stats.md
 
 # Machine-readable JSON output for automated workflows
-python scripts/pack-check code-review --eval-mode both --json --out tmp/pack-check.json
+python scripts/pack-check product-first-spec --eval-mode both --json --out tmp/pack-check.json
 ```
 
 `scripts/pack-release` automates publishing an already-merged Pack candidate from an isolated detached worktree off `origin/main`: verifies `--pr` merge status and tag immutability, updates `.lorelum/registry.yaml`, root `README.md`, and Pack READMEs, runs `lore validate`, commits/tags/pushes, verifies live official Registry installation (including resource SHA-256 checks and `lore pack update` from the previous release), and publishes the GitHub Release with the verified `artifactDigest`:
