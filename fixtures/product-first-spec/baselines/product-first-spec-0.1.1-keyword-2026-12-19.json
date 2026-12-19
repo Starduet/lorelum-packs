@@ -1,0 +1,1410 @@
+{
+ "schema": "eval-queries-run/1",
+ "note": "Evaluation-only evidence: observed retrieval selection for the fixture queries on one machine and one Pack revision. It is not a claim about content quality, other queries, other modes that were unavailable, or downstream Agent behavior.",
+ "generated": "2026-12-19T10:13:44+00:00",
+ "fixture_set": "product-first-spec-queries",
+ "fixtures_path": "fixtures/product-first-spec/queries.yaml",
+ "pack": {
+  "name": "product-first-spec",
+  "version": "0.1.1",
+  "practice_count": 14
+ },
+ "comparison_packs": [],
+ "lore_version": "0.1.0-alpha.8",
+ "store_root": null,
+ "requested_modes": [
+  "keyword"
+ ],
+ "top_k": 3,
+ "fetch_k": 5,
+ "limit": null,
+ "totals": {
+  "runnable": 70,
+  "skipped": 0
+ },
+ "skipped": [],
+ "coverage": {
+  "practices_installed": 14,
+  "practices_with_positive_queries": 14,
+  "uncovered": []
+ },
+ "discipline": {
+  "checked": true,
+  "violations": 0
+ },
+ "min_top3": {
+  "value": 0.85,
+  "source": "fixture"
+ },
+ "modes": {
+  "keyword": {
+   "state": "ok",
+   "metrics": {
+    "positive": {
+     "n": 42,
+     "top1_rate": 0.881,
+     "top3_rate": 0.9762
+    },
+    "neighbor": {
+     "n": 28,
+     "expect_top1_rate": 0.75,
+     "expect_top3_rate": 0.9643,
+     "trap_top1_rate": 0.1786
+    },
+    "confusion_matrix": {
+     "product-first-spec.planning.explore-current-specs-before-proposing": {
+      "product-first-spec.planning.decide-spec-and-product-plan-gate": 1,
+      "product-first-spec.planning.keep-change-layers-distinct-and-synced": 1
+     },
+     "product-first-spec.planning.decide-spec-and-product-plan-gate": {
+      "product-first-spec.planning.decide-spec-and-product-plan-gate": 1,
+      "product-first-spec.planning.explore-current-specs-before-proposing": 1
+     },
+     "product-first-spec.planning.keep-change-layers-distinct-and-synced": {
+      "product-first-spec.closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping": 1,
+      "product-first-spec.execution.protect-agreed-behavior-during-implementation": 1
+     },
+     "product-first-spec.product.trace-end-to-end-user-journeys-with-concrete-examples": {
+      "product-first-spec.spec.restrain-speculative-defenses-and-sandbox-workarounds": 1,
+      "product-first-spec.product.state-defaults-consent-ownership-and-invariants": 1
+     },
+     "product-first-spec.product.define-realistic-failures-and-recovery": {
+      "product-first-spec.spec.restrain-speculative-defenses-and-sandbox-workarounds": 1,
+      "product-first-spec.product.state-defaults-consent-ownership-and-invariants": 1
+     },
+     "product-first-spec.product.state-defaults-consent-ownership-and-invariants": {
+      "product-first-spec.product.trace-end-to-end-user-journeys-with-concrete-examples": 1,
+      "product-first-spec.spec.restrain-speculative-defenses-and-sandbox-workarounds": 1
+     },
+     "product-first-spec.spec.derive-requirements-from-product-expectations": {
+      "product-first-spec.spec.derive-requirements-from-product-expectations": 1,
+      "product-first-spec.spec.restrain-speculative-defenses-and-sandbox-workarounds": 1
+     },
+     "product-first-spec.spec.write-observable-behavior-without-implementation-leakage": {
+      "product-first-spec.spec.make-requirements-normative-and-scenario-testable": 1,
+      "product-first-spec.spec.restrain-speculative-defenses-and-sandbox-workarounds": 1
+     },
+     "product-first-spec.spec.make-requirements-normative-and-scenario-testable": {
+      "product-first-spec.spec.make-requirements-normative-and-scenario-testable": 1,
+      "product-first-spec.closure.verify-on-the-real-supported-user-path": 1
+     },
+     "product-first-spec.spec.restrain-speculative-defenses-and-sandbox-workarounds": {
+      "product-first-spec.product.define-realistic-failures-and-recovery": 1,
+      "product-first-spec.spec.restrain-speculative-defenses-and-sandbox-workarounds": 1
+     },
+     "product-first-spec.execution.protect-agreed-behavior-during-implementation": {
+      "product-first-spec.closure.verify-on-the-real-supported-user-path": 1,
+      "product-first-spec.planning.keep-change-layers-distinct-and-synced": 1
+     },
+     "product-first-spec.closure.verify-on-the-real-supported-user-path": {
+      "product-first-spec.closure.merge-deltas-into-living-specs-and-retire-change-plans": 1,
+      "product-first-spec.product.define-realistic-failures-and-recovery": 1
+     },
+     "product-first-spec.closure.merge-deltas-into-living-specs-and-retire-change-plans": {
+      "product-first-spec.closure.merge-deltas-into-living-specs-and-retire-change-plans": 1,
+      "product-first-spec.closure.verify-on-the-real-supported-user-path": 1
+     },
+     "product-first-spec.closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping": {
+      "product-first-spec.planning.keep-change-layers-distinct-and-synced": 1,
+      "product-first-spec.closure.verify-on-the-real-supported-user-path": 1
+     }
+    },
+    "worst_confused_pairs": [
+     {
+      "resembles": "product-first-spec.planning.decide-spec-and-product-plan-gate",
+      "actual_top1": "product-first-spec.planning.decide-spec-and-product-plan-gate",
+      "count": 1
+     },
+     {
+      "resembles": "product-first-spec.product.trace-end-to-end-user-journeys-with-concrete-examples",
+      "actual_top1": "product-first-spec.spec.restrain-speculative-defenses-and-sandbox-workarounds",
+      "count": 1
+     },
+     {
+      "resembles": "product-first-spec.product.state-defaults-consent-ownership-and-invariants",
+      "actual_top1": "product-first-spec.spec.restrain-speculative-defenses-and-sandbox-workarounds",
+      "count": 1
+     },
+     {
+      "resembles": "product-first-spec.spec.derive-requirements-from-product-expectations",
+      "actual_top1": "product-first-spec.spec.derive-requirements-from-product-expectations",
+      "count": 1
+     },
+     {
+      "resembles": "product-first-spec.spec.make-requirements-normative-and-scenario-testable",
+      "actual_top1": "product-first-spec.spec.make-requirements-normative-and-scenario-testable",
+      "count": 1
+     },
+     {
+      "resembles": "product-first-spec.spec.restrain-speculative-defenses-and-sandbox-workarounds",
+      "actual_top1": "product-first-spec.spec.restrain-speculative-defenses-and-sandbox-workarounds",
+      "count": 1
+     },
+     {
+      "resembles": "product-first-spec.closure.merge-deltas-into-living-specs-and-retire-change-plans",
+      "actual_top1": "product-first-spec.closure.merge-deltas-into-living-specs-and-retire-change-plans",
+      "count": 1
+     }
+    ],
+    "per_practice_positives": {
+     "product-first-spec.planning.explore-current-specs-before-proposing": {
+      "hit_ranks": [
+       1,
+       1,
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "product-first-spec.planning.decide-spec-and-product-plan-gate": {
+      "hit_ranks": [
+       1,
+       1,
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "product-first-spec.planning.keep-change-layers-distinct-and-synced": {
+      "hit_ranks": [
+       2,
+       1,
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "product-first-spec.product.trace-end-to-end-user-journeys-with-concrete-examples": {
+      "hit_ranks": [
+       1,
+       1,
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "product-first-spec.product.define-realistic-failures-and-recovery": {
+      "hit_ranks": [
+       3,
+       1,
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "product-first-spec.product.state-defaults-consent-ownership-and-invariants": {
+      "hit_ranks": [
+       1,
+       1,
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "product-first-spec.spec.derive-requirements-from-product-expectations": {
+      "hit_ranks": [
+       4,
+       1,
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "product-first-spec.spec.write-observable-behavior-without-implementation-leakage": {
+      "hit_ranks": [
+       2,
+       1,
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "product-first-spec.spec.make-requirements-normative-and-scenario-testable": {
+      "hit_ranks": [
+       1,
+       1,
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "product-first-spec.spec.restrain-speculative-defenses-and-sandbox-workarounds": {
+      "hit_ranks": [
+       1,
+       1,
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "product-first-spec.execution.protect-agreed-behavior-during-implementation": {
+      "hit_ranks": [
+       1,
+       1,
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "product-first-spec.closure.verify-on-the-real-supported-user-path": {
+      "hit_ranks": [
+       1,
+       1,
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "product-first-spec.closure.merge-deltas-into-living-specs-and-retire-change-plans": {
+      "hit_ranks": [
+       1,
+       2,
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "product-first-spec.closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping": {
+      "hit_ranks": [
+       1,
+       1,
+       1
+      ],
+      "top1": true,
+      "topk": true
+     }
+    },
+    "errored_queries": []
+   },
+   "results": [
+    {
+     "id": "planning.explore-current-specs-before-proposing.p1",
+     "kind": "positive",
+     "expect": "product-first-spec.planning.explore-current-specs-before-proposing",
+     "resembles": null,
+     "text": "the user says our webhook delivery queue feels fragile and wants to brainstorm fixes; should I inspect existing specs and source first before asking clarifying questions, and can I start refactoring once they reply?",
+     "hits": [
+      "product-first-spec.planning.explore-current-specs-before-proposing",
+      "product-first-spec.spec.make-requirements-normative-and-scenario-testable",
+      "product-first-spec.planning.decide-spec-and-product-plan-gate",
+      "product-first-spec.planning.keep-change-layers-distinct-and-synced",
+      "product-first-spec.execution.protect-agreed-behavior-during-implementation"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "planning.explore-current-specs-before-proposing.p2",
+     "kind": "positive",
+     "expect": "product-first-spec.planning.explore-current-specs-before-proposing",
+     "resembles": null,
+     "text": "someone brought a rough idea for multi-workspace theme sharing — how do I check current repository constraints, order the blocking scope questions, and avoid editing files prematurely during brainstorming?",
+     "hits": [
+      "product-first-spec.planning.explore-current-specs-before-proposing",
+      "product-first-spec.closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping",
+      "product-first-spec.product.define-realistic-failures-and-recovery",
+      "product-first-spec.execution.protect-agreed-behavior-during-implementation",
+      "product-first-spec.planning.decide-spec-and-product-plan-gate"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "planning.explore-current-specs-before-proposing.p3",
+     "kind": "positive",
+     "expect": "product-first-spec.planning.explore-current-specs-before-proposing",
+     "resembles": null,
+     "text": "during an open design discussion, the user answered my question about file size limits; does that answer authorize scaffolding a change folder or modifying code yet?",
+     "hits": [
+      "product-first-spec.planning.explore-current-specs-before-proposing",
+      "product-first-spec.spec.write-observable-behavior-without-implementation-leakage",
+      "product-first-spec.execution.protect-agreed-behavior-during-implementation",
+      "product-first-spec.planning.keep-change-layers-distinct-and-synced",
+      "product-first-spec.closure.merge-deltas-into-living-specs-and-retire-change-plans"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "planning.explore-current-specs-before-proposing.n1",
+     "kind": "neighbor",
+     "expect": "product-first-spec.planning.decide-spec-and-product-plan-gate",
+     "resembles": "product-first-spec.planning.explore-current-specs-before-proposing",
+     "text": "we finished exploring and agreed on the exact user outcome; now I need to decide whether this change can skip formal planning as a direct fix or needs a lightweight product plan and spec delta",
+     "hits": [
+      "product-first-spec.planning.decide-spec-and-product-plan-gate",
+      "product-first-spec.planning.explore-current-specs-before-proposing",
+      "product-first-spec.spec.write-observable-behavior-without-implementation-leakage",
+      "product-first-spec.product.define-realistic-failures-and-recovery",
+      "product-first-spec.planning.keep-change-layers-distinct-and-synced"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "planning.explore-current-specs-before-proposing.n2",
+     "kind": "neighbor",
+     "expect": "product-first-spec.planning.keep-change-layers-distinct-and-synced",
+     "resembles": "product-first-spec.planning.explore-current-specs-before-proposing",
+     "text": "a formal change is already open, and midway through review we decided to pivot its entire purpose from read-only monitoring to an automated repair worker; should we mutate the existing plan or start fresh?",
+     "hits": [
+      "product-first-spec.planning.keep-change-layers-distinct-and-synced",
+      "product-first-spec.spec.write-observable-behavior-without-implementation-leakage",
+      "product-first-spec.planning.decide-spec-and-product-plan-gate",
+      "product-first-spec.product.state-defaults-consent-ownership-and-invariants",
+      "product-first-spec.closure.verify-on-the-real-supported-user-path"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "planning.decide-spec-and-product-plan-gate.p1",
+     "kind": "positive",
+     "expect": "product-first-spec.planning.decide-spec-and-product-plan-gate",
+     "resembles": null,
+     "text": "we are adding a scheduled CSV export endpoint and want to know whether we need a lightweight product plan and spec delta before coding, without spinning up five mandatory files like proposal.md and tasks.md",
+     "hits": [
+      "product-first-spec.planning.decide-spec-and-product-plan-gate",
+      "product-first-spec.closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping",
+      "product-first-spec.spec.write-observable-behavior-without-implementation-leakage",
+      "product-first-spec.spec.derive-requirements-from-product-expectations",
+      "product-first-spec.spec.restrain-speculative-defenses-and-sandbox-workarounds"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "planning.decide-spec-and-product-plan-gate.p2",
+     "kind": "positive",
+     "expect": "product-first-spec.planning.decide-spec-and-product-plan-gate",
+     "resembles": null,
+     "text": "we are changing how an internal notification worker drains queues on shutdown with no new flags — can we split it into small PRs to skip planning, or should we open a formal change with a compact 20-line product note?",
+     "hits": [
+      "product-first-spec.planning.decide-spec-and-product-plan-gate",
+      "product-first-spec.spec.write-observable-behavior-without-implementation-leakage",
+      "product-first-spec.spec.make-requirements-normative-and-scenario-testable",
+      "product-first-spec.planning.explore-current-specs-before-proposing",
+      "product-first-spec.planning.keep-change-layers-distinct-and-synced"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "planning.decide-spec-and-product-plan-gate.p3",
+     "kind": "positive",
+     "expect": "product-first-spec.planning.decide-spec-and-product-plan-gate",
+     "resembles": null,
+     "text": "correcting a misspelled label or fixing a tiny parser bug with hypothetical edge cases versus altering default HTTP status codes across two services — where is the line for formal product and spec planning?",
+     "hits": [
+      "product-first-spec.planning.decide-spec-and-product-plan-gate",
+      "product-first-spec.spec.derive-requirements-from-product-expectations",
+      "product-first-spec.planning.keep-change-layers-distinct-and-synced",
+      "product-first-spec.product.define-realistic-failures-and-recovery",
+      "product-first-spec.spec.write-observable-behavior-without-implementation-leakage"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "planning.decide-spec-and-product-plan-gate.n1",
+     "kind": "neighbor",
+     "expect": "product-first-spec.planning.keep-change-layers-distinct-and-synced",
+     "resembles": "product-first-spec.planning.decide-spec-and-product-plan-gate",
+     "text": "formal planning is already underway for our OAuth scope feature, and during review we renamed a query parameter in the design section while the product plan and contract section still list the old name",
+     "hits": [
+      "product-first-spec.planning.decide-spec-and-product-plan-gate",
+      "product-first-spec.planning.keep-change-layers-distinct-and-synced",
+      "product-first-spec.planning.explore-current-specs-before-proposing",
+      "product-first-spec.product.define-realistic-failures-and-recovery",
+      "product-first-spec.execution.protect-agreed-behavior-during-implementation"
+     ],
+     "hit_rank": 2,
+     "error": null
+    },
+    {
+     "id": "planning.decide-spec-and-product-plan-gate.n2",
+     "kind": "neighbor",
+     "expect": "product-first-spec.planning.explore-current-specs-before-proposing",
+     "resembles": "product-first-spec.planning.decide-spec-and-product-plan-gate",
+     "text": "the user only dropped a rough thought that onboarding feels slow and has not settled on any goal yet; how should I read existing code and sequence clarifying questions before proposing anything?",
+     "hits": [
+      "product-first-spec.planning.explore-current-specs-before-proposing",
+      "product-first-spec.spec.write-observable-behavior-without-implementation-leakage",
+      "product-first-spec.planning.decide-spec-and-product-plan-gate",
+      "product-first-spec.planning.keep-change-layers-distinct-and-synced",
+      "product-first-spec.closure.merge-deltas-into-living-specs-and-retire-change-plans"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "planning.keep-change-layers-distinct-and-synced.p1",
+     "kind": "positive",
+     "expect": "product-first-spec.planning.keep-change-layers-distinct-and-synced",
+     "resembles": null,
+     "text": "midway through building an OAuth endpoint we changed the conflict status from 400 to 422 in design notes, leaving the older payload examples in the product plan and spec delta out of sync",
+     "hits": [
+      "product-first-spec.product.trace-end-to-end-user-journeys-with-concrete-examples",
+      "product-first-spec.planning.keep-change-layers-distinct-and-synced",
+      "product-first-spec.spec.write-observable-behavior-without-implementation-leakage",
+      "product-first-spec.closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping",
+      "product-first-spec.execution.protect-agreed-behavior-during-implementation"
+     ],
+     "hit_rank": 2,
+     "error": null
+    },
+    {
+     "id": "planning.keep-change-layers-distinct-and-synced.p2",
+     "kind": "positive",
+     "expect": "product-first-spec.planning.keep-change-layers-distinct-and-synced",
+     "resembles": null,
+     "text": "our feature plan started as a read-only quota dashboard, but review feedback pivoted it into an automatic billing throttler; should we keep patching the old plan or open a fresh change?",
+     "hits": [
+      "product-first-spec.planning.keep-change-layers-distinct-and-synced",
+      "product-first-spec.planning.explore-current-specs-before-proposing",
+      "product-first-spec.spec.write-observable-behavior-without-implementation-leakage",
+      "product-first-spec.spec.restrain-speculative-defenses-and-sandbox-workarounds",
+      "product-first-spec.planning.decide-spec-and-product-plan-gate"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "planning.keep-change-layers-distinct-and-synced.p3",
+     "kind": "positive",
+     "expect": "product-first-spec.planning.keep-change-layers-distinct-and-synced",
+     "resembles": null,
+     "text": "we use one lean Markdown change doc instead of separate files, and I want to keep user walkthroughs, testable contract clauses, and optional design trade-offs cleanly separated and synchronized as edits happen",
+     "hits": [
+      "product-first-spec.planning.keep-change-layers-distinct-and-synced",
+      "product-first-spec.spec.make-requirements-normative-and-scenario-testable",
+      "product-first-spec.spec.write-observable-behavior-without-implementation-leakage",
+      "product-first-spec.planning.decide-spec-and-product-plan-gate",
+      "product-first-spec.closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "planning.keep-change-layers-distinct-and-synced.n1",
+     "kind": "neighbor",
+     "expect": "product-first-spec.closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping",
+     "resembles": "product-first-spec.planning.keep-change-layers-distinct-and-synced",
+     "text": "all active planning sections inside the change folder agree cleanly, and now the author wants to publish the proposed feature guide onto the public documentation portal before the code lands",
+     "hits": [
+      "product-first-spec.closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping",
+      "product-first-spec.planning.keep-change-layers-distinct-and-synced",
+      "product-first-spec.planning.explore-current-specs-before-proposing",
+      "product-first-spec.closure.merge-deltas-into-living-specs-and-retire-change-plans",
+      "product-first-spec.planning.decide-spec-and-product-plan-gate"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "planning.keep-change-layers-distinct-and-synced.n2",
+     "kind": "neighbor",
+     "expect": "product-first-spec.execution.protect-agreed-behavior-during-implementation",
+     "resembles": "product-first-spec.planning.keep-change-layers-distinct-and-synced",
+     "text": "the product plan and spec delta are fully aligned, but while coding I hit a tricky SQLite write-lock timing issue and am tempted to quietly drop that verification step and mark the slice finished",
+     "hits": [
+      "product-first-spec.execution.protect-agreed-behavior-during-implementation",
+      "product-first-spec.closure.verify-on-the-real-supported-user-path",
+      "product-first-spec.closure.merge-deltas-into-living-specs-and-retire-change-plans",
+      "product-first-spec.product.define-realistic-failures-and-recovery",
+      "product-first-spec.closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "product.trace-end-to-end-user-journeys-with-concrete-examples.p1",
+     "kind": "positive",
+     "expect": "product-first-spec.product.trace-end-to-end-user-journeys-with-concrete-examples",
+     "resembles": null,
+     "text": "my feature plan says the key-rotation wizard displays clear confirmation copy and structured metadata, but reviewers ask for verbatim UI text, real JSON snippets, and separate walkthroughs for brand-new versus expiring keys",
+     "hits": [
+      "product-first-spec.product.trace-end-to-end-user-journeys-with-concrete-examples",
+      "product-first-spec.spec.derive-requirements-from-product-expectations",
+      "product-first-spec.planning.keep-change-layers-distinct-and-synced",
+      "product-first-spec.spec.make-requirements-normative-and-scenario-testable",
+      "product-first-spec.spec.write-observable-behavior-without-implementation-leakage"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "product.trace-end-to-end-user-journeys-with-concrete-examples.p2",
+     "kind": "positive",
+     "expect": "product-first-spec.product.trace-end-to-end-user-journeys-with-concrete-examples",
+     "resembles": null,
+     "text": "before coding a doctor subcommand used by humans and AI coding assistants, how concretely should I lay out the starting state, invocation, exact text output, machine payload, and first-run versus repeat-run differences",
+     "hits": [
+      "product-first-spec.product.trace-end-to-end-user-journeys-with-concrete-examples",
+      "product-first-spec.planning.keep-change-layers-distinct-and-synced",
+      "product-first-spec.closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping",
+      "product-first-spec.spec.make-requirements-normative-and-scenario-testable",
+      "product-first-spec.execution.protect-agreed-behavior-during-implementation"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "product.trace-end-to-end-user-journeys-with-concrete-examples.p3",
+     "kind": "positive",
+     "expect": "product-first-spec.product.trace-end-to-end-user-journeys-with-concrete-examples",
+     "resembles": null,
+     "text": "I am writing the normal walkthrough of an API export flow and need to decide which caller variants deserve separate paths and whether to paste exact response bodies",
+     "hits": [
+      "product-first-spec.product.trace-end-to-end-user-journeys-with-concrete-examples",
+      "product-first-spec.closure.verify-on-the-real-supported-user-path",
+      "product-first-spec.spec.derive-requirements-from-product-expectations",
+      "product-first-spec.spec.write-observable-behavior-without-implementation-leakage",
+      "product-first-spec.product.define-realistic-failures-and-recovery"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "product.trace-end-to-end-user-journeys-with-concrete-examples.n1",
+     "kind": "neighbor",
+     "expect": "product-first-spec.product.define-realistic-failures-and-recovery",
+     "resembles": "product-first-spec.product.trace-end-to-end-user-journeys-with-concrete-examples",
+     "text": "the happy-path walkthrough and exact JSON snippets are finished; now I need to decide which disk-full and network-drop errors to specify and how to ensure existing archives remain undamaged",
+     "hits": [
+      "product-first-spec.spec.restrain-speculative-defenses-and-sandbox-workarounds",
+      "product-first-spec.product.trace-end-to-end-user-journeys-with-concrete-examples",
+      "product-first-spec.closure.verify-on-the-real-supported-user-path",
+      "product-first-spec.spec.derive-requirements-from-product-expectations",
+      "product-first-spec.closure.merge-deltas-into-living-specs-and-retire-change-plans"
+     ],
+     "hit_rank": null,
+     "error": null
+    },
+    {
+     "id": "product.trace-end-to-end-user-journeys-with-concrete-examples.n2",
+     "kind": "neighbor",
+     "expect": "product-first-spec.product.state-defaults-consent-ownership-and-invariants",
+     "resembles": "product-first-spec.product.trace-end-to-end-user-journeys-with-concrete-examples",
+     "text": "the normal journey and sample payloads are already written; what is still missing is which setting overrides which by default, whether --confirm prompts again, and which old API routes stay untouched",
+     "hits": [
+      "product-first-spec.product.state-defaults-consent-ownership-and-invariants",
+      "product-first-spec.product.trace-end-to-end-user-journeys-with-concrete-examples",
+      "product-first-spec.product.define-realistic-failures-and-recovery",
+      "product-first-spec.closure.merge-deltas-into-living-specs-and-retire-change-plans",
+      "product-first-spec.spec.derive-requirements-from-product-expectations"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "product.define-realistic-failures-and-recovery.p1",
+     "kind": "positive",
+     "expect": "product-first-spec.product.define-realistic-failures-and-recovery",
+     "resembles": null,
+     "text": "our desktop exporter plan spends pages on exotic kernel limits while describing mid-export disk-full errors only as 'aborts with failure,' leaving users unsure if their source archive survived or what to do next",
+     "hits": [
+      "product-first-spec.closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping",
+      "product-first-spec.closure.merge-deltas-into-living-specs-and-retire-change-plans",
+      "product-first-spec.product.define-realistic-failures-and-recovery",
+      "product-first-spec.closure.verify-on-the-real-supported-user-path",
+      "product-first-spec.spec.restrain-speculative-defenses-and-sandbox-workarounds"
+     ],
+     "hit_rank": 3,
+     "error": null
+    },
+    {
+     "id": "product.define-realistic-failures-and-recovery.p2",
+     "kind": "positive",
+     "expect": "product-first-spec.product.define-realistic-failures-and-recovery",
+     "resembles": null,
+     "text": "when an optional loyalty-points webhook times out during web checkout, what should the shopper see and how do we make sure the primary order still finishes cleanly without corrupting cart records",
+     "hits": [
+      "product-first-spec.product.define-realistic-failures-and-recovery",
+      "product-first-spec.spec.make-requirements-normative-and-scenario-testable",
+      "product-first-spec.closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping",
+      "product-first-spec.execution.protect-agreed-behavior-during-implementation",
+      "product-first-spec.spec.write-observable-behavior-without-implementation-leakage"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "product.define-realistic-failures-and-recovery.p3",
+     "kind": "positive",
+     "expect": "product-first-spec.product.define-realistic-failures-and-recovery",
+     "resembles": null,
+     "text": "how should I structure the error handling table in a feature plan so every real outage names the exact visible error, confirms prior saved records stay intact, and gives one concrete recovery action",
+     "hits": [
+      "product-first-spec.product.define-realistic-failures-and-recovery",
+      "product-first-spec.product.trace-end-to-end-user-journeys-with-concrete-examples",
+      "product-first-spec.spec.restrain-speculative-defenses-and-sandbox-workarounds",
+      "product-first-spec.product.state-defaults-consent-ownership-and-invariants",
+      "product-first-spec.spec.make-requirements-normative-and-scenario-testable"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "product.define-realistic-failures-and-recovery.n1",
+     "kind": "neighbor",
+     "expect": "product-first-spec.spec.restrain-speculative-defenses-and-sandbox-workarounds",
+     "resembles": "product-first-spec.product.define-realistic-failures-and-recovery",
+     "text": "a spec reviewer wants to add a five-attempt retry loop, a background watchdog poller, and a restricted-CI fallback state into our behavioral spec just in case outbound DNS is blocked in tests",
+     "hits": [
+      "product-first-spec.spec.restrain-speculative-defenses-and-sandbox-workarounds",
+      "product-first-spec.spec.derive-requirements-from-product-expectations",
+      "product-first-spec.planning.decide-spec-and-product-plan-gate",
+      "product-first-spec.closure.verify-on-the-real-supported-user-path",
+      "product-first-spec.product.trace-end-to-end-user-journeys-with-concrete-examples"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "product.define-realistic-failures-and-recovery.n2",
+     "kind": "neighbor",
+     "expect": "product-first-spec.product.state-defaults-consent-ownership-and-invariants",
+     "resembles": "product-first-spec.product.define-realistic-failures-and-recovery",
+     "text": "the error recovery table is settled; now we need to clarify whether repository garbage collection runs dry-run by default, whether --prune skips interactive prompts, and which layer owns exclusion rules",
+     "hits": [
+      "product-first-spec.product.state-defaults-consent-ownership-and-invariants",
+      "product-first-spec.product.define-realistic-failures-and-recovery",
+      "product-first-spec.spec.derive-requirements-from-product-expectations",
+      "product-first-spec.planning.keep-change-layers-distinct-and-synced",
+      "product-first-spec.spec.make-requirements-normative-and-scenario-testable"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "product.state-defaults-consent-ownership-and-invariants.p1",
+     "kind": "positive",
+     "expect": "product-first-spec.product.state-defaults-consent-ownership-and-invariants",
+     "resembles": null,
+     "text": "the repository garbage-collector plan promises sensible defaults without saying whether dry-run or deletion runs automatically, whether passing --prune still asks interactively, or which config layer owns saved exclusion lists",
+     "hits": [
+      "product-first-spec.product.state-defaults-consent-ownership-and-invariants",
+      "product-first-spec.product.define-realistic-failures-and-recovery",
+      "product-first-spec.spec.derive-requirements-from-product-expectations",
+      "product-first-spec.planning.keep-change-layers-distinct-and-synced",
+      "product-first-spec.planning.decide-spec-and-product-plan-gate"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "product.state-defaults-consent-ownership-and-invariants.p2",
+     "kind": "positive",
+     "expect": "product-first-spec.product.state-defaults-consent-ownership-and-invariants",
+     "resembles": null,
+     "text": "we are changing a default session timeout for team accounts and need plain product wording for org-versus-account override order, migration impact on existing tenants, and which auth endpoints stay untouched",
+     "hits": [
+      "product-first-spec.product.state-defaults-consent-ownership-and-invariants",
+      "product-first-spec.spec.make-requirements-normative-and-scenario-testable",
+      "product-first-spec.closure.merge-deltas-into-living-specs-and-retire-change-plans",
+      "product-first-spec.spec.derive-requirements-from-product-expectations",
+      "product-first-spec.spec.write-observable-behavior-without-implementation-leakage"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "product.state-defaults-consent-ownership-and-invariants.p3",
+     "kind": "positive",
+     "expect": "product-first-spec.product.state-defaults-consent-ownership-and-invariants",
+     "resembles": null,
+     "text": "for an internal queue refactor, how do I declare which public endpoints and saved queue formats remain unaffected while explicitly parking priority lanes and batch retries outside this phase",
+     "hits": [
+      "product-first-spec.product.state-defaults-consent-ownership-and-invariants",
+      "product-first-spec.spec.write-observable-behavior-without-implementation-leakage",
+      "product-first-spec.product.define-realistic-failures-and-recovery",
+      "product-first-spec.spec.restrain-speculative-defenses-and-sandbox-workarounds",
+      "product-first-spec.planning.decide-spec-and-product-plan-gate"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "product.state-defaults-consent-ownership-and-invariants.n1",
+     "kind": "neighbor",
+     "expect": "product-first-spec.product.trace-end-to-end-user-journeys-with-concrete-examples",
+     "resembles": "product-first-spec.product.state-defaults-consent-ownership-and-invariants",
+     "text": "defaults, override order, and non-goals are settled, but readers still cannot picture what the dashboard copy or exact JSON payload looks like on first setup versus repeat use",
+     "hits": [
+      "product-first-spec.product.trace-end-to-end-user-journeys-with-concrete-examples",
+      "product-first-spec.product.state-defaults-consent-ownership-and-invariants",
+      "product-first-spec.planning.keep-change-layers-distinct-and-synced",
+      "product-first-spec.planning.decide-spec-and-product-plan-gate",
+      "product-first-spec.spec.derive-requirements-from-product-expectations"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "product.state-defaults-consent-ownership-and-invariants.n2",
+     "kind": "neighbor",
+     "expect": "product-first-spec.product.define-realistic-failures-and-recovery",
+     "resembles": "product-first-spec.product.state-defaults-consent-ownership-and-invariants",
+     "text": "default precedence is written down; now we need to specify what shoppers see when card authorization times out and guarantee no duplicate charge or partial order is saved",
+     "hits": [
+      "product-first-spec.spec.restrain-speculative-defenses-and-sandbox-workarounds",
+      "product-first-spec.product.define-realistic-failures-and-recovery",
+      "product-first-spec.product.state-defaults-consent-ownership-and-invariants",
+      "product-first-spec.spec.write-observable-behavior-without-implementation-leakage",
+      "product-first-spec.spec.make-requirements-normative-and-scenario-testable"
+     ],
+     "hit_rank": 2,
+     "error": null
+    },
+    {
+     "id": "spec.derive-requirements-from-product-expectations.p1",
+     "kind": "positive",
+     "expect": "product-first-spec.spec.derive-requirements-from-product-expectations",
+     "resembles": null,
+     "text": "working straight from a vague team audit-log feature title, our draft spec grew five archive formats, pluggable storage adapters, and custom filter modes that nobody in the product plan ever asked for",
+     "hits": [
+      "product-first-spec.closure.merge-deltas-into-living-specs-and-retire-change-plans",
+      "product-first-spec.planning.decide-spec-and-product-plan-gate",
+      "product-first-spec.product.define-realistic-failures-and-recovery",
+      "product-first-spec.spec.derive-requirements-from-product-expectations",
+      "product-first-spec.spec.restrain-speculative-defenses-and-sandbox-workarounds"
+     ],
+     "hit_rank": 4,
+     "error": null
+    },
+    {
+     "id": "spec.derive-requirements-from-product-expectations.p2",
+     "kind": "positive",
+     "expect": "product-first-spec.spec.derive-requirements-from-product-expectations",
+     "resembles": null,
+     "text": "we have an agreed user journey and realistic failures for our billing portal, and now I am converting them into a formal contract — how do I stop myself from inventing extra switches and hypothetical future states",
+     "hits": [
+      "product-first-spec.spec.derive-requirements-from-product-expectations",
+      "product-first-spec.execution.protect-agreed-behavior-during-implementation",
+      "product-first-spec.spec.restrain-speculative-defenses-and-sandbox-workarounds",
+      "product-first-spec.product.define-realistic-failures-and-recovery",
+      "product-first-spec.planning.keep-change-layers-distinct-and-synced"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "spec.derive-requirements-from-product-expectations.p3",
+     "kind": "positive",
+     "expect": "product-first-spec.spec.derive-requirements-from-product-expectations",
+     "resembles": null,
+     "text": "our traditional spec-driven drafts keep bloating with unused error sub-codes and generic plugin hooks; how do I anchor spec clauses to concrete product functionality instead of open-ended guessing",
+     "hits": [
+      "product-first-spec.spec.derive-requirements-from-product-expectations",
+      "product-first-spec.planning.explore-current-specs-before-proposing",
+      "product-first-spec.spec.make-requirements-normative-and-scenario-testable",
+      "product-first-spec.spec.write-observable-behavior-without-implementation-leakage",
+      "product-first-spec.product.define-realistic-failures-and-recovery"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "spec.derive-requirements-from-product-expectations.n1",
+     "kind": "neighbor",
+     "expect": "product-first-spec.spec.write-observable-behavior-without-implementation-leakage",
+     "resembles": "product-first-spec.spec.derive-requirements-from-product-expectations",
+     "text": "every clause in our spec already maps cleanly to a real user expectation, except two requirements mandate a specific internal TokenBucketLimiter class and ioredis Lua script instead of HTTP 429 behavior",
+     "hits": [
+      "product-first-spec.spec.derive-requirements-from-product-expectations",
+      "product-first-spec.spec.write-observable-behavior-without-implementation-leakage",
+      "product-first-spec.planning.decide-spec-and-product-plan-gate",
+      "product-first-spec.spec.make-requirements-normative-and-scenario-testable",
+      "product-first-spec.product.state-defaults-consent-ownership-and-invariants"
+     ],
+     "hit_rank": 2,
+     "error": null
+    },
+    {
+     "id": "spec.derive-requirements-from-product-expectations.n2",
+     "kind": "neighbor",
+     "expect": "product-first-spec.spec.restrain-speculative-defenses-and-sandbox-workarounds",
+     "resembles": "product-first-spec.spec.derive-requirements-from-product-expectations",
+     "text": "our feature scope is already tight with no extra modes, yet a reviewer wants to add a five-attempt retry daemon and a restricted-CI fallback mode into the spec because a test container blocked sockets",
+     "hits": [
+      "product-first-spec.spec.restrain-speculative-defenses-and-sandbox-workarounds",
+      "product-first-spec.spec.derive-requirements-from-product-expectations",
+      "product-first-spec.product.define-realistic-failures-and-recovery",
+      "product-first-spec.planning.decide-spec-and-product-plan-gate",
+      "product-first-spec.execution.protect-agreed-behavior-during-implementation"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "spec.write-observable-behavior-without-implementation-leakage.p1",
+     "kind": "positive",
+     "expect": "product-first-spec.spec.write-observable-behavior-without-implementation-leakage",
+     "resembles": null,
+     "text": "our rate-limit spec mandates a TokenBucketLimiter class using ioredis Lua scripts and a 50ms refill tick, so moving to an in-memory counter with identical HTTP 429 and Retry-After responses looks like a contract break",
+     "hits": [
+      "product-first-spec.product.define-realistic-failures-and-recovery",
+      "product-first-spec.spec.write-observable-behavior-without-implementation-leakage",
+      "product-first-spec.planning.decide-spec-and-product-plan-gate",
+      "product-first-spec.spec.restrain-speculative-defenses-and-sandbox-workarounds",
+      "product-first-spec.spec.make-requirements-normative-and-scenario-testable"
+     ],
+     "hit_rank": 2,
+     "error": null
+    },
+    {
+     "id": "spec.write-observable-behavior-without-implementation-leakage.p2",
+     "kind": "positive",
+     "expect": "product-first-spec.spec.write-observable-behavior-without-implementation-leakage",
+     "resembles": null,
+     "text": "I am reviewing a brand-new capability spec whose purpose is a three-word stub and whose clauses dictate internal worker pools instead of what external callers actually observe",
+     "hits": [
+      "product-first-spec.spec.write-observable-behavior-without-implementation-leakage",
+      "product-first-spec.spec.make-requirements-normative-and-scenario-testable",
+      "product-first-spec.product.define-realistic-failures-and-recovery",
+      "product-first-spec.closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping",
+      "product-first-spec.planning.explore-current-specs-before-proposing"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "spec.write-observable-behavior-without-implementation-leakage.p3",
+     "kind": "positive",
+     "expect": "product-first-spec.spec.write-observable-behavior-without-implementation-leakage",
+     "resembles": null,
+     "text": "how do I write our repository's strict outbound-network privacy boundary into the capability spec without coupling the contract to internal HTTP client wrappers or parser helper functions",
+     "hits": [
+      "product-first-spec.spec.write-observable-behavior-without-implementation-leakage",
+      "product-first-spec.spec.make-requirements-normative-and-scenario-testable",
+      "product-first-spec.product.define-realistic-failures-and-recovery",
+      "product-first-spec.spec.restrain-speculative-defenses-and-sandbox-workarounds",
+      "product-first-spec.closure.merge-deltas-into-living-specs-and-retire-change-plans"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "spec.write-observable-behavior-without-implementation-leakage.n1",
+     "kind": "neighbor",
+     "expect": "product-first-spec.spec.make-requirements-normative-and-scenario-testable",
+     "resembles": "product-first-spec.spec.write-observable-behavior-without-implementation-leakage",
+     "text": "the spec has zero internal classes or libraries, but its requirements say 'should reject stale tokens appropriately' with no concrete WHEN/THEN scenarios and mix in an unapproved roadmap paragraph",
+     "hits": [
+      "product-first-spec.spec.make-requirements-normative-and-scenario-testable",
+      "product-first-spec.spec.write-observable-behavior-without-implementation-leakage",
+      "product-first-spec.closure.merge-deltas-into-living-specs-and-retire-change-plans",
+      "product-first-spec.closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping",
+      "product-first-spec.planning.keep-change-layers-distinct-and-synced"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "spec.write-observable-behavior-without-implementation-leakage.n2",
+     "kind": "neighbor",
+     "expect": "product-first-spec.spec.restrain-speculative-defenses-and-sandbox-workarounds",
+     "resembles": "product-first-spec.spec.write-observable-behavior-without-implementation-leakage",
+     "text": "the spec describes only external behavior, yet it adds a restricted-CI fallback mode and five-attempt background reconnect poller solely because a test runner blocked local sockets",
+     "hits": [
+      "product-first-spec.spec.restrain-speculative-defenses-and-sandbox-workarounds",
+      "product-first-spec.spec.write-observable-behavior-without-implementation-leakage",
+      "product-first-spec.spec.derive-requirements-from-product-expectations",
+      "product-first-spec.product.state-defaults-consent-ownership-and-invariants",
+      "product-first-spec.planning.decide-spec-and-product-plan-gate"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "spec.make-requirements-normative-and-scenario-testable.p1",
+     "kind": "positive",
+     "expect": "product-first-spec.spec.make-requirements-normative-and-scenario-testable",
+     "resembles": null,
+     "text": "our pagination spec says the API should gracefully cap oversized limits and may add next links when helpful, with no concrete pass-fail scenarios, so two engineers coded different behaviors",
+     "hits": [
+      "product-first-spec.spec.make-requirements-normative-and-scenario-testable",
+      "product-first-spec.product.trace-end-to-end-user-journeys-with-concrete-examples",
+      "product-first-spec.planning.decide-spec-and-product-plan-gate",
+      "product-first-spec.product.define-realistic-failures-and-recovery",
+      "product-first-spec.closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "spec.make-requirements-normative-and-scenario-testable.p2",
+     "kind": "positive",
+     "expect": "product-first-spec.spec.make-requirements-normative-and-scenario-testable",
+     "resembles": null,
+     "text": "someone wrote only 'update quota rule as discussed' for a modified limit, omitted migration impact for a retired v1 auth header, and slipped an unapproved GraphQL future plan into the normative clauses",
+     "hits": [
+      "product-first-spec.spec.make-requirements-normative-and-scenario-testable",
+      "product-first-spec.closure.merge-deltas-into-living-specs-and-retire-change-plans",
+      "product-first-spec.spec.derive-requirements-from-product-expectations",
+      "product-first-spec.product.state-defaults-consent-ownership-and-invariants",
+      "product-first-spec.planning.decide-spec-and-product-plan-gate"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "spec.make-requirements-normative-and-scenario-testable.p3",
+     "kind": "positive",
+     "expect": "product-first-spec.spec.make-requirements-normative-and-scenario-testable",
+     "resembles": null,
+     "text": "how do I rewrite hedged requirement prose and optional caller query parameters into decidable SHALL/MUST obligations with testable WHEN/THEN scenarios",
+     "hits": [
+      "product-first-spec.spec.make-requirements-normative-and-scenario-testable",
+      "product-first-spec.product.trace-end-to-end-user-journeys-with-concrete-examples",
+      "product-first-spec.closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping",
+      "product-first-spec.planning.keep-change-layers-distinct-and-synced",
+      "product-first-spec.product.state-defaults-consent-ownership-and-invariants"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "spec.make-requirements-normative-and-scenario-testable.n1",
+     "kind": "neighbor",
+     "expect": "product-first-spec.spec.write-observable-behavior-without-implementation-leakage",
+     "resembles": "product-first-spec.spec.make-requirements-normative-and-scenario-testable",
+     "text": "every clause already uses SHALL and crisp WHEN/THEN scenarios, but the requirements name internal cache structs, mutex guards, and a specific ORM plugin",
+     "hits": [
+      "product-first-spec.spec.make-requirements-normative-and-scenario-testable",
+      "product-first-spec.spec.derive-requirements-from-product-expectations",
+      "product-first-spec.spec.write-observable-behavior-without-implementation-leakage",
+      "product-first-spec.product.trace-end-to-end-user-journeys-with-concrete-examples",
+      "product-first-spec.closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping"
+     ],
+     "hit_rank": 3,
+     "error": null
+    },
+    {
+     "id": "spec.make-requirements-normative-and-scenario-testable.n2",
+     "kind": "neighbor",
+     "expect": "product-first-spec.closure.verify-on-the-real-supported-user-path",
+     "resembles": "product-first-spec.spec.make-requirements-normative-and-scenario-testable",
+     "text": "the SHALL clauses and WHEN/THEN scenarios are already finalized and covered by mocked Jest tests; now I need to decide whether we can close the change without running the real built app",
+     "hits": [
+      "product-first-spec.closure.verify-on-the-real-supported-user-path",
+      "product-first-spec.spec.make-requirements-normative-and-scenario-testable",
+      "product-first-spec.closure.merge-deltas-into-living-specs-and-retire-change-plans",
+      "product-first-spec.spec.write-observable-behavior-without-implementation-leakage",
+      "product-first-spec.planning.decide-spec-and-product-plan-gate"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "spec.restrain-speculative-defenses-and-sandbox-workarounds.p1",
+     "kind": "positive",
+     "expect": "product-first-spec.spec.restrain-speculative-defenses-and-sandbox-workarounds",
+     "resembles": null,
+     "text": "a locked-down CI container blocks outbound DNS and local sockets, so the agent proposed adding a restricted-CI degraded mode, automatic retry loop, and watchdog poller into our behavioral spec",
+     "hits": [
+      "product-first-spec.spec.restrain-speculative-defenses-and-sandbox-workarounds",
+      "product-first-spec.spec.derive-requirements-from-product-expectations",
+      "product-first-spec.closure.merge-deltas-into-living-specs-and-retire-change-plans",
+      "product-first-spec.product.trace-end-to-end-user-journeys-with-concrete-examples",
+      "product-first-spec.product.state-defaults-consent-ownership-and-invariants"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "spec.restrain-speculative-defenses-and-sandbox-workarounds.p2",
+     "kind": "positive",
+     "expect": "product-first-spec.spec.restrain-speculative-defenses-and-sandbox-workarounds",
+     "resembles": null,
+     "text": "we want to cut speculative self-healing loops and extra confirmation prompts for hypothetical glitches out of the spec while still keeping atomic writes and zero default data exfiltration",
+     "hits": [
+      "product-first-spec.spec.restrain-speculative-defenses-and-sandbox-workarounds",
+      "product-first-spec.product.state-defaults-consent-ownership-and-invariants",
+      "product-first-spec.product.define-realistic-failures-and-recovery",
+      "product-first-spec.spec.derive-requirements-from-product-expectations",
+      "product-first-spec.planning.explore-current-specs-before-proposing"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "spec.restrain-speculative-defenses-and-sandbox-workarounds.p3",
+     "kind": "positive",
+     "expect": "product-first-spec.spec.restrain-speculative-defenses-and-sandbox-workarounds",
+     "resembles": null,
+     "text": "should our behavioral spec introduce a background repair daemon and five retries for rare disk hiccups, or specify a clean bounded skip without weakening saved-record safety",
+     "hits": [
+      "product-first-spec.spec.restrain-speculative-defenses-and-sandbox-workarounds",
+      "product-first-spec.product.define-realistic-failures-and-recovery",
+      "product-first-spec.planning.decide-spec-and-product-plan-gate",
+      "product-first-spec.execution.protect-agreed-behavior-during-implementation",
+      "product-first-spec.product.state-defaults-consent-ownership-and-invariants"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "spec.restrain-speculative-defenses-and-sandbox-workarounds.n1",
+     "kind": "neighbor",
+     "expect": "product-first-spec.product.define-realistic-failures-and-recovery",
+     "resembles": "product-first-spec.spec.restrain-speculative-defenses-and-sandbox-workarounds",
+     "text": "we already kept speculative retries out of the spec; now in the product plan I need to write the exact shopper-facing error text and single next action when payment authorization times out",
+     "hits": [
+      "product-first-spec.product.define-realistic-failures-and-recovery",
+      "product-first-spec.product.trace-end-to-end-user-journeys-with-concrete-examples",
+      "product-first-spec.spec.restrain-speculative-defenses-and-sandbox-workarounds",
+      "product-first-spec.spec.write-observable-behavior-without-implementation-leakage",
+      "product-first-spec.spec.derive-requirements-from-product-expectations"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "spec.restrain-speculative-defenses-and-sandbox-workarounds.n2",
+     "kind": "neighbor",
+     "expect": "product-first-spec.spec.write-observable-behavior-without-implementation-leakage",
+     "resembles": "product-first-spec.spec.restrain-speculative-defenses-and-sandbox-workarounds",
+     "text": "there are no retries or sandbox modes in the spec, yet the requirements prescribe an internal EventDispatcher class and SQLite WAL pragma order instead of external outcomes",
+     "hits": [
+      "product-first-spec.spec.restrain-speculative-defenses-and-sandbox-workarounds",
+      "product-first-spec.spec.derive-requirements-from-product-expectations",
+      "product-first-spec.spec.write-observable-behavior-without-implementation-leakage",
+      "product-first-spec.planning.explore-current-specs-before-proposing",
+      "product-first-spec.closure.verify-on-the-real-supported-user-path"
+     ],
+     "hit_rank": 3,
+     "error": null
+    },
+    {
+     "id": "execution.protect-agreed-behavior-during-implementation.p1",
+     "kind": "positive",
+     "expect": "product-first-spec.execution.protect-agreed-behavior-during-implementation",
+     "resembles": null,
+     "text": "while coding an approved mobile offline-sync feature, conflict rollback turned out harder than expected; can I quietly log a warning, defer rollback to later, and mark the task done?",
+     "hits": [
+      "product-first-spec.execution.protect-agreed-behavior-during-implementation",
+      "product-first-spec.planning.explore-current-specs-before-proposing",
+      "product-first-spec.closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping",
+      "product-first-spec.spec.restrain-speculative-defenses-and-sandbox-workarounds",
+      "product-first-spec.product.define-realistic-failures-and-recovery"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "execution.protect-agreed-behavior-during-implementation.p2",
+     "kind": "positive",
+     "expect": "product-first-spec.execution.protect-agreed-behavior-during-implementation",
+     "resembles": null,
+     "text": "implementing a promised tenant-isolation check needs changes in two extra upstream packages outside our planned tasks — should I silently absorb the scope or pause and surface options first?",
+     "hits": [
+      "product-first-spec.execution.protect-agreed-behavior-during-implementation",
+      "product-first-spec.planning.decide-spec-and-product-plan-gate",
+      "product-first-spec.product.define-realistic-failures-and-recovery",
+      "product-first-spec.closure.merge-deltas-into-living-specs-and-retire-change-plans",
+      "product-first-spec.product.trace-end-to-end-user-journeys-with-concrete-examples"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "execution.protect-agreed-behavior-during-implementation.p3",
+     "kind": "positive",
+     "expect": "product-first-spec.execution.protect-agreed-behavior-during-implementation",
+     "resembles": null,
+     "text": "reviewers edited product.md yesterday and I am starting code today; how do I handle a requirement that looks inconvenient to implement without letting code and spec drift apart?",
+     "hits": [
+      "product-first-spec.execution.protect-agreed-behavior-during-implementation",
+      "product-first-spec.planning.keep-change-layers-distinct-and-synced",
+      "product-first-spec.closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping",
+      "product-first-spec.product.trace-end-to-end-user-journeys-with-concrete-examples",
+      "product-first-spec.closure.merge-deltas-into-living-specs-and-retire-change-plans"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "execution.protect-agreed-behavior-during-implementation.n1",
+     "kind": "neighbor",
+     "expect": "product-first-spec.closure.verify-on-the-real-supported-user-path",
+     "resembles": "product-first-spec.execution.protect-agreed-behavior-during-implementation",
+     "text": "every promised requirement is fully coded with zero shortcuts and mocked tests pass; now I need to decide whether executing the compiled binary against real staging flows must happen prior to wrap-up",
+     "hits": [
+      "product-first-spec.closure.verify-on-the-real-supported-user-path",
+      "product-first-spec.execution.protect-agreed-behavior-during-implementation",
+      "product-first-spec.product.state-defaults-consent-ownership-and-invariants",
+      "product-first-spec.closure.merge-deltas-into-living-specs-and-retire-change-plans",
+      "product-first-spec.planning.decide-spec-and-product-plan-gate"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "execution.protect-agreed-behavior-during-implementation.n2",
+     "kind": "neighbor",
+     "expect": "product-first-spec.planning.keep-change-layers-distinct-and-synced",
+     "resembles": "product-first-spec.execution.protect-agreed-behavior-during-implementation",
+     "text": "we have not started coding yet; during design review we renamed a query parameter in design notes and need to propagate that rename backward into the product plan and spec delta",
+     "hits": [
+      "product-first-spec.planning.keep-change-layers-distinct-and-synced",
+      "product-first-spec.execution.protect-agreed-behavior-during-implementation",
+      "product-first-spec.planning.explore-current-specs-before-proposing",
+      "product-first-spec.spec.write-observable-behavior-without-implementation-leakage",
+      "product-first-spec.planning.decide-spec-and-product-plan-gate"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "closure.verify-on-the-real-supported-user-path.p1",
+     "kind": "positive",
+     "expect": "product-first-spec.closure.verify-on-the-real-supported-user-path",
+     "resembles": null,
+     "text": "all 60 mocked Jest tests and the OpenAPI schema validator pass for our new SSO callback, and I am deciding whether that is enough to close the change and merge the delta spec into living specs",
+     "hits": [
+      "product-first-spec.closure.verify-on-the-real-supported-user-path",
+      "product-first-spec.closure.merge-deltas-into-living-specs-and-retire-change-plans",
+      "product-first-spec.spec.write-observable-behavior-without-implementation-leakage",
+      "product-first-spec.planning.explore-current-specs-before-proposing",
+      "product-first-spec.closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "closure.verify-on-the-real-supported-user-path.p2",
+     "kind": "positive",
+     "expect": "product-first-spec.closure.verify-on-the-real-supported-user-path",
+     "resembles": null,
+     "text": "before closing a desktop sync feature, what live end-to-end checks must run on the packaged app for normal sync and corrupted-token recovery, and how do I report a Windows installer path unreachable from macOS",
+     "hits": [
+      "product-first-spec.closure.verify-on-the-real-supported-user-path",
+      "product-first-spec.closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping",
+      "product-first-spec.product.trace-end-to-end-user-journeys-with-concrete-examples",
+      "product-first-spec.product.define-realistic-failures-and-recovery",
+      "product-first-spec.spec.derive-requirements-from-product-expectations"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "closure.verify-on-the-real-supported-user-path.p3",
+     "kind": "positive",
+     "expect": "product-first-spec.closure.verify-on-the-real-supported-user-path",
+     "resembles": null,
+     "text": "schema linting passed and stubbed HTTP handlers are green, yet nobody has walked the product plan flows on a real staging deployment before promoting the change spec",
+     "hits": [
+      "product-first-spec.closure.verify-on-the-real-supported-user-path",
+      "product-first-spec.closure.merge-deltas-into-living-specs-and-retire-change-plans",
+      "product-first-spec.planning.keep-change-layers-distinct-and-synced",
+      "product-first-spec.product.define-realistic-failures-and-recovery",
+      "product-first-spec.product.state-defaults-consent-ownership-and-invariants"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "closure.verify-on-the-real-supported-user-path.n1",
+     "kind": "neighbor",
+     "expect": "product-first-spec.closure.merge-deltas-into-living-specs-and-retire-change-plans",
+     "resembles": "product-first-spec.closure.verify-on-the-real-supported-user-path",
+     "text": "live staging runs passed for both normal and failure flows; now I need to apply our ADDED and REMOVED clauses into specs/auth/spec.md without leaving delta headings or stale change folders behind",
+     "hits": [
+      "product-first-spec.closure.merge-deltas-into-living-specs-and-retire-change-plans",
+      "product-first-spec.spec.make-requirements-normative-and-scenario-testable",
+      "product-first-spec.closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping",
+      "product-first-spec.execution.protect-agreed-behavior-during-implementation",
+      "product-first-spec.closure.verify-on-the-real-supported-user-path"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "closure.verify-on-the-real-supported-user-path.n2",
+     "kind": "neighbor",
+     "expect": "product-first-spec.product.define-realistic-failures-and-recovery",
+     "resembles": "product-first-spec.closure.verify-on-the-real-supported-user-path",
+     "text": "coding has not begun yet; I am writing product.md and picking which common offline errors deserve coverage along with what single recovery button each should show",
+     "hits": [
+      "product-first-spec.product.define-realistic-failures-and-recovery",
+      "product-first-spec.product.trace-end-to-end-user-journeys-with-concrete-examples",
+      "product-first-spec.spec.restrain-speculative-defenses-and-sandbox-workarounds",
+      "product-first-spec.planning.keep-change-layers-distinct-and-synced",
+      "product-first-spec.closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "closure.merge-deltas-into-living-specs-and-retire-change-plans.p1",
+     "kind": "positive",
+     "expect": "product-first-spec.closure.merge-deltas-into-living-specs-and-retire-change-plans",
+     "resembles": null,
+     "text": "verification passed and we retired our heavy spec CLI; how do I fold ADDED and MODIFIED clauses into specs/payments/spec.md cleanly and dispose of the temporary change directory so old plans stop polluting search?",
+     "hits": [
+      "product-first-spec.closure.merge-deltas-into-living-specs-and-retire-change-plans",
+      "product-first-spec.spec.make-requirements-normative-and-scenario-testable",
+      "product-first-spec.planning.keep-change-layers-distinct-and-synced",
+      "product-first-spec.spec.write-observable-behavior-without-implementation-leakage",
+      "product-first-spec.closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "closure.merge-deltas-into-living-specs-and-retire-change-plans.p2",
+     "kind": "positive",
+     "expect": "product-first-spec.closure.merge-deltas-into-living-specs-and-retire-change-plans",
+     "resembles": null,
+     "text": "removing our last legacy v1 endpoint leaves zero obligations in specs/v1-auth/spec.md — should I leave an empty Requirements shell or delete the file, and where should completed change plans go?",
+     "hits": [
+      "product-first-spec.spec.make-requirements-normative-and-scenario-testable",
+      "product-first-spec.closure.merge-deltas-into-living-specs-and-retire-change-plans",
+      "product-first-spec.planning.decide-spec-and-product-plan-gate",
+      "product-first-spec.spec.derive-requirements-from-product-expectations",
+      "product-first-spec.closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping"
+     ],
+     "hit_rank": 2,
+     "error": null
+    },
+    {
+     "id": "closure.merge-deltas-into-living-specs-and-retire-change-plans.p3",
+     "kind": "positive",
+     "expect": "product-first-spec.closure.merge-deltas-into-living-specs-and-retire-change-plans",
+     "resembles": null,
+     "text": "we have 20 finished change directories sitting in the repo and agents keep reading superseded proposals as current behavior; how do we keep living capability specs as the sole behavioral truth?",
+     "hits": [
+      "product-first-spec.closure.merge-deltas-into-living-specs-and-retire-change-plans",
+      "product-first-spec.planning.explore-current-specs-before-proposing",
+      "product-first-spec.closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping",
+      "product-first-spec.planning.keep-change-layers-distinct-and-synced",
+      "product-first-spec.execution.protect-agreed-behavior-during-implementation"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "closure.merge-deltas-into-living-specs-and-retire-change-plans.n1",
+     "kind": "neighbor",
+     "expect": "product-first-spec.closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping",
+     "resembles": "product-first-spec.closure.merge-deltas-into-living-specs-and-retire-change-plans",
+     "text": "living specs are cleanly updated and the temporary change folder is deleted; now we need to update both English and Japanese developer portal guides without copying the spec into internal runbooks",
+     "hits": [
+      "product-first-spec.closure.merge-deltas-into-living-specs-and-retire-change-plans",
+      "product-first-spec.closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping",
+      "product-first-spec.closure.verify-on-the-real-supported-user-path",
+      "product-first-spec.spec.write-observable-behavior-without-implementation-leakage",
+      "product-first-spec.product.define-realistic-failures-and-recovery"
+     ],
+     "hit_rank": 2,
+     "error": null
+    },
+    {
+     "id": "closure.merge-deltas-into-living-specs-and-retire-change-plans.n2",
+     "kind": "neighbor",
+     "expect": "product-first-spec.closure.verify-on-the-real-supported-user-path",
+     "resembles": "product-first-spec.closure.merge-deltas-into-living-specs-and-retire-change-plans",
+     "text": "we have not verified the compiled release build on real happy or failure flows yet — can we merge the delta spec into specs/ right now just because unit tests passed?",
+     "hits": [
+      "product-first-spec.closure.verify-on-the-real-supported-user-path",
+      "product-first-spec.closure.merge-deltas-into-living-specs-and-retire-change-plans",
+      "product-first-spec.execution.protect-agreed-behavior-during-implementation",
+      "product-first-spec.spec.derive-requirements-from-product-expectations",
+      "product-first-spec.spec.write-observable-behavior-without-implementation-leakage"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping.p1",
+     "kind": "positive",
+     "expect": "product-first-spec.closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping",
+     "resembles": null,
+     "text": "while opening an RFC for a new parquet export option, should I publish its tutorial in our public help center right away or wait until the feature actually lands",
+     "hits": [
+      "product-first-spec.closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping",
+      "product-first-spec.spec.write-observable-behavior-without-implementation-leakage",
+      "product-first-spec.product.define-realistic-failures-and-recovery",
+      "product-first-spec.planning.decide-spec-and-product-plan-gate",
+      "product-first-spec.planning.explore-current-specs-before-proposing"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping.p2",
+     "kind": "positive",
+     "expect": "product-first-spec.closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping",
+     "resembles": null,
+     "text": "a new API endpoint shipped yesterday and only the English developer portal was updated while the Japanese page stayed outdated and someone pasted the full spec table into internal runbooks",
+     "hits": [
+      "product-first-spec.closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping",
+      "product-first-spec.spec.make-requirements-normative-and-scenario-testable",
+      "product-first-spec.spec.write-observable-behavior-without-implementation-leakage",
+      "product-first-spec.closure.verify-on-the-real-supported-user-path",
+      "product-first-spec.product.state-defaults-consent-ownership-and-invariants"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping.p3",
+     "kind": "positive",
+     "expect": "product-first-spec.closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping",
+     "resembles": null,
+     "text": "how should public workflow guides, internal architecture notes, and the authoritative behavior contract relate after release so they stop drifting apart",
+     "hits": [
+      "product-first-spec.closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping",
+      "product-first-spec.planning.keep-change-layers-distinct-and-synced",
+      "product-first-spec.product.define-realistic-failures-and-recovery",
+      "product-first-spec.spec.write-observable-behavior-without-implementation-leakage",
+      "product-first-spec.planning.decide-spec-and-product-plan-gate"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping.n1",
+     "kind": "neighbor",
+     "expect": "product-first-spec.planning.keep-change-layers-distinct-and-synced",
+     "resembles": "product-first-spec.closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping",
+     "text": "nothing is going onto the public help site yet; inside our active change directory, changing a field name in the technical design left the product plan and contract file still showing the old field",
+     "hits": [
+      "product-first-spec.planning.keep-change-layers-distinct-and-synced",
+      "product-first-spec.spec.write-observable-behavior-without-implementation-leakage",
+      "product-first-spec.planning.decide-spec-and-product-plan-gate",
+      "product-first-spec.closure.merge-deltas-into-living-specs-and-retire-change-plans",
+      "product-first-spec.closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping.n2",
+     "kind": "neighbor",
+     "expect": "product-first-spec.closure.verify-on-the-real-supported-user-path",
+     "resembles": "product-first-spec.closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping",
+     "text": "public help docs are still untouched, and before closing the PR I need to know whether green mocked unit tests can replace running the real packaged service end to end",
+     "hits": [
+      "product-first-spec.closure.verify-on-the-real-supported-user-path",
+      "product-first-spec.closure.merge-deltas-into-living-specs-and-retire-change-plans",
+      "product-first-spec.planning.decide-spec-and-product-plan-gate",
+      "product-first-spec.product.state-defaults-consent-ownership-and-invariants",
+      "product-first-spec.closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping"
+     ],
+     "hit_rank": 1,
+     "error": null
+    }
+   ],
+   "gate": {
+    "metric": "positive_top3",
+    "min": 0.85,
+    "observed": 0.9762,
+    "passed": true,
+    "source": "fixture"
+   }
+  }
+ }
+}

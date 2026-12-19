@@ -190,11 +190,14 @@ Boundaries: `eval-decisions` needs only `lore query`/`lore get`, both layer-awar
 `scripts/pack-check` runs the deterministic pre-PR checks for one Pack in a single command (all Pack/fixture YAML parsing, `lore validate`, non-mutating `lore format` parity, `resource:` and relative link checks, invalid wildcard ID detection, EN/ZH README stage-count consistency, exact LF-normalized UTF-8 byte metrics and `origin/main` deltas, path/secret hygiene, isolated-store install + full `lore get` readback, and optional `eval-queries` execution):
 
 ```sh
-# Standard pre-PR check (with keyword retrieval check and PR metrics snippet)
-python scripts/pack-check product-first-spec --eval-mode keyword --pr-stats-md tmp/pr-stats.md
+# Standard pre-PR check (with keyword retrieval check, auto-discovered baseline diff, and PR metrics snippet)
+python scripts/pack-check product-first-spec --eval-mode keyword --auto-baseline --pr-stats-md tmp/pr-stats.md
+
+# Save a sanitized retrieval baseline JSON under fixtures/<pack>/baselines/
+python scripts/pack-check product-first-spec --eval-mode keyword --save-baseline fixtures/product-first-spec/baselines/product-first-spec-0.1.1-keyword-2026-12-19.json
 
 # Machine-readable JSON output for automated workflows
-python scripts/pack-check product-first-spec --eval-mode both --json --out tmp/pack-check.json
+python scripts/pack-check product-first-spec --eval-mode both --auto-baseline --json --out tmp/pack-check.json
 ```
 
 `scripts/pack-release` automates publishing an already-merged Pack candidate from an isolated detached worktree off `origin/main`: verifies `--pr` merge status and tag immutability, updates `.lorelum/registry.yaml`, root `README.md`, and Pack READMEs, runs `lore validate`, commits/tags/pushes, verifies live official Registry installation (including resource SHA-256 checks and `lore pack update` from the previous release), and publishes the GitHub Release with the verified `artifactDigest`:
@@ -213,7 +216,15 @@ python scripts/pack-release product-first-spec 0.1.2 --pr 65
 python scripts/eval-transcripts --run openspec=<cid1> --run pack=<cid2> --baseline openspec --markdown tmp/tokens.md
 ```
 
-`scripts/workflows/pack-dev-loop/` provides an Antigravity `run_workflow` script (`run.py` + `workflow.json`) that automates the post-brief Pack development cycle in an isolated worktree: Author implementation, `pack-check` deterministic self-fix (with an Anti-Goodhart fixture guard), optional parallel blind-vs-injected behavioral smoke probes, a zero-history Adversarial Critic <-> Author convergence loop (up to 2 rounds), `eval-transcripts` token accounting, and automated `pr-body.md` generation / optional `OPEN` PR creation (never auto-merges).
+`scripts/workflows/pack-dev-loop/` provides an Antigravity `run_workflow` script (`run.py` + `workflow.json`) that automates the post-brief Pack development cycle in an isolated worktree: Author implementation, `pack-check` deterministic self-fix (with `--auto-baseline` regression checks and an Anti-Goodhart fixture guard), optional parallel blind-vs-injected behavioral smoke probes, a zero-history Adversarial Critic <-> Author convergence loop (up to 2 rounds), `eval-transcripts` token accounting, and automated `pr-body.md` generation / optional `OPEN` PR creation (never auto-merges).
+
+`scripts/harvest-signals` collects on-demand, read-only RSI improvement signals across three sources (`packs` static health & baseline coverage via `pack-check`, `github` open issues & recent PR decisions via `gh`, and `transcripts` churn & redacted user correction cues via `eval-transcripts`):
+
+```sh
+python scripts/harvest-signals --sources packs,github,transcripts --since-days 14 --out tmp/signals.json --markdown tmp/signals.md
+```
+
+`scripts/workflows/pack-rsi-propose/` wraps `scripts/harvest-signals` with a single zero-history read-only Proposer agent to classify evidence-backed findings into deterministic gate rules, ranked copy-pasteable `pack-dev-loop` Brief drafts (`open_pr: false`), and meta `pack-creator` improvements under `tmp/pack-rsi-propose/<timestamp>/` without modifying repository files or running background schedules.
 
 ## Repository layout
 
@@ -230,10 +241,12 @@ scripts/
   eval-decisions
   eval-project-layer
   eval-transcripts
+  harvest-signals
   pack-check
   pack-release
   workflows/
     pack-dev-loop/
+    pack-rsi-propose/
 packs/
   agentic-coding/
     pack.yaml

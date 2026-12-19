@@ -139,6 +139,8 @@ def _run_pack_check(
     ]
     if (wt / "fixtures" / pack).is_dir():
         cmd += ["--fixtures-dir", str(wt / "fixtures" / pack)]
+    if eval_mode != "none" and "--auto-baseline" in script_path.read_text(encoding="utf-8", errors="ignore"):
+        cmd.append("--auto-baseline")
     if require_format:
         cmd.append("--require-format")
     proc = _run(cmd, cwd=wt, timeout=780.0)

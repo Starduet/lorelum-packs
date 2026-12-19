@@ -1,0 +1,2027 @@
+{
+ "schema": "eval-queries-run/1",
+ "note": "Evaluation-only evidence: observed retrieval selection for the fixture queries on one machine and one Pack revision. It is not a claim about content quality, other queries, other modes that were unavailable, or downstream Agent behavior.",
+ "generated": "2026-12-19T10:17:08+00:00",
+ "fixture_set": "backend-engineering-queries",
+ "fixtures_path": "fixtures/backend-engineering/queries.yaml",
+ "pack": {
+  "name": "backend-engineering",
+  "version": "0.2.0",
+  "practice_count": 68
+ },
+ "comparison_packs": [
+  {
+   "name": "code-review",
+   "version": "0.2.2"
+  },
+  {
+   "name": "agentic-coding",
+   "version": "0.9.1"
+  },
+  {
+   "name": "frontend-engineering",
+   "version": "0.1.0"
+  },
+  {
+   "name": "issue-pr-etiquette",
+   "version": "0.1.1"
+  },
+  {
+   "name": "modern-web-guidance",
+   "version": "0.1.0"
+  },
+  {
+   "name": "pack-creator",
+   "version": "0.3.1"
+  },
+  {
+   "name": "plain-language",
+   "version": "0.1.0"
+  },
+  {
+   "name": "react-web-craft",
+   "version": "0.1.1"
+  }
+ ],
+ "lore_version": "0.1.0-alpha.8",
+ "store_root": null,
+ "requested_modes": [
+  "keyword"
+ ],
+ "top_k": 3,
+ "fetch_k": 5,
+ "limit": null,
+ "totals": {
+  "runnable": 87,
+  "skipped": 0
+ },
+ "skipped": [],
+ "coverage": {
+  "practices_installed": 68,
+  "practices_with_positive_queries": 68,
+  "uncovered": []
+ },
+ "discipline": {
+  "checked": true,
+  "violations": 0
+ },
+ "min_top3": {
+  "value": null,
+  "source": null
+ },
+ "modes": {
+  "keyword": {
+   "state": "ok",
+   "metrics": {
+    "positive": {
+     "n": 68,
+     "top1_rate": 1.0,
+     "top3_rate": 1.0
+    },
+    "neighbor": {
+     "n": 19,
+     "expect_top1_rate": 0.8421,
+     "expect_top3_rate": 1.0,
+     "trap_top1_rate": 0.0526
+    },
+    "confusion_matrix": {
+     "backend-engineering.data.design-safe-caches-and-invalidation": {
+      "backend-engineering.ingress.control-shared-caching-and-validators": 1,
+      "backend-engineering.resilience.prevent-retry-storms-and-cache-stampedes": 1,
+      "react.server.request-dedup-cache": 1,
+      "code-review.maintainability.weigh-complexity-and-scope": 1
+     },
+     "backend-engineering.resilience.bound-outbound-calls-and-retries": {
+      "backend-engineering.resilience.prevent-retry-storms-and-cache-stampedes": 1
+     },
+     "backend-engineering.security.enforce-access-across-every-entry-point": {
+      "backend-engineering.security.isolate-multi-tenant-shared-resources": 1,
+      "backend-engineering.security.propagate-trusted-identity-and-delegated-authority": 1
+     },
+     "backend-engineering.resilience.design-health-probes-and-startup-readiness": {
+      "backend-engineering.data.budget-database-and-downstream-capacity": 1
+     },
+     "backend-engineering.concurrency.own-task-lifetimes": {
+      "backend-engineering.distributed.manage-websockets-sse-and-subscriptions": 1
+     },
+     "backend-engineering.concurrency.justify-locks-and-gates": {
+      "backend-engineering.concurrency.isolate-shared-memory-and-request-state": 1
+     },
+     "backend-engineering.concurrency.guard-current-generation-writes": {
+      "backend-engineering.data.avoid-connection-and-cursor-leaks": 1,
+      "frontend-engineering.async.preserve-result-ownership": 1
+     },
+     "backend-engineering.distributed.align-effects-and-acknowledgements": {
+      "backend-engineering.distributed.coordinate-workflows-and-compensating-actions": 1,
+      "backend-engineering.distributed.isolate-optional-work": 1
+     },
+     "backend-engineering.billing.design-auditable-balances-and-ledgers": {
+      "backend-engineering.billing.design-auditable-balances-and-ledgers": 1
+     },
+     "backend-engineering.storage.write-files-atomically-and-durably": {
+      "backend-engineering.storage.contain-untrusted-paths-and-archives": 1
+     },
+     "backend-engineering.concurrency.bound-subprocess-execution-and-io": {
+      "backend-engineering.security.isolate-untrusted-workloads-and-execution-authority": 1
+     },
+     "backend-engineering.ingress.design-stable-pagination": {
+      "backend-engineering.data.bound-queries-and-boundary-payloads": 1
+     },
+     "backend-engineering.distributed.handle-clocks-timezones-and-scheduling": {
+      "modern-web-guidance.platform.model-calendar-values": 1
+     }
+    },
+    "worst_confused_pairs": [
+     {
+      "resembles": "backend-engineering.concurrency.own-task-lifetimes",
+      "actual_top1": "backend-engineering.distributed.manage-websockets-sse-and-subscriptions",
+      "count": 1
+     },
+     {
+      "resembles": "backend-engineering.concurrency.guard-current-generation-writes",
+      "actual_top1": "backend-engineering.data.avoid-connection-and-cursor-leaks",
+      "count": 1
+     },
+     {
+      "resembles": "backend-engineering.billing.design-auditable-balances-and-ledgers",
+      "actual_top1": "backend-engineering.billing.design-auditable-balances-and-ledgers",
+      "count": 1
+     }
+    ],
+    "per_practice_positives": {
+     "backend-engineering.architecture.choose-simplest-sufficient-topology": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.architecture.isolate-external-dependencies-behind-adapters": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.architecture.manage-configuration-and-feature-flags": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.architecture.design-graceful-degradation-and-fallbacks": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.architecture.choose-sync-vs-async-execution-boundaries": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.modeling.define-aggregate-ownership-and-invariants": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.modeling.model-explicit-state-machines-and-invariants": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.modeling.design-concurrent-edit-and-conflict-semantics": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.modeling.design-soft-delete-archival-and-retention": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.modeling.choose-relational-vs-semi-structured-storage": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.modeling.design-audit-trails-and-immutable-history": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.ingress.parse-untrusted-inputs-and-configs": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.ingress.design-api-contracts-and-versioning": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.ingress.design-stable-pagination": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.ingress.design-idempotent-mutations": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.ingress.compose-middleware-and-error-boundaries": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.ingress.preserve-protocol-and-proxy-contracts": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.ingress.control-shared-caching-and-validators": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.data.align-transactions-and-write-semantics": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.data.bound-queries-and-boundary-payloads": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.data.budget-database-and-downstream-capacity": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.data.design-recoverable-data-and-backup-boundaries": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.data.design-indexes-for-real-access-paths": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.data.process-bulk-imports-exports-and-streams": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.data.design-safe-caches-and-invalidation": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.data.guard-search-index-and-read-replica-lag": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.data.sequence-rolling-format-and-schema-changes": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.data.build-safe-dynamic-queries-and-filters": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.data.avoid-connection-and-cursor-leaks": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.data.enforce-db-timeouts-and-pooler-limits": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.security.enforce-access-across-every-entry-point": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.security.propagate-trusted-identity-and-delegated-authority": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.security.handle-secrets-tokens-and-cryptography": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.security.design-session-and-auth-lifecycles": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.security.guard-outbound-requests-and-redirects": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.security.isolate-untrusted-workloads-and-execution-authority": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.security.handle-pii-retention-and-encryption-boundaries": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.security.isolate-multi-tenant-shared-resources": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.security.configure-cors-and-cross-origin-credentials": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.security.prevent-unsafe-deserialization-and-template-injection": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.billing.preserve-numeric-and-monetary-precision": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.billing.account-for-metered-attempts-and-usage": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.billing.design-auditable-balances-and-ledgers": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.concurrency.own-task-lifetimes": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.concurrency.justify-locks-and-gates": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.concurrency.guard-current-generation-writes": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.concurrency.avoid-blocking-async-event-loops-and-thread-pools": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.concurrency.isolate-shared-memory-and-request-state": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.concurrency.bound-subprocess-execution-and-io": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.distributed.align-effects-and-acknowledgements": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.distributed.isolate-optional-work": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.distributed.sync-external-provider-state-and-entitlements": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.distributed.reconcile-desired-versus-observed-state": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.distributed.handle-clocks-timezones-and-scheduling": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.distributed.manage-websockets-sse-and-subscriptions": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.distributed.coordinate-workflows-and-compensating-actions": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.distributed.design-event-schemas-and-consumer-evolution": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.distributed.design-outbound-webhooks-and-event-subscriptions": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.resilience.bound-outbound-calls-and-retries": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.resilience.protect-ingress-with-limits-and-backpressure": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.resilience.prevent-retry-storms-and-cache-stampedes": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.resilience.instrument-logs-metrics-and-traces": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.resilience.design-health-probes-and-startup-readiness": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.storage.design-object-storage-and-large-file-flows": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.storage.contain-untrusted-paths-and-archives": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.storage.design-sqlite-and-local-database-concurrency": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.storage.write-files-atomically-and-durably": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     },
+     "backend-engineering.testing.verify-backend-boundaries-races-and-failures": {
+      "hit_ranks": [
+       1
+      ],
+      "top1": true,
+      "topk": true
+     }
+    },
+    "errored_queries": []
+   },
+   "results": [
+    {
+     "id": "architecture.simplest-topology.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.architecture.choose-simplest-sufficient-topology",
+     "resembles": null,
+     "text": "Our org already runs managed Postgres and Kafka; should onboarding, workspace provisioning, and billing setup stay inside one deployable codebase or be split across three services with separate databases?",
+     "hits": [
+      "backend-engineering.architecture.choose-simplest-sufficient-topology",
+      "backend-engineering.distributed.coordinate-workflows-and-compensating-actions",
+      "backend-engineering.modeling.define-aggregate-ownership-and-invariants",
+      "backend-engineering.data.design-recoverable-data-and-backup-boundaries",
+      "backend-engineering.security.propagate-trusted-identity-and-delegated-authority"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "architecture.isolate-adapters.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.architecture.isolate-external-dependencies-behind-adapters",
+     "resembles": null,
+     "text": "Seven product modules call the Twilio and SendGrid SDKs directly and inspect vendor error classes inline; when is it worth wrapping a vendor behind an internal wrapper versus calling the SDK directly inside one module?",
+     "hits": [
+      "backend-engineering.architecture.isolate-external-dependencies-behind-adapters",
+      "backend-engineering.ingress.parse-untrusted-inputs-and-configs",
+      "backend-engineering.resilience.instrument-logs-metrics-and-traces",
+      "code-review.contracts.check-compatibility-and-migrations",
+      "modern-web-guidance.css.choose-layout-by-relationship"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "architecture.config-feature-flags.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.architecture.manage-configuration-and-feature-flags",
+     "resembles": null,
+     "text": "Our multi-mode Go binary runs api, worker, and migrate subcommands; should it validate every env var upfront, and is it safe to evaluate a paid entitlement kill switch from a cached remote rollout flag?",
+     "hits": [
+      "backend-engineering.architecture.manage-configuration-and-feature-flags",
+      "code-review.security.check-auth-and-tenant-boundaries",
+      "backend-engineering.security.prevent-unsafe-deserialization-and-template-injection",
+      "react.async.await-after-cheap-work",
+      "backend-engineering.security.enforce-access-across-every-entry-point"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "architecture.graceful-degradation.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.architecture.design-graceful-degradation-and-fallbacks",
+     "resembles": null,
+     "text": "When the optional product-badges microservice times out during account overview rendering, should we return HTTP 500, silently return an empty badges list with 200 OK, or mark that panel unavailable?",
+     "hits": [
+      "backend-engineering.architecture.design-graceful-degradation-and-fallbacks",
+      "agentic-coding.implementation.make-recovery-behavior-explicit",
+      "react.rendering.hydration-consistency",
+      "react.rendering.boolean-render-guards",
+      "agentic-coding.planning.decide-scope-and-stop-conditions"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "architecture.sync-vs-async.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.architecture.choose-sync-vs-async-execution-boundaries",
+     "resembles": null,
+     "text": "A workspace CSV archive takes 45 seconds and trips load-balancer timeouts causing duplicate retries, whereas another team wants to queue a 15ms settings update onto RabbitMQ; where should the request boundary sit?",
+     "hits": [
+      "backend-engineering.architecture.choose-sync-vs-async-execution-boundaries",
+      "backend-engineering.resilience.design-health-probes-and-startup-readiness",
+      "backend-engineering.data.enforce-db-timeouts-and-pooler-limits",
+      "backend-engineering.data.budget-database-and-downstream-capacity",
+      "backend-engineering.testing.verify-backend-boundaries-races-and-failures"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "modeling.aggregate-ownership.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.modeling.define-aggregate-ownership-and-invariants",
+     "resembles": null,
+     "text": "Invite acceptance, SAML JIT provisioning, and plan-downgrade workers all query seat counts on memberships and insert rows independently, letting concurrent logins exceed the organization seat cap",
+     "hits": [
+      "backend-engineering.modeling.define-aggregate-ownership-and-invariants",
+      "backend-engineering.distributed.coordinate-workflows-and-compensating-actions",
+      "react.server.authorize-server-actions",
+      "backend-engineering.concurrency.justify-locks-and-gates",
+      "agentic-coding.verification.map-evidence-to-acceptance"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "modeling.explicit-state-machines.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.modeling.model-explicit-state-machines-and-invariants",
+     "resembles": null,
+     "text": "Our shipment entity tracks paid, cancelled, packed, and refunded as separate booleans that contradict each other under races, yet payment status and warehouse fulfillment actually progress independently—how should we model the lifecycles?",
+     "hits": [
+      "backend-engineering.modeling.model-explicit-state-machines-and-invariants",
+      "react.state.model-exclusive-modes",
+      "react.async.chain-nested-item-fetches",
+      "backend-engineering.distributed.coordinate-workflows-and-compensating-actions",
+      "backend-engineering.security.design-session-and-auth-lifecycles"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "modeling.concurrent-edit-conflicts.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.modeling.design-concurrent-edit-and-conflict-semantics",
+     "resembles": null,
+     "text": "Two collaborators edit the same workspace document's title and sharing policy concurrently; the later save didn't touch permissions yet silently reverted the other editor's policy update—how should the API detect and resolve conflicts?",
+     "hits": [
+      "backend-engineering.modeling.design-concurrent-edit-and-conflict-semantics",
+      "react.state.fallback-until-overridden",
+      "issue-pr-etiquette.issue.converge-on-one-problem-with-testable-acceptance-criteria",
+      "issue-pr-etiquette.communication.read-back-your-post-before-requesting-review",
+      "react.state.lazy-initializer"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "modeling.soft-delete-retention.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.modeling.design-soft-delete-archival-and-retention",
+     "resembles": null,
+     "text": "Marking accounts with deleted_at broke re-registering the same email under a unique index, leaked deleted records in reports, and our nightly SQLite purge job hits a syntax error on DELETE with LIMIT",
+     "hits": [
+      "backend-engineering.modeling.design-soft-delete-archival-and-retention",
+      "backend-engineering.data.design-indexes-for-real-access-paths",
+      "backend-engineering.storage.design-sqlite-and-local-database-concurrency",
+      "backend-engineering.data.sequence-rolling-format-and-schema-changes",
+      "backend-engineering.data.guard-search-index-and-read-replica-lag"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "modeling.relational-vs-jsonb.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.modeling.choose-relational-vs-semi-structured-storage",
+     "resembles": null,
+     "text": "We store org_id, invoice_status, and raw webhook payloads in one Postgres JSONB blob; does jsonb_set avoid TOAST rewrite amplification, and can JSONB keep raw webhook signature bytes intact?",
+     "hits": [
+      "backend-engineering.modeling.choose-relational-vs-semi-structured-storage",
+      "backend-engineering.ingress.parse-untrusted-inputs-and-configs",
+      "backend-engineering.security.propagate-trusted-identity-and-delegated-authority",
+      "backend-engineering.security.prevent-unsafe-deserialization-and-template-injection",
+      "backend-engineering.distributed.sync-external-provider-state-and-entitlements"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "modeling.audit-trails.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.modeling.design-audit-trails-and-immutable-history",
+     "resembles": null,
+     "text": "A healthcare viewer reads patient records from a read-only replica and failed access attempts roll back with the request transaction—how should we durably record both regulated reads and denied security attempts alongside mutation audits?",
+     "hits": [
+      "backend-engineering.modeling.design-audit-trails-and-immutable-history",
+      "backend-engineering.data.guard-search-index-and-read-replica-lag",
+      "backend-engineering.distributed.coordinate-workflows-and-compensating-actions",
+      "agentic-coding.implementation.make-recovery-behavior-explicit",
+      "backend-engineering.security.handle-pii-retention-and-encryption-boundaries"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "ingress.parse-untrusted-inputs.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.ingress.parse-untrusted-inputs-and-configs",
+     "resembles": null,
+     "text": "Our external provider wrapper either rejects harmless new vendor options with a frozen allowlist or skips checks so callers sneak a paid tier override into query params or inline text—where should we draw the validation boundary?",
+     "hits": [
+      "backend-engineering.ingress.parse-untrusted-inputs-and-configs",
+      "code-review.security.check-auth-and-tenant-boundaries",
+      "backend-engineering.security.enforce-access-across-every-entry-point",
+      "code-review.contracts.check-compatibility-and-migrations",
+      "backend-engineering.architecture.isolate-external-dependencies-behind-adapters"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "ingress.api-contracts-versioning.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.ingress.design-api-contracts-and-versioning",
+     "resembles": null,
+     "text": "We want to add an optional metadata field to our public REST response and deprecate an old cents-vs-dollars field, but a partner Go client uses json.Decoder.DisallowUnknownFields—is adding an optional field always non-breaking?",
+     "hits": [
+      "backend-engineering.ingress.design-api-contracts-and-versioning",
+      "code-review.contracts.check-compatibility-and-migrations",
+      "backend-engineering.modeling.choose-relational-vs-semi-structured-storage",
+      "backend-engineering.distributed.design-event-schemas-and-consumer-evolution",
+      "backend-engineering.data.sequence-rolling-format-and-schema-changes"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "ingress.design-stable-pagination.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.ingress.design-stable-pagination",
+     "resembles": null,
+     "text": "Switching our ticket feed from OFFSET to keyset pagination on updated_at DESC stopped drift on inserts, yet items still disappear or repeat when tickets get edited mid-scroll—does cursor pagination guarantee a point-in-time snapshot?",
+     "hits": [
+      "backend-engineering.ingress.design-stable-pagination",
+      "backend-engineering.data.guard-search-index-and-read-replica-lag",
+      "backend-engineering.data.process-bulk-imports-exports-and-streams",
+      "react.async.await-after-cheap-work",
+      "agentic-coding.implementation.validate-at-the-owning-boundary"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "ingress.design-idempotent-mutations.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.ingress.design-idempotent-mutations",
+     "resembles": null,
+     "text": "Retried POST /payouts requests double-pay when we store the client key after the gateway call, and when a revoked member replays an old key from yesterday, should we replay the cached JSON body without re-checking permissions?",
+     "hits": [
+      "backend-engineering.ingress.design-idempotent-mutations",
+      "backend-engineering.billing.account-for-metered-attempts-and-usage",
+      "backend-engineering.data.guard-search-index-and-read-replica-lag",
+      "backend-engineering.security.enforce-access-across-every-entry-point",
+      "backend-engineering.distributed.align-effects-and-acknowledgements"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "ingress.compose-middleware-errors.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.ingress.compose-middleware-and-error-boundaries",
+     "resembles": null,
+     "text": "Our Koa/Express gateway inspects err.message.includes('bad') to map upstream timeouts to HTTP 400, and when an NDJSON export throws mid-stream after headers flush, the error middleware attempts to send a JSON 500 body",
+     "hits": [
+      "backend-engineering.ingress.compose-middleware-and-error-boundaries",
+      "backend-engineering.billing.account-for-metered-attempts-and-usage",
+      "backend-engineering.distributed.manage-websockets-sse-and-subscriptions",
+      "backend-engineering.ingress.preserve-protocol-and-proxy-contracts",
+      "backend-engineering.resilience.bound-outbound-calls-and-retries"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "ingress.preserve-protocol-proxy.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.ingress.preserve-protocol-and-proxy-contracts",
+     "resembles": null,
+     "text": "Our Go/Node reverse proxy decodes a gzipped HTTP/1.1 upstream body and copies Connection, TE, Content-Length, and strong ETag straight onto an HTTP/2 response, causing framing errors and stale validator mismatches",
+     "hits": [
+      "backend-engineering.ingress.preserve-protocol-and-proxy-contracts",
+      "backend-engineering.ingress.control-shared-caching-and-validators",
+      "backend-engineering.resilience.bound-outbound-calls-and-retries",
+      "backend-engineering.modeling.design-concurrent-edit-and-conflict-semantics",
+      "backend-engineering.security.guard-outbound-requests-and-redirects"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "ingress.control-shared-caching.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.ingress.control-shared-caching-and-validators",
+     "resembles": null,
+     "text": "A session-cookie profile route behind Fastly sends Cache-Control max-age=60 without private so customers see each other's responses, and gzip middleware keeps the uncompressed strong ETag intact",
+     "hits": [
+      "backend-engineering.ingress.control-shared-caching-and-validators",
+      "backend-engineering.ingress.preserve-protocol-and-proxy-contracts",
+      "code-review.security.check-auth-and-tenant-boundaries",
+      "backend-engineering.security.enforce-access-across-every-entry-point",
+      "backend-engineering.resilience.protect-ingress-with-limits-and-backpressure"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "data.align-transactions.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.data.align-transactions-and-write-semantics",
+     "resembles": null,
+     "text": "In a SQLAlchemy/Django service using an ambient scoped session, one repository helper opens a fresh pool connection outside the active transaction so partial writes persist after rollback—how do we verify actual transaction ownership?",
+     "hits": [
+      "backend-engineering.data.align-transactions-and-write-semantics",
+      "backend-engineering.data.avoid-connection-and-cursor-leaks",
+      "backend-engineering.security.isolate-multi-tenant-shared-resources",
+      "backend-engineering.data.enforce-db-timeouts-and-pooler-limits",
+      "backend-engineering.distributed.coordinate-workflows-and-compensating-actions"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "data.bound-queries.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.data.bound-queries-and-boundary-payloads",
+     "resembles": null,
+     "text": "Our document list route fetches every historical revision row into application memory before slicing 20 items, and a one-to-many JOIN before SQL LIMIT silently truncates the number of parent items returned",
+     "hits": [
+      "backend-engineering.data.bound-queries-and-boundary-payloads",
+      "backend-engineering.modeling.choose-relational-vs-semi-structured-storage",
+      "backend-engineering.data.design-indexes-for-real-access-paths",
+      "react.async.chain-nested-item-fetches",
+      "backend-engineering.data.process-bulk-imports-exports-and-streams"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "data.budget-db-capacity.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.data.budget-database-and-downstream-capacity",
+     "resembles": null,
+     "text": "Setting max_open_conns=25 per API pod looked safe at 6 replicas against a 200-connection Postgres, until autoscaling plus rolling maxSurge and backfill workers hit too many clients and starved live checkout",
+     "hits": [
+      "backend-engineering.data.budget-database-and-downstream-capacity",
+      "backend-engineering.storage.design-sqlite-and-local-database-concurrency",
+      "backend-engineering.architecture.choose-sync-vs-async-execution-boundaries",
+      "backend-engineering.data.sequence-rolling-format-and-schema-changes",
+      "backend-engineering.distributed.manage-websockets-sse-and-subscriptions"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "data.recoverable-backups.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.data.design-recoverable-data-and-backup-boundaries",
+     "resembles": null,
+     "text": "After rolling back our primary SQL database to an earlier snapshot, restored contract records point to missing attachment links while an external billing system already finalized charges created after that cutoff—how do we design recovery across stores?",
+     "hits": [
+      "backend-engineering.data.design-recoverable-data-and-backup-boundaries",
+      "backend-engineering.data.guard-search-index-and-read-replica-lag",
+      "code-review.contracts.check-compatibility-and-migrations",
+      "backend-engineering.billing.account-for-metered-attempts-and-usage",
+      "backend-engineering.distributed.coordinate-workflows-and-compensating-actions"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "data.design-indexes.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.data.design-indexes-for-real-access-paths",
+     "resembles": null,
+     "text": "A query filters on a highly selective date range and sorts with LIMIT 20; should we blindly put equality then sort then range in a composite index, and is it safe to run EXPLAIN ANALYZE on a production UPDATE?",
+     "hits": [
+      "backend-engineering.data.design-indexes-for-real-access-paths",
+      "backend-engineering.ingress.design-stable-pagination",
+      "backend-engineering.data.bound-queries-and-boundary-payloads",
+      "frontend-engineering.performance.bound-interaction-work",
+      "react.composition.model-mutually-exclusive-props"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "data.bulk-imports-exports.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.data.process-bulk-imports-exports-and-streams",
+     "resembles": null,
+     "text": "A nightly backfill reads half a million rows into RAM and updates the resume cursor in Redis before the SQL batch commits, so a crash skips unpersisted rows while spreadsheet exports fail to neutralize formula cells",
+     "hits": [
+      "backend-engineering.data.process-bulk-imports-exports-and-streams",
+      "backend-engineering.data.budget-database-and-downstream-capacity",
+      "backend-engineering.data.avoid-connection-and-cursor-leaks",
+      "backend-engineering.modeling.design-soft-delete-archival-and-retention",
+      "backend-engineering.resilience.protect-ingress-with-limits-and-backpressure"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "data.design-safe-caches.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.data.design-safe-caches-and-invalidation",
+     "resembles": null,
+     "text": "After Postgres commits V2 and deletes the Redis key, a slow reader that read V1 earlier checks the missing Redis key and writes V1 back—why did version-gated CAS on the deleted key still resurrect stale data?",
+     "hits": [
+      "backend-engineering.data.design-safe-caches-and-invalidation",
+      "backend-engineering.data.guard-search-index-and-read-replica-lag",
+      "backend-engineering.concurrency.guard-current-generation-writes",
+      "backend-engineering.data.sequence-rolling-format-and-schema-changes",
+      "backend-engineering.data.design-recoverable-data-and-backup-boundaries"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "data.guard-replica-projection-lag.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.data.guard-search-index-and-read-replica-lag",
+     "resembles": null,
+     "text": "Immediately reading a newly created item hits a lagging read replica and returns 404, while a delayed OpenSearch indexer re-inserts a record that was deleted after its tombstone expired",
+     "hits": [
+      "backend-engineering.data.guard-search-index-and-read-replica-lag",
+      "backend-engineering.modeling.design-soft-delete-archival-and-retention",
+      "backend-engineering.data.design-recoverable-data-and-backup-boundaries",
+      "code-review.reliability.check-bounds-and-external-calls",
+      "backend-engineering.distributed.manage-websockets-sse-and-subscriptions"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "data.sequence-rolling-migrations.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.data.sequence-rolling-format-and-schema-changes",
+     "resembles": null,
+     "text": "Changing our cookie format and renaming a database column in one rolling deploy breaks older pods still serving traffic, and a failed CREATE INDEX CONCURRENTLY left an invalid index behind",
+     "hits": [
+      "backend-engineering.data.sequence-rolling-format-and-schema-changes",
+      "backend-engineering.data.budget-database-and-downstream-capacity",
+      "code-review.contracts.check-compatibility-and-migrations",
+      "backend-engineering.data.design-safe-caches-and-invalidation",
+      "backend-engineering.ingress.design-api-contracts-and-versioning"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "data.build-safe-dynamic-queries.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.data.build-safe-dynamic-queries-and-filters",
+     "resembles": null,
+     "text": "A search API interpolates req.query.sort into orderByRaw, passes caller filter JSON straight to Prisma findMany exposing secret fields, and compiles raw user regexes causing catastrophic backtracking",
+     "hits": [
+      "backend-engineering.data.build-safe-dynamic-queries-and-filters",
+      "backend-engineering.modeling.choose-relational-vs-semi-structured-storage",
+      "backend-engineering.ingress.design-stable-pagination",
+      "backend-engineering.security.configure-cors-and-cross-origin-credentials",
+      "backend-engineering.ingress.parse-untrusted-inputs-and-configs"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "data.connection-cursor-leaks.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.data.avoid-connection-and-cursor-leaks",
+     "resembles": null,
+     "text": "A Go handler returns early without closing sql.Rows and never checks rows.Err(), while a Node transaction helper checks out a second connection from the same saturated pool causing a pool wait deadlock",
+     "hits": [
+      "backend-engineering.data.avoid-connection-and-cursor-leaks",
+      "backend-engineering.data.align-transactions-and-write-semantics",
+      "backend-engineering.concurrency.own-task-lifetimes",
+      "backend-engineering.resilience.bound-outbound-calls-and-retries",
+      "backend-engineering.data.budget-database-and-downstream-capacity"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "data.db-timeouts-pooler.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.data.enforce-db-timeouts-and-pooler-limits",
+     "resembles": null,
+     "text": "A Postgres migration waited on a table lock and queued conflicting queries while PgBouncer transaction pooling broke named prepared statements and LISTEN, and what are the MySQL InnoDB timeout equivalents?",
+     "hits": [
+      "backend-engineering.data.enforce-db-timeouts-and-pooler-limits",
+      "backend-engineering.security.isolate-multi-tenant-shared-resources",
+      "backend-engineering.concurrency.guard-current-generation-writes",
+      "backend-engineering.concurrency.justify-locks-and-gates",
+      "backend-engineering.data.budget-database-and-downstream-capacity"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "security.enforce-access.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.security.enforce-access-across-every-entry-point",
+     "resembles": null,
+     "text": "Single-record PATCH verifies ownership, but the batch export route checks only login and our Postgres app role has BYPASSRLS so FORCE ROW LEVEL SECURITY never restricted tenant rows",
+     "hits": [
+      "backend-engineering.security.enforce-access-across-every-entry-point",
+      "backend-engineering.security.isolate-multi-tenant-shared-resources",
+      "backend-engineering.security.propagate-trusted-identity-and-delegated-authority",
+      "backend-engineering.data.budget-database-and-downstream-capacity",
+      "backend-engineering.security.isolate-untrusted-workloads-and-execution-authority"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "security.propagate-delegated-identity.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.security.propagate-trusted-identity-and-delegated-authority",
+     "resembles": null,
+     "text": "An internal billing microservice trusts raw X-User-Id headers from sibling pods, executes user-requested exports with its own superuser DB role, and support impersonation overwrites the acting staff ID with the customer ID",
+     "hits": [
+      "backend-engineering.security.propagate-trusted-identity-and-delegated-authority",
+      "backend-engineering.security.enforce-access-across-every-entry-point",
+      "backend-engineering.storage.design-object-storage-and-large-file-flows",
+      "backend-engineering.data.budget-database-and-downstream-capacity",
+      "backend-engineering.data.design-recoverable-data-and-backup-boundaries"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "security.handle-secrets-tokens.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.security.handle-secrets-tokens-and-cryptography",
+     "resembles": null,
+     "text": "Our sync worker stores SHA-256 hashes of third-party OAuth refresh tokens so it can no longer renew them upstream, and our JWT verifier resolves kid across multiple issuers without isolating token purpose",
+     "hits": [
+      "backend-engineering.security.handle-secrets-tokens-and-cryptography",
+      "backend-engineering.security.design-session-and-auth-lifecycles",
+      "backend-engineering.security.propagate-trusted-identity-and-delegated-authority",
+      "backend-engineering.distributed.sync-external-provider-state-and-entitlements",
+      "backend-engineering.security.guard-outbound-requests-and-redirects"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "security.session-auth-lifecycles.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.security.design-session-and-auth-lifecycles",
+     "resembles": null,
+     "text": "A reviewer wants to block our OAuth GET redirect callback for mutating state and force refresh-token rotation even though we use sender-constrained DPoP tokens and SameSite=None for a cross-site SSO iframe—what actually matters?",
+     "hits": [
+      "backend-engineering.security.design-session-and-auth-lifecycles",
+      "backend-engineering.security.handle-secrets-tokens-and-cryptography",
+      "backend-engineering.distributed.sync-external-provider-state-and-entitlements",
+      "backend-engineering.security.guard-outbound-requests-and-redirects",
+      "backend-engineering.security.propagate-trusted-identity-and-delegated-authority"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "security.guard-outbound-ssrf.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.security.guard-outbound-requests-and-redirects",
+     "resembles": null,
+     "text": "Our webhook fetcher validates hostname DNS once before calling fetch with redirects enabled, letting a 302 or DNS rebinding reach 169.254.169.254, and local DNS checks get bypassed when requests exit via an upstream HTTP proxy",
+     "hits": [
+      "backend-engineering.security.guard-outbound-requests-and-redirects",
+      "backend-engineering.distributed.sync-external-provider-state-and-entitlements",
+      "backend-engineering.ingress.preserve-protocol-and-proxy-contracts",
+      "backend-engineering.security.isolate-untrusted-workloads-and-execution-authority",
+      "code-review.security.check-auth-and-tenant-boundaries"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "security.isolate-untrusted-workloads.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.security.isolate-untrusted-workloads-and-execution-authority",
+     "resembles": null,
+     "text": "Our SaaS runs user-submitted JavaScript plugins in Node vm and invokes ImageMagick plus headless Chromium inside the main API container that holds DATABASE_URL, IAM credentials, and VPC access",
+     "hits": [
+      "backend-engineering.security.isolate-untrusted-workloads-and-execution-authority",
+      "modern-web-guidance.platform.diagnose-slow-page-loading",
+      "backend-engineering.billing.preserve-numeric-and-monetary-precision",
+      "backend-engineering.security.prevent-unsafe-deserialization-and-template-injection",
+      "modern-web-guidance.platform.sanitize-untrusted-html"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "security.pii-retention-encryption.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.security.handle-pii-retention-and-encryption-boundaries",
+     "resembles": null,
+     "text": "GDPR erasure deletes the SQL user row yet leaves email and phone numbers in error trackers, Redis sessions, and search indexes, and we need deterministic exact-match lookup on encrypted national IDs",
+     "hits": [
+      "backend-engineering.security.handle-pii-retention-and-encryption-boundaries",
+      "backend-engineering.modeling.design-soft-delete-archival-and-retention",
+      "backend-engineering.data.align-transactions-and-write-semantics",
+      "backend-engineering.billing.preserve-numeric-and-monetary-precision",
+      "backend-engineering.testing.verify-backend-boundaries-races-and-failures"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "security.isolate-multi-tenant.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.security.isolate-multi-tenant-shared-resources",
+     "resembles": null,
+     "text": "Setting session-wide SET app.tenant_id and SET ROLE on PgBouncer transaction-pooled connections intermittently leaks Tenant A's Postgres RLS context onto Tenant B's next transaction",
+     "hits": [
+      "backend-engineering.security.isolate-multi-tenant-shared-resources",
+      "backend-engineering.data.enforce-db-timeouts-and-pooler-limits",
+      "backend-engineering.data.budget-database-and-downstream-capacity",
+      "backend-engineering.data.avoid-connection-and-cursor-leaks",
+      "backend-engineering.security.enforce-access-across-every-entry-point"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "security.cors-credentials.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.security.configure-cors-and-cross-origin-credentials",
+     "resembles": null,
+     "text": "Our API dynamically echoes req.headers.origin after an exact allowlist lookup while allowing browser cookie credentials—is allowlist-verified echo safe, when do we need Vary: Origin, and why is auth middleware rejecting OPTIONS?",
+     "hits": [
+      "backend-engineering.security.configure-cors-and-cross-origin-credentials",
+      "backend-engineering.ingress.control-shared-caching-and-validators",
+      "backend-engineering.security.design-session-and-auth-lifecycles",
+      "backend-engineering.ingress.parse-untrusted-inputs-and-configs",
+      "backend-engineering.security.guard-outbound-requests-and-redirects"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "security.unsafe-deserialization-ssti.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.security.prevent-unsafe-deserialization-and-template-injection",
+     "resembles": null,
+     "text": "An admin import runs Python yaml.load and recursive JS object merge without blocking __proto__, while custom receipt templates pass tenant-editable strings straight into Jinja2 render_template_string",
+     "hits": [
+      "backend-engineering.security.prevent-unsafe-deserialization-and-template-injection",
+      "react.server.request-dedup-cache",
+      "react.bundle.defer-heavy-loads",
+      "backend-engineering.ingress.parse-untrusted-inputs-and-configs",
+      "backend-engineering.modeling.design-concurrent-edit-and-conflict-semantics"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "billing.preserve-monetary-precision.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.billing.preserve-numeric-and-monetary-precision",
+     "resembles": null,
+     "text": "Splitting an invoice across three seats with floats loses a cent, sending 64-bit Snowflake IDs as JSON numbers breaks JavaScript equality above 2^53-1, and Decimal arithmetic still drifts without explicit rounding context",
+     "hits": [
+      "backend-engineering.billing.preserve-numeric-and-monetary-precision",
+      "backend-engineering.security.handle-pii-retention-and-encryption-boundaries",
+      "backend-engineering.billing.account-for-metered-attempts-and-usage",
+      "agentic-coding.implementation.preserve-responsibility-boundaries",
+      "backend-engineering.security.prevent-unsafe-deserialization-and-template-injection"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "billing.account-metered-usage.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.billing.account-for-metered-attempts-and-usage",
+     "resembles": null,
+     "text": "When a paid SMS or GPU inference call fails over to a backup vendor mid-stream, overwriting one attempt row hides the first vendor cost, cumulative usage callbacks double-bill, and mid-month price edits alter unsettled usage",
+     "hits": [
+      "backend-engineering.billing.account-for-metered-attempts-and-usage",
+      "backend-engineering.ingress.parse-untrusted-inputs-and-configs",
+      "backend-engineering.architecture.isolate-external-dependencies-behind-adapters",
+      "react.async.suspense-boundary-scope",
+      "react.composition.children-over-render-props"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "billing.auditable-balances-ledgers.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.billing.design-auditable-balances-and-ledgers",
+     "resembles": null,
+     "text": "Decrementing wallet.credits directly lets parallel API calls overdraft below zero with no audit trail, and even balanced double-entry rows still go negative unless overdraft enforcement and scoped idempotency run atomically",
+     "hits": [
+      "backend-engineering.billing.design-auditable-balances-and-ledgers",
+      "backend-engineering.distributed.align-effects-and-acknowledgements",
+      "backend-engineering.modeling.define-aggregate-ownership-and-invariants",
+      "backend-engineering.ingress.design-idempotent-mutations",
+      "backend-engineering.security.isolate-untrusted-workloads-and-execution-authority"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "concurrency.own-task-lifetimes.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.concurrency.own-task-lifetimes",
+     "resembles": null,
+     "text": "When a worker cancels on error, the upstream producer goroutine hangs forever trying to send onto an unbuffered channel during shutdown, leaving database pools unable to close cleanly",
+     "hits": [
+      "backend-engineering.concurrency.own-task-lifetimes",
+      "backend-engineering.distributed.design-outbound-webhooks-and-event-subscriptions",
+      "backend-engineering.distributed.coordinate-workflows-and-compensating-actions",
+      "backend-engineering.concurrency.avoid-blocking-async-event-loops-and-thread-pools",
+      "backend-engineering.security.isolate-multi-tenant-shared-resources"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "concurrency.justify-locks.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.concurrency.justify-locks-and-gates",
+     "resembles": null,
+     "text": "A global busy boolean stays stuck on error, Redis GET-then-DEL removes another worker's lock instead of conditional compare-and-delete, and is holding a narrow lock across an await always forbidden for a serial token refresh?",
+     "hits": [
+      "backend-engineering.concurrency.justify-locks-and-gates",
+      "backend-engineering.data.design-safe-caches-and-invalidation",
+      "backend-engineering.data.align-transactions-and-write-semantics",
+      "backend-engineering.concurrency.avoid-blocking-async-event-loops-and-thread-pools",
+      "backend-engineering.concurrency.guard-current-generation-writes"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "concurrency.guard-current-gen-writes.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.concurrency.guard-current-generation-writes",
+     "resembles": null,
+     "text": "Under PostgreSQL REPEATABLE READ, two transactions both lock the same shift parent row with FOR UPDATE without mutating it, then count two on-call doctors and each marks their own child row off-duty—why did write skew still happen?",
+     "hits": [
+      "backend-engineering.concurrency.guard-current-generation-writes",
+      "backend-engineering.concurrency.justify-locks-and-gates",
+      "backend-engineering.modeling.design-soft-delete-archival-and-retention",
+      "backend-engineering.data.align-transactions-and-write-semantics",
+      "backend-engineering.modeling.define-aggregate-ownership-and-invariants"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "concurrency.avoid-blocking-async.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.concurrency.avoid-blocking-async-event-loops-and-thread-pools",
+     "resembles": null,
+     "text": "An async FastAPI handler performs synchronous HTTP calls and heavy password hashing directly on the event loop, causing health checks and unrelated requests to stall under load",
+     "hits": [
+      "backend-engineering.concurrency.avoid-blocking-async-event-loops-and-thread-pools",
+      "backend-engineering.architecture.choose-sync-vs-async-execution-boundaries",
+      "backend-engineering.resilience.protect-ingress-with-limits-and-backpressure",
+      "backend-engineering.resilience.design-health-probes-and-startup-readiness",
+      "modern-web-guidance.platform.yield-long-tasks"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "concurrency.isolate-shared-memory.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.concurrency.isolate-shared-memory-and-request-state",
+     "resembles": null,
+     "text": "Our Go service writes to a package map across goroutines without -race failing in CI, and a Python worker mutates default Authorization headers on a shared httpx.Client leaking tokens across concurrent callers",
+     "hits": [
+      "backend-engineering.concurrency.isolate-shared-memory-and-request-state",
+      "backend-engineering.resilience.bound-outbound-calls-and-retries",
+      "backend-engineering.data.design-safe-caches-and-invalidation",
+      "backend-engineering.security.propagate-trusted-identity-and-delegated-authority",
+      "backend-engineering.data.budget-database-and-downstream-capacity"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "concurrency.bound-subprocesses.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.concurrency.bound-subprocess-execution-and-io",
+     "resembles": null,
+     "text": "Python Popen invokes a shell string with an untrusted filename, deadlocks on wait() once stdout fills the pipe buffer, and leaves grandchild processes holding pipe FDs open after TimeoutExpired",
+     "hits": [
+      "backend-engineering.concurrency.bound-subprocess-execution-and-io",
+      "backend-engineering.security.isolate-untrusted-workloads-and-execution-authority",
+      "backend-engineering.data.avoid-connection-and-cursor-leaks",
+      "backend-engineering.billing.preserve-numeric-and-monetary-precision",
+      "react.async.suspense-boundary-scope"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "distributed.align-effects-acks.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.distributed.align-effects-and-acknowledgements",
+     "resembles": null,
+     "text": "A Kafka consumer handles messages concurrently and commits past an unfinished record while assuming integer offsets have no gaps, and our outbox writer assumed inserting the outbox row guarantees downstream delivery",
+     "hits": [
+      "backend-engineering.distributed.align-effects-and-acknowledgements",
+      "backend-engineering.storage.write-files-atomically-and-durably",
+      "backend-engineering.data.align-transactions-and-write-semantics",
+      "backend-engineering.distributed.design-event-schemas-and-consumer-evolution",
+      "backend-engineering.modeling.design-audit-trails-and-immutable-history"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "distributed.isolate-optional-work.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.distributed.isolate-optional-work",
+     "resembles": null,
+     "text": "After committing an invoice to Postgres, awaiting a best-effort Slack webhook inside Promise.all without a timeout turns a Slack outage into HTTP 500 and causes duplicate client retries",
+     "hits": [
+      "backend-engineering.distributed.isolate-optional-work",
+      "backend-engineering.distributed.align-effects-and-acknowledgements",
+      "backend-engineering.resilience.bound-outbound-calls-and-retries",
+      "backend-engineering.resilience.prevent-retry-storms-and-cache-stampedes",
+      "backend-engineering.distributed.manage-websockets-sse-and-subscriptions"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "distributed.sync-provider-state.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.distributed.sync-external-provider-state-and-entitlements",
+     "resembles": null,
+     "text": "Two Stripe subscription webhooks arrive milliseconds apart; both handlers call GET /subscriptions/:id concurrently, and the slower earlier GET overwrites our local database with the canceled/older plan state",
+     "hits": [
+      "backend-engineering.distributed.sync-external-provider-state-and-entitlements",
+      "backend-engineering.data.design-recoverable-data-and-backup-boundaries",
+      "backend-engineering.distributed.coordinate-workflows-and-compensating-actions",
+      "react.async.suspense-boundary-scope",
+      "backend-engineering.distributed.manage-websockets-sse-and-subscriptions"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "distributed.reconcile-desired-observed.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.distributed.reconcile-desired-versus-observed-state",
+     "resembles": null,
+     "text": "Our PaaS control plane provisions tenant databases and DNS inline on POST and deletes the local row first on DELETE, leaving orphaned cloud databases on worker crashes and drifting out of order under rapid config edits",
+     "hits": [
+      "backend-engineering.distributed.reconcile-desired-versus-observed-state",
+      "backend-engineering.distributed.coordinate-workflows-and-compensating-actions",
+      "backend-engineering.data.design-recoverable-data-and-backup-boundaries",
+      "backend-engineering.data.guard-search-index-and-read-replica-lag",
+      "backend-engineering.security.handle-pii-retention-and-encryption-boundaries"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "distributed.handle-clocks-scheduling.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.distributed.handle-clocks-timezones-and-scheduling",
+     "resembles": null,
+     "text": "Our notification service checks overnight do-not-disturb windows in Europe/Berlin across daylight-saving transitions and midnight rollovers using an injected clock, and needs a crashed worker not to abandon a claimed recurring slot",
+     "hits": [
+      "backend-engineering.distributed.handle-clocks-timezones-and-scheduling",
+      "modern-web-guidance.platform.model-calendar-values",
+      "backend-engineering.distributed.sync-external-provider-state-and-entitlements",
+      "backend-engineering.distributed.coordinate-workflows-and-compensating-actions",
+      "backend-engineering.distributed.design-outbound-webhooks-and-event-subscriptions"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "distributed.manage-long-lived-streams.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.distributed.manage-websockets-sse-and-subscriptions",
+     "resembles": null,
+     "text": "Our WebSocket hub awaits each subscriber write in a shared broadcast loop and loads an initial snapshot from a lagging read replica before subscribing to primary deltas, dropping updates and stalling rooms",
+     "hits": [
+      "backend-engineering.distributed.manage-websockets-sse-and-subscriptions",
+      "backend-engineering.data.guard-search-index-and-read-replica-lag",
+      "backend-engineering.ingress.preserve-protocol-and-proxy-contracts",
+      "backend-engineering.data.process-bulk-imports-exports-and-streams",
+      "backend-engineering.distributed.design-event-schemas-and-consumer-evolution"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "distributed.coordinate-workflows.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.distributed.coordinate-workflows-and-compensating-actions",
+     "resembles": null,
+     "text": "Multi-vendor workspace provisioning rolls back inside an in-memory catch block and treats any upstream 404 during cleanup as deleted—even when a wrong-tenant or eventual-consistency 404 means the billable resource still exists",
+     "hits": [
+      "backend-engineering.distributed.coordinate-workflows-and-compensating-actions",
+      "backend-engineering.distributed.reconcile-desired-versus-observed-state",
+      "code-review.security.check-auth-and-tenant-boundaries",
+      "backend-engineering.resilience.bound-outbound-calls-and-retries",
+      "backend-engineering.modeling.define-aggregate-ownership-and-invariants"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "distributed.event-schemas-evolution.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.distributed.design-event-schemas-and-consumer-evolution",
+     "resembles": null,
+     "text": "An inventory projection consumer receives an outbound stock-decrement event before an earlier restock event; because it filters by highest entity sequence number, the older restock gets ignored and stock totals stay permanently wrong",
+     "hits": [
+      "backend-engineering.distributed.design-event-schemas-and-consumer-evolution",
+      "agentic-coding.implementation.preserve-responsibility-boundaries",
+      "backend-engineering.data.guard-search-index-and-read-replica-lag",
+      "backend-engineering.distributed.sync-external-provider-state-and-entitlements",
+      "react.rendering.update-priority"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "distributed.outbound-webhooks.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.distributed.design-outbound-webhooks-and-event-subscriptions",
+     "resembles": null,
+     "text": "Tenants register webhook URLs to receive signed JSON notifications from our platform; how do we rotate HMAC secrets with zero downtime, stop replay attacks, back off retries, and auto-pause broken receivers?",
+     "hits": [
+      "backend-engineering.distributed.design-outbound-webhooks-and-event-subscriptions",
+      "backend-engineering.security.handle-secrets-tokens-and-cryptography",
+      "backend-engineering.storage.design-object-storage-and-large-file-flows",
+      "backend-engineering.ingress.parse-untrusted-inputs-and-configs",
+      "backend-engineering.security.guard-outbound-requests-and-redirects"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "resilience.bound-outbound-calls.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.resilience.bound-outbound-calls-and-retries",
+     "resembles": null,
+     "text": "A manual Go retry loop sets req.GetBody assuming retries auto-reset the consumed upload reader, drains multi-megabyte error bodies before closing, and uses http.DefaultClient with no overall deadline",
+     "hits": [
+      "backend-engineering.resilience.bound-outbound-calls-and-retries",
+      "backend-engineering.resilience.protect-ingress-with-limits-and-backpressure",
+      "backend-engineering.concurrency.own-task-lifetimes",
+      "backend-engineering.data.bound-queries-and-boundary-payloads",
+      "backend-engineering.ingress.preserve-protocol-and-proxy-contracts"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "resilience.protect-ingress.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.resilience.protect-ingress-with-limits-and-backpressure",
+     "resembles": null,
+     "text": "An upload route buffers full gzip bytes before checking size limits and cancels an already-accepted durable 202 export job simply because the submitting browser tab closed its HTTP connection",
+     "hits": [
+      "backend-engineering.resilience.protect-ingress-with-limits-and-backpressure",
+      "backend-engineering.architecture.choose-sync-vs-async-execution-boundaries",
+      "backend-engineering.ingress.preserve-protocol-and-proxy-contracts",
+      "backend-engineering.ingress.design-idempotent-mutations",
+      "backend-engineering.distributed.manage-websockets-sse-and-subscriptions"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "resilience.prevent-retry-storms.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.resilience.prevent-retry-storms-and-cache-stampedes",
+     "resembles": null,
+     "text": "Two stacked 3-retry layers amplify traffic 16x during a blip, our team assumed TTL jitter collapses concurrent misses on one hot key across 10 pods, and Caller 1 disconnecting cancels the shared singleflight fetch",
+     "hits": [
+      "backend-engineering.resilience.prevent-retry-storms-and-cache-stampedes",
+      "backend-engineering.data.budget-database-and-downstream-capacity",
+      "backend-engineering.data.design-safe-caches-and-invalidation",
+      "backend-engineering.distributed.design-outbound-webhooks-and-event-subscriptions",
+      "code-review.reliability.check-bounds-and-external-calls"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "resilience.instrument-telemetry.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.resilience.instrument-logs-metrics-and-traces",
+     "resembles": null,
+     "text": "Middleware puts user_id and raw URLs into Prometheus/Datadog counter labels exploding cardinality, and a Go background emit wraps context.WithoutCancel(ctx) around an HTTP call without re-attaching a timeout",
+     "hits": [
+      "backend-engineering.resilience.instrument-logs-metrics-and-traces",
+      "backend-engineering.resilience.bound-outbound-calls-and-retries",
+      "backend-engineering.security.guard-outbound-requests-and-redirects",
+      "backend-engineering.distributed.design-outbound-webhooks-and-event-subscriptions",
+      "backend-engineering.security.configure-cors-and-cross-origin-credentials"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "resilience.design-health-probes.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.resilience.design-health-probes-and-startup-readiness",
+     "resembles": null,
+     "text": "Pinging Postgres inside Kubernetes livenessProbe triggers fleet restart loops during a brief DB blip, and closing the HTTP listener immediately on SIGTERM drops requests while EndpointSlice removal runs concurrently",
+     "hits": [
+      "backend-engineering.resilience.design-health-probes-and-startup-readiness",
+      "backend-engineering.data.budget-database-and-downstream-capacity",
+      "backend-engineering.data.bound-queries-and-boundary-payloads",
+      "backend-engineering.architecture.choose-sync-vs-async-execution-boundaries",
+      "backend-engineering.resilience.bound-outbound-calls-and-retries"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "storage.object-storage-large-files.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.storage.design-object-storage-and-large-file-flows",
+     "resembles": null,
+     "text": "A user uploads clean file A via a presigned S3 PUT URL, our scanner marks the key ready, and before the URL expires the client overwrites the same key with malicious file B—how do we bind publication to verified bytes?",
+     "hits": [
+      "backend-engineering.storage.design-object-storage-and-large-file-flows",
+      "backend-engineering.security.guard-outbound-requests-and-redirects",
+      "backend-engineering.data.design-recoverable-data-and-backup-boundaries",
+      "modern-web-guidance.platform.secure-external-assets",
+      "pack-creator.evaluation.verify-resource-integrity-without-overclaiming"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "storage.contain-untrusted-paths.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.storage.contain-untrusted-paths-and-archives",
+     "resembles": null,
+     "text": "Our Python archive extractor checks Path.is_relative_to on raw paths containing .. and uses openat with O_NOFOLLOW assuming intermediate symlink swaps in a shared mutable directory are blocked—what is still vulnerable?",
+     "hits": [
+      "backend-engineering.storage.contain-untrusted-paths-and-archives",
+      "agentic-coding.implementation.justify-added-checks",
+      "backend-engineering.data.align-transactions-and-write-semantics",
+      "backend-engineering.storage.write-files-atomically-and-durably",
+      "backend-engineering.modeling.design-audit-trails-and-immutable-history"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "storage.sqlite-local-concurrency.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.storage.design-sqlite-and-local-database-concurrency",
+     "resembles": null,
+     "text": "A desktop app and a background sync CLI share one local SQLite file; both read settings then save inside transactions and sporadically fail immediately with database is locked even with a 10-second timeout configured",
+     "hits": [
+      "backend-engineering.storage.design-sqlite-and-local-database-concurrency",
+      "backend-engineering.data.sequence-rolling-format-and-schema-changes",
+      "backend-engineering.data.budget-database-and-downstream-capacity",
+      "backend-engineering.data.enforce-db-timeouts-and-pooler-limits",
+      "backend-engineering.modeling.design-soft-delete-archival-and-retention"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "storage.write-files-atomically.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.storage.write-files-atomically-and-durably",
+     "resembles": null,
+     "text": "A local CLI overwrites credentials.json with open('w') and chmods after writing, and assumes atomic rename alone guarantees cross-platform power-loss durability and prevents two concurrent writers from losing updates",
+     "hits": [
+      "backend-engineering.storage.write-files-atomically-and-durably",
+      "backend-engineering.data.sequence-rolling-format-and-schema-changes",
+      "backend-engineering.storage.design-sqlite-and-local-database-concurrency",
+      "backend-engineering.concurrency.guard-current-generation-writes",
+      "modern-web-guidance.platform.authenticate-passkeys"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "testing.verify-boundaries-races.p1",
+     "kind": "positive",
+     "expect": "backend-engineering.testing.verify-backend-boundaries-races-and-failures",
+     "resembles": null,
+     "text": "Repository unit tests stub out database calls so broken SQL and RLS policies pass CI, while parallel integration tests share a single table and rely on fixed sleep delays that flake under load",
+     "hits": [
+      "backend-engineering.testing.verify-backend-boundaries-races-and-failures",
+      "backend-engineering.security.isolate-multi-tenant-shared-resources",
+      "backend-engineering.security.isolate-untrusted-workloads-and-execution-authority",
+      "backend-engineering.data.avoid-connection-and-cursor-leaks",
+      "code-review.testing.check-test-changes"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "neighbor.http-cache-vs-app-cache",
+     "kind": "neighbor",
+     "expect": "backend-engineering.ingress.control-shared-caching-and-validators",
+     "resembles": "backend-engineering.data.design-safe-caches-and-invalidation",
+     "text": "We added max-age=120 headers to a cookie-authenticated profile API behind CloudFront and User B receives User A's JSON response; there is no Redis or in-memory map in our app",
+     "hits": [
+      "backend-engineering.ingress.control-shared-caching-and-validators",
+      "backend-engineering.architecture.isolate-external-dependencies-behind-adapters",
+      "backend-engineering.ingress.preserve-protocol-and-proxy-contracts",
+      "backend-engineering.storage.design-object-storage-and-large-file-flows",
+      "backend-engineering.distributed.manage-websockets-sse-and-subscriptions"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "neighbor.app-cache-vs-stampede",
+     "kind": "neighbor",
+     "expect": "backend-engineering.resilience.prevent-retry-storms-and-cache-stampedes",
+     "resembles": "backend-engineering.data.design-safe-caches-and-invalidation",
+     "text": "Our Redis invalidation is fine, but the second our homepage pricing key expires at noon, 800 simultaneous misses hit Postgres at once; how do we coalesce the concurrent rebuild without one disconnect failing everyone?",
+     "hits": [
+      "backend-engineering.resilience.prevent-retry-storms-and-cache-stampedes",
+      "backend-engineering.distributed.manage-websockets-sse-and-subscriptions",
+      "backend-engineering.data.design-safe-caches-and-invalidation",
+      "backend-engineering.data.budget-database-and-downstream-capacity",
+      "backend-engineering.data.avoid-connection-and-cursor-leaks"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "neighbor.outbound-vs-retry-storm",
+     "kind": "neighbor",
+     "expect": "backend-engineering.resilience.prevent-retry-storms-and-cache-stampedes",
+     "resembles": "backend-engineering.resilience.bound-outbound-calls-and-retries",
+     "text": "Each individual HTTP client already has a timeout and closes bodies properly, yet during a minor slowdown our gateway retries 3x into checkout which retries 3x into ledger, amplifying load 16x",
+     "hits": [
+      "backend-engineering.resilience.prevent-retry-storms-and-cache-stampedes",
+      "backend-engineering.resilience.bound-outbound-calls-and-retries",
+      "backend-engineering.billing.preserve-numeric-and-monetary-precision",
+      "backend-engineering.resilience.protect-ingress-with-limits-and-backpressure",
+      "backend-engineering.security.propagate-trusted-identity-and-delegated-authority"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "neighbor.access-vs-tenant-bleed",
+     "kind": "neighbor",
+     "expect": "backend-engineering.security.isolate-multi-tenant-shared-resources",
+     "resembles": "backend-engineering.security.enforce-access-across-every-entry-point",
+     "text": "Every HTTP endpoint already checks ownership and RLS policies are enabled, yet under PgBouncer transaction pooling one customer sees another customer's rows because SET app.org_id persists on the reused connection",
+     "hits": [
+      "backend-engineering.security.isolate-multi-tenant-shared-resources",
+      "backend-engineering.data.enforce-db-timeouts-and-pooler-limits",
+      "backend-engineering.concurrency.guard-current-generation-writes",
+      "backend-engineering.data.budget-database-and-downstream-capacity",
+      "backend-engineering.data.avoid-connection-and-cursor-leaks"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "neighbor.access-vs-delegated-identity",
+     "kind": "neighbor",
+     "expect": "backend-engineering.security.propagate-trusted-identity-and-delegated-authority",
+     "resembles": "backend-engineering.security.enforce-access-across-every-entry-point",
+     "text": "Our single service already checks resource IDs, but now an internal report service receives requests from an API gateway via X-User-Id headers and support staff need audited act-as impersonation across microservices",
+     "hits": [
+      "backend-engineering.security.propagate-trusted-identity-and-delegated-authority",
+      "backend-engineering.storage.design-object-storage-and-large-file-flows",
+      "backend-engineering.architecture.isolate-external-dependencies-behind-adapters",
+      "backend-engineering.billing.account-for-metered-attempts-and-usage",
+      "backend-engineering.ingress.preserve-protocol-and-proxy-contracts"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "neighbor.probes-vs-fleet-capacity",
+     "kind": "neighbor",
+     "expect": "backend-engineering.data.budget-database-and-downstream-capacity",
+     "resembles": "backend-engineering.resilience.design-health-probes-and-startup-readiness",
+     "text": "Our Kubernetes liveness and readiness probes are already configured cleanly, yet rolling deploys plus HPA autoscaling and background workers still exhaust Postgres max_connections and starve live OLTP checkout",
+     "hits": [
+      "backend-engineering.data.budget-database-and-downstream-capacity",
+      "backend-engineering.resilience.design-health-probes-and-startup-readiness",
+      "backend-engineering.storage.design-sqlite-and-local-database-concurrency",
+      "backend-engineering.distributed.design-outbound-webhooks-and-event-subscriptions",
+      "backend-engineering.data.sequence-rolling-format-and-schema-changes"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "neighbor.task-lifetime-vs-event-loop",
+     "kind": "neighbor",
+     "expect": "backend-engineering.concurrency.avoid-blocking-async-event-loops-and-thread-pools",
+     "resembles": "backend-engineering.concurrency.own-task-lifetimes",
+     "text": "We already join all tasks cleanly on shutdown, but whenever two users trigger a large ZIP export our Node server stops answering /livez and drops WebSocket heartbeats for 15 seconds because zlib.deflateSync runs inline",
+     "hits": [
+      "backend-engineering.distributed.manage-websockets-sse-and-subscriptions",
+      "backend-engineering.concurrency.avoid-blocking-async-event-loops-and-thread-pools",
+      "backend-engineering.concurrency.own-task-lifetimes",
+      "backend-engineering.resilience.design-health-probes-and-startup-readiness",
+      "backend-engineering.ingress.preserve-protocol-and-proxy-contracts"
+     ],
+     "hit_rank": 2,
+     "error": null
+    },
+    {
+     "id": "neighbor.locks-vs-shared-memory",
+     "kind": "neighbor",
+     "expect": "backend-engineering.concurrency.isolate-shared-memory-and-request-state",
+     "resembles": "backend-engineering.concurrency.justify-locks-and-gates",
+     "text": "We have no explicit mutexes or distributed leases, yet our Go service crashes with concurrent map writes under load and our Python module-level requests.Session leaks cookies between concurrent users",
+     "hits": [
+      "backend-engineering.concurrency.isolate-shared-memory-and-request-state",
+      "backend-engineering.concurrency.justify-locks-and-gates",
+      "backend-engineering.data.design-safe-caches-and-invalidation",
+      "backend-engineering.distributed.reconcile-desired-versus-observed-state",
+      "backend-engineering.data.avoid-connection-and-cursor-leaks"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "neighbor.write-skew-vs-tx-executor",
+     "kind": "neighbor",
+     "expect": "backend-engineering.data.align-transactions-and-write-semantics",
+     "resembles": "backend-engineering.concurrency.guard-current-generation-writes",
+     "text": "Our conditional UPDATE predicate is right, yet when the outer Prisma $transaction rolls back after a payment error, rows written by a helper function still committed because the helper used the global prisma client",
+     "hits": [
+      "backend-engineering.data.avoid-connection-and-cursor-leaks",
+      "backend-engineering.concurrency.guard-current-generation-writes",
+      "backend-engineering.data.align-transactions-and-write-semantics",
+      "backend-engineering.concurrency.justify-locks-and-gates",
+      "backend-engineering.modeling.model-explicit-state-machines-and-invariants"
+     ],
+     "hit_rank": 3,
+     "error": null
+    },
+    {
+     "id": "neighbor.delivery-vs-workflow-saga",
+     "kind": "neighbor",
+     "expect": "backend-engineering.distributed.coordinate-workflows-and-compensating-actions",
+     "resembles": "backend-engineering.distributed.align-effects-and-acknowledgements",
+     "text": "There is no Kafka or SQS queue here—an onboarding API sequentially calls Stripe, GitHub, and AWS S3, and if step three fails or the container restarts mid-request, our in-memory catch block never cleans up the earlier resources",
+     "hits": [
+      "backend-engineering.distributed.coordinate-workflows-and-compensating-actions",
+      "code-review.correctness.check-control-flow-and-fallbacks",
+      "backend-engineering.security.isolate-untrusted-workloads-and-execution-authority",
+      "backend-engineering.distributed.sync-external-provider-state-and-entitlements",
+      "backend-engineering.storage.design-object-storage-and-large-file-flows"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "neighbor.optional-work-vs-delivery",
+     "kind": "neighbor",
+     "expect": "backend-engineering.distributed.isolate-optional-work",
+     "resembles": "backend-engineering.distributed.align-effects-and-acknowledgements",
+     "text": "Our order database commit already succeeded and we do not need durable retries—we just want a best-effort Discord notification webhook to have a 500ms budget so a slow Discord response never fails checkout",
+     "hits": [
+      "backend-engineering.distributed.isolate-optional-work",
+      "code-review.async.choose-when-work-finishes",
+      "backend-engineering.architecture.choose-sync-vs-async-execution-boundaries",
+      "backend-engineering.distributed.sync-external-provider-state-and-entitlements",
+      "backend-engineering.distributed.align-effects-and-acknowledgements"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "neighbor.ledger-vs-provider-sync",
+     "kind": "neighbor",
+     "expect": "backend-engineering.distributed.sync-external-provider-state-and-entitlements",
+     "resembles": "backend-engineering.billing.design-auditable-balances-and-ledgers",
+     "text": "We do not track wallet credits or monetary balances; we just need to keep local tenant seat tiers synchronized with Stripe subscriptions and Okta directory changes without out-of-order webhooks or concurrent GETs regressing state",
+     "hits": [
+      "backend-engineering.billing.design-auditable-balances-and-ledgers",
+      "backend-engineering.distributed.sync-external-provider-state-and-entitlements",
+      "backend-engineering.billing.preserve-numeric-and-monetary-precision",
+      "backend-engineering.distributed.design-outbound-webhooks-and-event-subscriptions",
+      "backend-engineering.modeling.choose-relational-vs-semi-structured-storage"
+     ],
+     "hit_rank": 2,
+     "error": null
+    },
+    {
+     "id": "neighbor.file-write-vs-path-escape",
+     "kind": "neighbor",
+     "expect": "backend-engineering.storage.contain-untrusted-paths-and-archives",
+     "resembles": "backend-engineering.storage.write-files-atomically-and-durably",
+     "text": "Our file writes are already atomic, but users upload tarballs containing ../../etc/cron.d entries and symlinks pointing outside the extraction directory",
+     "hits": [
+      "backend-engineering.storage.contain-untrusted-paths-and-archives",
+      "backend-engineering.data.sequence-rolling-format-and-schema-changes",
+      "backend-engineering.billing.design-auditable-balances-and-ledgers",
+      "pack-creator.release.verify-the-supported-install-path-before-claiming-release",
+      "backend-engineering.data.align-transactions-and-write-semantics"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "neighbor.subprocess-vs-untrusted-sandbox",
+     "kind": "neighbor",
+     "expect": "backend-engineering.security.isolate-untrusted-workloads-and-execution-authority",
+     "resembles": "backend-engineering.concurrency.bound-subprocess-execution-and-io",
+     "text": "We already pass argv arrays without shell=True and drain stdout pipes cleanly, yet running user-submitted Python scripts and LibreOffice conversions inside the API container still exposes IAM roles, DB secrets, and host RAM",
+     "hits": [
+      "backend-engineering.security.isolate-untrusted-workloads-and-execution-authority",
+      "backend-engineering.concurrency.bound-subprocess-execution-and-io",
+      "backend-engineering.distributed.reconcile-desired-versus-observed-state",
+      "backend-engineering.data.design-recoverable-data-and-backup-boundaries",
+      "backend-engineering.billing.preserve-numeric-and-monetary-precision"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "neighbor.pagination-vs-bound-queries",
+     "kind": "neighbor",
+     "expect": "backend-engineering.data.bound-queries-and-boundary-payloads",
+     "resembles": "backend-engineering.ingress.design-stable-pagination",
+     "text": "Our cursor tie-breaker works fine, but the list endpoint joins one-to-many comments before applying LIMIT 20 so pages return only 3 parent posts and serialize 10MB of archived revision bodies",
+     "hits": [
+      "backend-engineering.data.bound-queries-and-boundary-payloads",
+      "backend-engineering.ingress.design-stable-pagination",
+      "backend-engineering.resilience.prevent-retry-storms-and-cache-stampedes",
+      "backend-engineering.data.design-indexes-for-real-access-paths",
+      "backend-engineering.distributed.manage-websockets-sse-and-subscriptions"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "neighbor.cross-pack-calendar-vs-backend-time",
+     "kind": "neighbor",
+     "expect": "modern-web-guidance.platform.model-calendar-values",
+     "resembles": "backend-engineering.distributed.handle-clocks-timezones-and-scheduling",
+     "text": "How should our web form store a user's birthday (June 14 with no clock time), a floating 07:30 wake-up alarm wherever they travel, and a monthly billing anchor on the 31st?",
+     "hits": [
+      "modern-web-guidance.platform.model-calendar-values",
+      "backend-engineering.distributed.handle-clocks-timezones-and-scheduling",
+      "backend-engineering.data.design-recoverable-data-and-backup-boundaries",
+      "modern-web-guidance.ui.choose-overlay-interaction",
+      "agentic-coding.testing.anchor-tests-to-requirements"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "neighbor.cross-pack-frontend-async-vs-backend-state",
+     "kind": "neighbor",
+     "expect": "frontend-engineering.async.preserve-result-ownership",
+     "resembles": "backend-engineering.concurrency.guard-current-generation-writes",
+     "text": "In our browser dashboard, switching from Account A to Account B while Account A's balance fetch is still pending lets the slow response for Account A overwrite the displayed balance and clear the loading spinner",
+     "hits": [
+      "frontend-engineering.async.preserve-result-ownership",
+      "modern-web-guidance.platform.diagnose-slow-page-loading",
+      "modern-web-guidance.ui.accessible-form-validation",
+      "react.rendering.update-priority",
+      "modern-web-guidance.ui.respect-motion-preferences"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "neighbor.cross-pack-react-cache-vs-backend-cache",
+     "kind": "neighbor",
+     "expect": "react.server.request-dedup-cache",
+     "resembles": "backend-engineering.data.design-safe-caches-and-invalidation",
+     "text": "In our Next.js React Server Components tree, Header, Sidebar, and MainContent all call getCurrentUser() during a single SSR render pass; how do we deduplicate those repeated server-component reads per render request using React cache()?",
+     "hits": [
+      "react.server.request-dedup-cache",
+      "react.server.no-module-request-state",
+      "react.async.suspense-boundary-scope",
+      "react.bundle.defer-heavy-loads",
+      "react.composition.children-over-render-props"
+     ],
+     "hit_rank": 1,
+     "error": null
+    },
+    {
+     "id": "neighbor.cross-pack-cr-premise-vs-backend-cache",
+     "kind": "neighbor",
+     "expect": "code-review.maintainability.weigh-complexity-and-scope",
+     "resembles": "backend-engineering.data.design-safe-caches-and-invalidation",
+     "text": "Pull request review: a diff adds 180 lines of fingerprinted TTL cache and in-flight deduplication machinery to speed up a pre-check subprocess; how should a reviewer evaluate whether the added complexity is justified in scope?",
+     "hits": [
+      "code-review.maintainability.weigh-complexity-and-scope",
+      "code-review.navigation.start-review",
+      "code-review.reliability.check-bounds-and-external-calls",
+      "issue-pr-etiquette.pull-request.keep-one-pr-to-one-declared-scope",
+      "issue-pr-etiquette.pull-request.write-the-pr-body-for-a-cold-reviewer"
+     ],
+     "hit_rank": 1,
+     "error": null
+    }
+   ]
+  }
+ }
+}
