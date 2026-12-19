@@ -185,6 +185,28 @@ python ../../scripts/eval-decisions --lore lore-json.cmd \
 
 Boundaries: `eval-decisions` needs only `lore query`/`lore get`, both layer-aware. `eval-queries` additionally calls `pack list`, which reads the user Store and does not see the layer — measure layer retrieval with direct `lore query` loops (top-k hits against declared expectations) until that harness grows layer support.
 
+### Pre-flight check and official release scripts
+
+`scripts/pack-check` runs the deterministic pre-PR checks for one Pack in a single command (all Pack/fixture YAML parsing, `lore validate`, non-mutating `lore format` parity, `resource:` and relative link checks, invalid wildcard ID detection, EN/ZH README stage-count consistency, exact LF-normalized UTF-8 byte metrics and `origin/main` deltas, path/secret hygiene, isolated-store install + full `lore get` readback, and optional `eval-queries` execution):
+
+```sh
+# Standard pre-PR check (with keyword retrieval check and PR metrics snippet)
+python scripts/pack-check product-first-spec --eval-mode keyword --pr-stats-md tmp/pr-stats.md
+
+# Machine-readable JSON output for automated workflows
+python scripts/pack-check product-first-spec --eval-mode both --json --out tmp/pack-check.json
+```
+
+`scripts/pack-release` automates publishing an already-merged Pack candidate from an isolated detached worktree off `origin/main`: verifies `--pr` merge status and tag immutability, updates `.lorelum/registry.yaml`, root `README.md`, and Pack READMEs, runs `lore validate`, commits/tags/pushes, verifies live official Registry installation (including resource SHA-256 checks and `lore pack update` from the previous release), and publishes the GitHub Release with the verified `artifactDigest`:
+
+```sh
+# Preview exact release diff and validation without pushing or tagging
+python scripts/pack-release product-first-spec 0.1.2 --pr 65 --dry-run
+
+# Publish official Registry release + GitHub Release after PR merge
+python scripts/pack-release product-first-spec 0.1.2 --pr 65
+```
+
 ## Repository layout
 
 ```text
@@ -197,6 +219,10 @@ fixtures/
     baselines/
 scripts/
   eval-queries
+  eval-decisions
+  eval-project-layer
+  pack-check
+  pack-release
 packs/
   agentic-coding/
     pack.yaml
