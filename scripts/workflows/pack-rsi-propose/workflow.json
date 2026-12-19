@@ -1,0 +1,62 @@
+{
+  "name": "pack-rsi-propose",
+  "description": "On-demand read-only RSI proposal workflow: harvests structured signals across Packs, GitHub issues/PRs, and recent transcripts, then runs a zero-history Proposer agent to classify findings into deterministic gate rules, ranked pack-dev-loop Brief drafts, and meta pack-creator improvements. Never modifies repository files or opens PRs.",
+  "entry": "run.py",
+  "args": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "sources": {
+        "type": "string",
+        "default": "packs,github,transcripts",
+        "description": "Comma-separated signal sources passed to scripts/harvest-signals: packs, github, transcripts."
+      },
+      "repo": {
+        "type": "string",
+        "default": "lorelum/lorelum-packs",
+        "description": "GitHub repository inspected read-only for open issues and recent PR decisions."
+      },
+      "since_days": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 90,
+        "default": 14,
+        "description": "Lookback window in days when scanning local Antigravity transcripts."
+      },
+      "transcript_limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 50,
+        "default": 12,
+        "description": "Maximum number of recent transcripts to scan."
+      },
+      "transcripts": {
+        "type": "array",
+        "items": {"type": "string"},
+        "default": [],
+        "description": "Optional explicit conversation IDs or transcript.jsonl paths to inspect instead of scanning brain-dir."
+      },
+      "top_n": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 8,
+        "default": 3,
+        "description": "Maximum number of ranked Pack improvement Brief drafts to propose."
+      },
+      "model": {
+        "type": "string",
+        "enum": ["inherit", "flash_lite", "flash", "pro"],
+        "default": "inherit",
+        "description": "Model tier for the zero-history RSI Proposer agent."
+      },
+      "repo_root": {
+        "type": "string",
+        "description": "Optional explicit repository root to inspect (defaults to WORKSPACES[0])."
+      },
+      "scripts_dir": {
+        "type": "string",
+        "description": "Optional explicit scripts directory containing harvest-signals and eval-transcripts (useful when testing from an isolated worktree before merge)."
+      }
+    }
+  }
+}

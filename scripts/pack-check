@@ -548,14 +548,53 @@ def check_hygiene(repo_root: Path, pack_root: Path, fixtures_dir: Path | None, b
     return {"ok": not errors, "errors": errors, "warnings": []}
 
 
+def _discover_latest_baseline(
+    fixtures_dir: Path | None,
+    eval_mode: str,
+    pack_name: str,
+) -> Path | None:
+    """Return the newest eval-queries-run/1 baseline JSON under fixtures/<pack>/baselines/."""
+    if not fixtures_dir:
+        return None
+    bdir = fixtures_dir / "baselines"
+    if not bdir.is_dir():
+        return None
+    requested = ["keyword", "semantic"] if eval_mode == "both" else [eval_mode]
+    candidates: list[tuple[int, str, str, Path]] = []
+    for p in sorted(bdir.glob("*.json")):
+        try:
+            data = json.loads(p.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        if not isinstance(data, dict) or data.get("schema") != "eval-queries-run/1":
+            continue
+        bpack = (data.get("pack") or {}).get("name")
+        if bpack and bpack != pack_name:
+            continue
+        modes = data.get("modes") or {}
+        covered = sum(1 for m in requested if (modes.get(m) or {}).get("results"))
+        if covered == 0:
+            continue
+        generated = str(data.get("generated") or "")
+        candidates.append((covered, generated, p.name, p))
+    if not candidates:
+        return None
+    candidates.sort(key=lambda item: (item[0], item[1], item[2]), reverse=True)
+    return candidates[0][3]
+
+
 def check_eval_and_install(
     repo_root: Path,
     pack_root: Path,
+    pack_name: str,
     expected_practice_count: int,
     fixtures_dir: Path | None,
     lore: str,
     eval_mode: str,
     eval_baseline: str | None,
+    auto_baseline: bool = False,
+    save_baseline: Path | None = None,
+    fail_on_regression: bool = False,
 ) -> dict[str, Any]:
     """Install Pack into an isolated temporary Store, verify 100% `lore get` readback, and optionally run eval-queries."""
     errors: list[str] = []
@@ -594,6 +633,23 @@ def check_eval_and_install(
         queries_file = (fixtures_dir / "queries.yaml") if fixtures_dir else None
         eval_script = repo_root / "scripts" / "eval-queries"
         if eval_mode != "none" and queries_file and queries_file.is_file() and eval_script.is_file():
+            # Install any comparison_packs declared in queries.yaml into the same isolated store
+            try:
+                qdoc = yaml.safe_load(queries_file.read_text(encoding="utf-8")) or {}
+            except (OSError, yaml.YAMLError):
+                qdoc = {}
+            for cname in (qdoc.get("comparison_packs") or []) if isinstance(qdoc, dict) else []:
+                cdir = repo_root / "packs" / str(cname).split("@", 1)[0]
+                if cdir.is_dir() and (cdir / "pack.yaml").is_file():
+                    cinst = _run_lore_json(lore, ["pack", "install", "--path", str(cdir)], store_root=store_root)
+                    if not cinst["ok"]:
+                        warnings.append(f"failed to install comparison pack `{cname}` into isolated store: {cinst.get('error')}")
+            resolved_baseline: Path | None = None
+            if eval_baseline:
+                resolved_baseline = Path(eval_baseline)
+            elif auto_baseline:
+                resolved_baseline = _discover_latest_baseline(fixtures_dir, eval_mode, pack_name)
+
             out_json = Path(tmp) / "eval-run.json"
             cmd = [
                 sys.executable,
@@ -611,14 +667,22 @@ def check_eval_and_install(
                 "--out",
                 str(out_json),
             ]
-            if eval_baseline:
-                cmd += ["--baseline", eval_baseline]
+            if resolved_baseline:
+                cmd += ["--baseline", str(resolved_baseline)]
             eval_timeout = 720.0 if eval_mode in ("semantic", "both") else 240.0
             try:
                 proc = _run(cmd, cwd=repo_root, timeout=eval_timeout)
             except subprocess.TimeoutExpired:
                 errors.append(f"eval-queries timed out after {int(eval_timeout)}s (mode={eval_mode})")
                 proc = None
+            baseline_label: str | None = None
+            if resolved_baseline:
+                try:
+                    rb_abs = resolved_baseline.resolve()
+                    baseline_label = rb_abs.relative_to(repo_root).as_posix() if rb_abs.is_relative_to(repo_root) else resolved_baseline.name
+                except OSError:
+                    baseline_label = resolved_baseline.name
+            saved_baseline_label: str | None = None
             if proc is not None and out_json.is_file():
                 eval_data = json.loads(out_json.read_text(encoding="utf-8"))
                 top_k = int(eval_data.get("top_k") or 3)
@@ -633,17 +697,60 @@ def check_eval_and_install(
                         metrics = mdata.get("metrics") or {}
                         pos = metrics.get("positive") or {}
                         nb = metrics.get("neighbor") or {}
-                        modes_out[mname] = {
+                        entry: dict[str, Any] = {
                             "degraded": False,
                             "positive_top1": pos.get("top1_rate"),
                             "positive_top3": pos.get(f"top{top_k}_rate"),
                             "neighbor_expected_top1": nb.get("expect_top1_rate"),
                             "neighbor_trap_top1": nb.get("trap_top1_rate"),
                         }
+                        reg = mdata.get("regression")
+                        if reg:
+                            lost_rows = reg.get("regressions") or []
+                            gained_rows = reg.get("improvements") or []
+                            entry["regression"] = {
+                                "common_queries": reg.get("common_queries", 0),
+                                "lost": len(lost_rows),
+                                "gained": len(gained_rows),
+                                "lost_ids": [r.get("id") for r in lost_rows[:10] if r.get("id")],
+                            }
+                            if lost_rows:
+                                lost_ids_str = ", ".join(entry["regression"]["lost_ids"][:5])
+                                msg = (
+                                    f"eval-queries [{mname}] regression vs {baseline_label}: "
+                                    f"{len(lost_rows)} lost hit(s), {len(gained_rows)} gained ({lost_ids_str})"
+                                )
+                                if fail_on_regression:
+                                    errors.append(msg)
+                                else:
+                                    warnings.append(msg)
+                        modes_out[mname] = entry
                         if mdata.get("gate"):
                             gates_out[mname] = mdata["gate"]
+
+                if save_baseline and proc.returncode == 0:
+                    has_ok_mode = any(not m.get("degraded") for m in modes_out.values())
+                    if has_ok_mode:
+                        sanitized = json.loads(json.dumps(eval_data))
+                        sanitized["store_root"] = None
+                        if queries_file.is_relative_to(repo_root):
+                            sanitized["fixtures_path"] = queries_file.relative_to(repo_root).as_posix()
+                        for mdata in (sanitized.get("modes") or {}).values():
+                            if isinstance(mdata, dict):
+                                mdata.pop("regression", None)
+                        save_baseline.parent.mkdir(parents=True, exist_ok=True)
+                        with save_baseline.open("w", encoding="utf-8", newline="\n") as fh:
+                            json.dump(sanitized, fh, indent=1, ensure_ascii=False)
+                            fh.write("\n")
+                        sb_abs = save_baseline.resolve()
+                        saved_baseline_label = sb_abs.relative_to(repo_root).as_posix() if sb_abs.is_relative_to(repo_root) else save_baseline.name
+                    else:
+                        warnings.append("skipped --save-baseline because no evaluation mode succeeded cleanly")
+
                 eval_summary = {
                     "exit_code": proc.returncode,
+                    "baseline_used": baseline_label,
+                    "saved_baseline": saved_baseline_label,
                     "modes": modes_out,
                     "gates": gates_out,
                 }
@@ -694,10 +801,16 @@ def render_pr_stats_md(report: dict[str, Any]) -> str:
             if m.get("degraded"):
                 lines.append(f"- **Retrieval (`{mode}`):** degraded (`{m.get('error')}`).")
             else:
+                reg = m.get("regression")
+                reg_note = (
+                    f" (vs `{eq.get('baseline_used')}`: `{reg['lost']}` lost, `{reg['gained']}` gained)"
+                    if reg
+                    else ""
+                )
                 lines.append(
                     f"- **Retrieval (`{mode}`):** positive top-1 `{_fmt_rate(m.get('positive_top1'))}`, "
                     f"top-3 `{_fmt_rate(m.get('positive_top3'))}` | neighbor expected top-1 `{_fmt_rate(m.get('neighbor_expected_top1'))}`, "
-                    f"trap top-1 `{_fmt_rate(m.get('neighbor_trap_top1'))}`."
+                    f"trap top-1 `{_fmt_rate(m.get('neighbor_trap_top1'))}`{reg_note}."
                 )
     return "\n".join(lines) + "\n"
 
@@ -710,6 +823,9 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--base-ref", default="origin/main", help="Git ref for UTF-8 byte delta and branch diff checks (default: origin/main; pass '' to disable)")
     p.add_argument("--eval-mode", choices=("none", "keyword", "semantic", "both"), default="keyword", help="Retrieval eval mode when queries.yaml exists (default: keyword)")
     p.add_argument("--eval-baseline", help="Optional baseline JSON path for eval-queries regression diff")
+    p.add_argument("--auto-baseline", action="store_true", help="Automatically discover the newest eval-queries JSON baseline under fixtures/<pack>/baselines/ when --eval-baseline is omitted")
+    p.add_argument("--save-baseline", type=Path, help="Save the sanitized eval-queries JSON run artifact to this path (omits temporary store_root)")
+    p.add_argument("--fail-on-regression", action="store_true", help="Treat lost query hits vs baseline as errors instead of warnings")
     p.add_argument("--max-description-chars", type=int, default=650, help="Soft warning threshold for pack.yaml description length")
     p.add_argument("--max-practice-body-bytes", type=int, default=3200, help="Soft warning threshold for single EN Practice body UTF-8 bytes")
     p.add_argument("--require-format", action="store_true", help="Treat differences from `lore format` output as errors instead of warnings")
@@ -754,11 +870,15 @@ def main() -> int:
     checks["install_and_eval"] = check_eval_and_install(
         repo_root,
         pack_root,
+        resolved_pack_name,
         checks["sizes"]["practice_count"],
         fixtures_dir,
         lore_bin,
         args.eval_mode,
         args.eval_baseline,
+        auto_baseline=args.auto_baseline,
+        save_baseline=args.save_baseline,
+        fail_on_regression=args.fail_on_regression,
     )
 
     all_errors: list[str] = []
@@ -815,13 +935,20 @@ def main() -> int:
         digest_preview = f"{str(ev.get('artifact_digest'))[:16]}..." if ev.get("artifact_digest") else "none"
         print(f"  install    : {'OK' if ev['ok'] else 'FAIL'} ({ev.get('readback_ok', 0)}/{ev.get('installed_count', 0)} readback, digest={digest_preview})")
         if ev.get("eval_queries") and ev["eval_queries"].get("modes"):
-            for mname, m in ev["eval_queries"]["modes"].items():
+            eq = ev["eval_queries"]
+            if eq.get("baseline_used"):
+                print(f"    baseline   : {eq['baseline_used']}")
+            if eq.get("saved_baseline"):
+                print(f"    saved_base : {eq['saved_baseline']}")
+            for mname, m in eq["modes"].items():
                 if m.get("degraded"):
                     print(f"    eval[{mname}]: DEGRADED ({m.get('error')})")
                 else:
+                    reg = m.get("regression")
+                    reg_str = f" | vs baseline: {reg['lost']} lost, {reg['gained']} gained" if reg else ""
                     print(
                         f"    eval[{mname}]: pos top-1={_fmt_rate(m.get('positive_top1'))} top-3={_fmt_rate(m.get('positive_top3'))} | "
-                        f"nbr top-1={_fmt_rate(m.get('neighbor_expected_top1'))} trap={_fmt_rate(m.get('neighbor_trap_top1'))}"
+                        f"nbr top-1={_fmt_rate(m.get('neighbor_expected_top1'))} trap={_fmt_rate(m.get('neighbor_trap_top1'))}{reg_str}"
                     )
         for info in all_infos:
             print(f"  INFO: {info}")

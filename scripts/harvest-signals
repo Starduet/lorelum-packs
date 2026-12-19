@@ -1,0 +1,427 @@
+#!/usr/bin/env python3
+"""On-demand RSI signal harvester for Lorelum Knowledge Packs.
+
+Collects structured improvement signals from three read-only sources without any
+background daemon or repository mutations:
+  1. `transcripts`: recent Antigravity `transcript.jsonl` runs (reusing
+     `scripts/eval-transcripts` for token/turn/CLI churn + redacted user
+     correction cues).
+  2. `github`: open issues and recent PR review decisions via `gh` CLI.
+  3. `packs`: fast static health audit across `packs/*` (description chars,
+     Practice body UTF-8 bytes, broken links outside code blocks, missing
+     retrieval baselines).
+
+Outputs a compact `signals-report/1` JSON artifact and/or Markdown digest ready
+to feed into `scripts/workflows/pack-rsi-propose/`.
+
+Usage:
+    python scripts/harvest-signals --since-days 14 --limit 10 --markdown tmp/signals.md --out tmp/signals.json
+    python scripts/harvest-signals --sources packs,github --json
+
+Requires Python 3.9+ and PyYAML.
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as _dt
+import importlib.machinery
+import importlib.util
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+from typing import Any
+
+try:
+    import yaml
+except ImportError:  # pragma: no cover
+    print("error: PyYAML is required (pip install pyyaml)", file=sys.stderr)
+    sys.exit(2)
+
+SCHEMA = "signals-report/1"
+CORRECTION_CUE_RE = re.compile(
+    r"(过度防御|误报|漏了|漏掉|太长|太重|不通用|Request changes|Blocking|over-?defens|false positive|bloat|regression|missing|broken)",
+    re.IGNORECASE,
+)
+REDACT_PATTERNS = [
+    (re.compile(r"[A-Za-z]:\\Users\\[^\s\"'`<>]+"), "<local-path>"),
+    (re.compile(r"[A-Za-z]:\\(?:[^\\\s\"'`<>]+\\)+[^\s\"'`<>]*"), "<local-path>"),
+    (re.compile(r"/Users/[A-Za-z0-9._-]+/[^\s\"'`<>]*"), "<local-path>"),
+    (re.compile(r"/home/[A-Za-z0-9._-]+/[^\s\"'`<>]*"), "<local-path>"),
+    (re.compile(r"\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}\b"), "<redacted-token>"),
+    (re.compile(r"\bsk-[A-Za-z0-9_-]{20,}\b"), "<redacted-key>"),
+    (re.compile(r"\bAKIA[0-9A-Z]{16}\b"), "<redacted-aws-key>"),
+]
+
+
+def _now() -> str:
+    return _dt.datetime.now(_dt.timezone.utc).replace(microsecond=0).isoformat()
+
+
+def _redact(text: str, max_len: int = 200) -> str:
+    out = re.sub(r"\s+", " ", text).strip()
+    for rx, repl in REDACT_PATTERNS:
+        out = rx.sub(repl, out)
+    if len(out) > max_len:
+        out = out[: max_len - 3] + "..."
+    return out
+
+
+def _load_sibling_module(scripts_dir: Path, mod_name: str, filename: str) -> Any:
+    path = scripts_dir / filename
+    if not path.is_file():
+        raise FileNotFoundError(f"required sibling script not found: {path}")
+    loader = importlib.machinery.SourceFileLoader(mod_name, str(path))
+    spec = importlib.util.spec_from_loader(mod_name, loader)
+    assert spec is not None
+    mod = importlib.util.module_from_spec(spec)
+    loader.exec_module(mod)
+    return mod
+
+
+def harvest_transcripts(
+    et_mod: Any,
+    brain_dir: Path,
+    explicit: list[str],
+    since_days: int,
+    limit: int,
+) -> dict[str, Any]:
+    warnings: list[str] = []
+    targets: list[tuple[str, Path]] = []
+
+    if explicit:
+        for spec in explicit:
+            try:
+                tp = et_mod.resolve_transcript(spec, brain_dir)
+                label = tp.parent.parent.parent.name if tp.name == "transcript.jsonl" else tp.stem
+                targets.append((label[:16], tp))
+            except FileNotFoundError as exc:
+                warnings.append(_redact(str(exc)))
+    elif brain_dir.is_dir():
+        cutoff = time.time() - (since_days * 86400)
+        candidates: list[tuple[float, str, Path]] = []
+        for cid_dir in brain_dir.iterdir():
+            if not cid_dir.is_dir():
+                continue
+            tp = cid_dir / ".system_generated" / "logs" / "transcript.jsonl"
+            if not tp.is_file():
+                continue
+            mtime = tp.stat().st_mtime
+            if mtime >= cutoff:
+                candidates.append((mtime, cid_dir.name, tp))
+        candidates.sort(key=lambda x: -x[0])
+        for _, cid, tp in candidates[:limit]:
+            targets.append((cid, tp))
+    else:
+        warnings.append(_redact(f"brain directory not found: {brain_dir}"))
+
+    runs: list[dict[str, Any]] = []
+    correction_cues: list[dict[str, Any]] = []
+    for cid, tp in targets:
+        try:
+            row = et_mod.analyze_transcript(tp, cid, extract_signals=True)
+        except Exception as exc:
+            warnings.append(f"failed to parse transcript {cid}: {exc}")
+            continue
+        # Only keep runs that actually had model turns and either signals or lore/openspec activity
+        runs.append(
+            {
+                "conversation_id": cid,
+                "turns": row["turns"],
+                "tool_calls": row["tool_calls"],
+                "tool_errors": row["tool_errors"],
+                "lore_shell_calls": row["lore_shell_calls"],
+                "lore_subcommands": row["lore_subcommands"],
+                "openspec_shell_calls": row["openspec_shell_calls"],
+                "total_prompt_tokens": row["total_prompt_tokens"],
+                "output_tokens": row["output_tokens"],
+                "signals": row.get("signals") or [],
+            }
+        )
+        # Mine concise redacted user correction cues from USER_INPUT turns
+        cues_for_run = 0
+        for line in tp.read_text(encoding="utf-8", errors="replace").splitlines():
+            if cues_for_run >= 4:
+                break
+            if not line.strip():
+                continue
+            try:
+                ev = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if ev.get("type") != "USER_INPUT":
+                continue
+            content = str(ev.get("content") or "")
+            # Strip XML wrapper tags if present
+            m_req = re.search(r"<USER_REQUEST>(.*?)</USER_REQUEST>", content, flags=re.S)
+            body = m_req.group(1) if m_req else content
+            m_cue = CORRECTION_CUE_RE.search(body)
+            if m_cue:
+                correction_cues.append(
+                    {
+                        "conversation_id": cid,
+                        "cue": m_cue.group(0),
+                        "excerpt": _redact(body, max_len=200),
+                    }
+                )
+                cues_for_run += 1
+
+    flagged_runs = [r for r in runs if r["signals"]]
+    return {
+        "scanned": len(runs),
+        "flagged_count": len(flagged_runs),
+        "flagged_runs": flagged_runs,
+        "correction_cues": correction_cues[:25],
+        "warnings": warnings,
+    }
+
+
+def harvest_github(repo: str, pr_limit: int, issue_limit: int) -> dict[str, Any]:
+    warnings: list[str] = []
+    gh_bin = shutil.which("gh")
+    if not gh_bin:
+        return {"open_issues": [], "recent_prs": [], "warnings": ["gh CLI not found on PATH"]}
+
+    open_issues: list[dict[str, Any]] = []
+    recent_prs: list[dict[str, Any]] = []
+
+    iss = subprocess.run(
+        [gh_bin, "issue", "list", "--repo", repo, "--state", "open", "--limit", str(issue_limit), "--json", "number,title,labels,url,updatedAt"],
+        capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=30.0,
+    )
+    if iss.returncode == 0 and iss.stdout.strip():
+        for item in json.loads(iss.stdout):
+            open_issues.append(
+                {
+                    "number": item.get("number"),
+                    "title": item.get("title"),
+                    "labels": [lb.get("name") for lb in (item.get("labels") or []) if lb.get("name")],
+                    "url": item.get("url"),
+                }
+            )
+    else:
+        warnings.append(f"gh issue list failed: {(iss.stderr or iss.stdout).strip()[:200]}")
+
+    prs = subprocess.run(
+        [gh_bin, "pr", "list", "--repo", repo, "--state", "all", "--limit", str(pr_limit), "--json", "number,title,state,reviewDecision,url,mergedAt"],
+        capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=30.0,
+    )
+    if prs.returncode == 0 and prs.stdout.strip():
+        for item in json.loads(prs.stdout):
+            recent_prs.append(
+                {
+                    "number": item.get("number"),
+                    "title": item.get("title"),
+                    "state": item.get("state"),
+                    "review_decision": item.get("reviewDecision") or "",
+                    "url": item.get("url"),
+                }
+            )
+    else:
+        warnings.append(f"gh pr list failed: {(prs.stderr or prs.stdout).strip()[:200]}")
+
+    return {"repo": repo, "open_issues": open_issues, "recent_prs": recent_prs, "warnings": warnings}
+
+
+def _count_eval_baselines(baselines_dir: Path) -> int:
+    if not baselines_dir.is_dir():
+        return 0
+    count = 0
+    for p in sorted(baselines_dir.glob("*.json")):
+        try:
+            data = json.loads(p.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        if isinstance(data, dict) and data.get("schema") == "eval-queries-run/1":
+            count += 1
+    return count
+
+
+def harvest_packs(pc_mod: Any, repo_root: Path, max_desc_chars: int, max_body_bytes: int) -> dict[str, Any]:
+    """Fast static health sweep across all Packs under packs/ (reusing pack-check functions)."""
+    packs_dir = repo_root / "packs"
+    if not packs_dir.is_dir():
+        return {"packs": [], "warnings": [_redact(f"packs directory not found: {packs_dir}")]}
+
+    rows: list[dict[str, Any]] = []
+    for pdir in sorted(d for d in packs_dir.iterdir() if d.is_dir() and (d / "pack.yaml").is_file()):
+        pname = pdir.name
+        fdir = repo_root / "fixtures" / pname
+        has_queries = (fdir / "queries.yaml").is_file()
+        has_catalog = (fdir / "practice-catalog.yaml").is_file()
+        baseline_count = _count_eval_baselines(fdir / "baselines")
+
+        sz = pc_mod.check_sizes_and_deltas(repo_root, pdir, pname, None, max_desc_chars, max_body_bytes)
+        links = pc_mod.check_links_and_wildcards(pdir, sz["pack_name"])
+        readme = pc_mod.check_readme_stage_counts(pdir)
+
+        findings: list[str] = []
+        findings.extend(f"error: {e}" for e in (sz.get("errors") or []) + (links.get("errors") or []) + (readme.get("errors") or []))
+        if sz["description_chars"] > max_desc_chars:
+            findings.append(f"warn: description {sz['description_chars']} chars > {max_desc_chars}")
+        if sz["oversized_practices"]:
+            findings.append(f"warn: {len(sz['oversized_practices'])} Practice(s) body > {max_body_bytes:,} B")
+        if sz["en_body_avg_bytes"] > 2600:
+            findings.append(f"signal: high avg body size ({sz['en_body_avg_bytes']:,} B; slimming candidate)")
+        if has_queries and baseline_count == 0:
+            findings.append("signal: has queries.yaml but 0 eval-queries JSON baselines under fixtures/<pack>/baselines/")
+        if not has_queries:
+            findings.append("signal: missing fixtures/<pack>/queries.yaml")
+
+        rows.append(
+            {
+                "pack": sz["pack_name"],
+                "version": sz["version"],
+                "practice_count": sz["practice_count"],
+                "description_chars": sz["description_chars"],
+                "en_total_bytes": sz["en_total_bytes"],
+                "en_body_avg_bytes": sz["en_body_avg_bytes"],
+                "has_queries": has_queries,
+                "has_catalog": has_catalog,
+                "baseline_json_count": baseline_count,
+                "link_errors": len(links.get("errors") or []),
+                "readme_errors": len(readme.get("errors") or []),
+                "findings": findings,
+            }
+        )
+    return {"packs": rows, "warnings": []}
+
+
+def render_markdown(report: dict[str, Any]) -> str:
+    lines = [f"# RSI Signal Harvest (`{report['generated']}`)", ""]
+    if "packs" in report["sources"]:
+        lines.append("## 1. Pack Static Health & Coverage Signals")
+        lines.append("")
+        lines.append("| Pack | Ver | Practices | Desc chars | Avg Body (UTF-8 B) | Queries | Baselines | Findings |")
+        lines.append("| --- | --- | ---: | ---: | ---: | :---: | ---: | --- |")
+        for r in report["sources"]["packs"]["packs"]:
+            f_str = "; ".join(r["findings"]) if r["findings"] else "clean"
+            lines.append(
+                f"| `{r['pack']}` | `{r['version']}` | {r['practice_count']} | {r['description_chars']} | "
+                f"{r['en_body_avg_bytes']:,} | {'yes' if r['has_queries'] else 'no'} | "
+                f"{r['baseline_json_count']} | {f_str} |"
+            )
+        lines.append("")
+
+    if "github" in report["sources"]:
+        gh = report["sources"]["github"]
+        lines.append(f"## 2. GitHub Signals (`{gh.get('repo', '')}`)")
+        lines.append("")
+        if gh["open_issues"]:
+            lines.append("**Open Issues:**")
+            for it in gh["open_issues"]:
+                lbs = f" [{', '.join(it['labels'])}]" if it["labels"] else ""
+                lines.append(f"- #{it['number']}{lbs}: {it['title']}")
+            lines.append("")
+        if gh["recent_prs"]:
+            lines.append("**Recent PRs:**")
+            for pr in gh["recent_prs"]:
+                dec = f" ({pr['review_decision']})" if pr["review_decision"] else ""
+                lines.append(f"- #{pr['number']} [{pr['state']}{dec}]: {pr['title']}")
+            lines.append("")
+
+    if "transcripts" in report["sources"]:
+        tr = report["sources"]["transcripts"]
+        lines.append(f"## 3. Transcript Churn & Correction Signals (scanned {tr['scanned']}, flagged {tr['flagged_count']})")
+        lines.append("")
+        if tr["flagged_runs"]:
+            lines.append("**High-churn runs:**")
+            for r in tr["flagged_runs"]:
+                lines.append(
+                    f"- `{r['conversation_id'][:12]}`: turns={r['turns']}, lore={r['lore_shell_calls']}, "
+                    f"prompt={r['total_prompt_tokens']:,}, signals={', '.join(r['signals'])}"
+                )
+            lines.append("")
+        if tr["correction_cues"]:
+            lines.append("**Redacted user correction cues:**")
+            for c in tr["correction_cues"][:15]:
+                lines.append(f"- `{c['conversation_id'][:12]}` (`{c['cue']}`): {c['excerpt']}")
+            lines.append("")
+
+    return "\n".join(lines).rstrip() + "\n"
+
+
+def parse_args() -> argparse.Namespace:
+    p = argparse.ArgumentParser(description="On-demand RSI signal harvester across Packs, GitHub, and recent transcripts.")
+    p.add_argument("--sources", default="packs,github,transcripts", help="Comma-separated sources to harvest: packs,github,transcripts")
+    p.add_argument("--repo", default="lorelum/lorelum-packs", help="GitHub repo for read-only issue/PR signals")
+    p.add_argument("--pr-limit", type=int, default=12, help="Max recent PRs to inspect")
+    p.add_argument("--issue-limit", type=int, default=15, help="Max open issues to inspect")
+    p.add_argument("--brain-dir", type=Path, help="Antigravity brain directory (default: ~/.gemini/antigravity/brain)")
+    p.add_argument("--transcript", action="append", default=[], help="Explicit conversation ID or transcript.jsonl path (repeatable)")
+    p.add_argument("--since-days", type=int, default=14, help="Lookback window in days when scanning brain-dir")
+    p.add_argument("--limit", type=int, default=12, help="Max recent transcripts to scan from brain-dir")
+    p.add_argument("--max-description-chars", type=int, default=650, help="Soft threshold for pack.yaml description length")
+    p.add_argument("--max-practice-body-bytes", type=int, default=3200, help="Soft threshold for single Practice body bytes")
+    p.add_argument("--repo-root", type=Path, help="Explicit repository root containing packs/ and fixtures/ (default: parent of scripts/)")
+    p.add_argument("--json", action="store_true", help="Print JSON report to stdout")
+    p.add_argument("--out", type=Path, help="Write JSON report to file")
+    p.add_argument("--markdown", type=Path, help="Write Markdown digest to file")
+    return p.parse_args()
+
+
+def main() -> int:
+    args = parse_args()
+    scripts_dir = Path(__file__).resolve().parent
+    repo_root = args.repo_root.resolve() if args.repo_root else scripts_dir.parent
+    selected = {s.strip().lower() for s in args.sources.split(",") if s.strip()}
+    unknown = selected - {"packs", "github", "transcripts"}
+    if unknown:
+        print(f"error: unknown source(s): {', '.join(sorted(unknown))}", file=sys.stderr)
+        return 2
+
+    sources_out: dict[str, Any] = {}
+    warnings: list[str] = []
+
+    if "packs" in selected:
+        pc_mod = _load_sibling_module(scripts_dir, "pack_check_lib", "pack-check")
+        sources_out["packs"] = harvest_packs(pc_mod, repo_root, args.max_description_chars, args.max_practice_body_bytes)
+        warnings.extend(sources_out["packs"].get("warnings") or [])
+
+    if "github" in selected:
+        sources_out["github"] = harvest_github(args.repo, args.pr_limit, args.issue_limit)
+        warnings.extend(sources_out["github"].get("warnings") or [])
+
+    if "transcripts" in selected:
+        et_mod = _load_sibling_module(scripts_dir, "eval_transcripts_lib", "eval-transcripts")
+        brain_dir = args.brain_dir or et_mod._default_brain_dir()
+        sources_out["transcripts"] = harvest_transcripts(et_mod, brain_dir, args.transcript, args.since_days, args.limit)
+        warnings.extend(sources_out["transcripts"].get("warnings") or [])
+
+    report = {
+        "schema": SCHEMA,
+        "generated": _now(),
+        "sources": sources_out,
+        "warnings": warnings,
+    }
+    md = render_markdown(report)
+
+    if args.out:
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        with args.out.open("w", encoding="utf-8", newline="\n") as fh:
+            fh.write(json.dumps(report, indent=2, ensure_ascii=False) + "\n")
+    if args.markdown:
+        args.markdown.parent.mkdir(parents=True, exist_ok=True)
+        with args.markdown.open("w", encoding="utf-8", newline="\n") as fh:
+            fh.write(md)
+
+    if args.json:
+        print(json.dumps(report, indent=2, ensure_ascii=False))
+    else:
+        print(md, end="")
+        for w in warnings:
+            print(f"WARN: {w}", file=sys.stderr)
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except Exception as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        raise SystemExit(1)
