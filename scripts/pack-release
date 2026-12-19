@@ -1,0 +1,535 @@
+#!/usr/bin/env python3
+"""Deterministic official Registry + GitHub Release pipeline for Lorelum Knowledge Packs.
+
+Runs inside an isolated detached Git worktree off `<remote>/main` so local dirty
+branches are never disturbed. Automates:
+  1. Pre-flight verification (PR merged, tag immutability, registry non-duplication).
+  2. Surgical updates to `.lorelum/registry.yaml`, root `README.md`, and Pack `README.md` (EN + zh-CN).
+  3. Pre-tag validation (`yaml.safe_load` description/release parity, `lore validate`, `git diff --check`).
+  4. Commit, annotated tag `<pack>-v<version>`, and push to `<remote>/main` + tag.
+  5. Live official Registry verification in isolated Stores (fresh install, resource SHA-256 check,
+     and previous-version `lore pack update` upgrade check).
+  6. GitHub Release publication via `gh release create` with live-verified `artifactDigest` + readback.
+
+Usage:
+    python scripts/pack-release product-first-spec 0.1.2 --pr 65 --dry-run
+    python scripts/pack-release product-first-spec 0.1.2 --pr 65
+
+Requires Python 3.9+, PyYAML, git, lore CLI, and gh CLI (for PR check and GitHub Release).
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+from typing import Any
+
+try:
+    import yaml
+except ImportError:  # pragma: no cover
+    print("error: PyYAML is required (pip install pyyaml)", file=sys.stderr)
+    sys.exit(2)
+
+RESOURCE_DIRS = ("assets", "references", "scripts")
+
+
+def _run(cmd: list[str], cwd: Path | None = None, timeout: float = 120.0, check: bool = False) -> subprocess.CompletedProcess[str]:
+    proc = subprocess.run(
+        cmd,
+        cwd=str(cwd) if cwd else None,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        timeout=timeout,
+    )
+    if check and proc.returncode != 0:
+        detail = (proc.stderr or proc.stdout).strip()
+        raise RuntimeError(f"command failed ({proc.returncode}): {' '.join(cmd)}\n{detail}")
+    return proc
+
+
+def _run_lore_json(lore: str, args: list[str], store_root: str | None = None, timeout: float = 120.0) -> dict[str, Any]:
+    cmd = [lore, "--json"]
+    if store_root:
+        cmd += ["--store-root", store_root]
+    cmd += args
+    proc = _run(cmd, timeout=timeout)
+    start = proc.stdout.find("{")
+    if start < 0:
+        raise RuntimeError(f"lore returned non-JSON (exit {proc.returncode}): {(proc.stderr or proc.stdout).strip()[:400]}")
+    payload = json.loads(proc.stdout[start:])
+    if not payload.get("ok"):
+        raise RuntimeError(f"lore {' '.join(args)} failed: {payload.get('error')}")
+    return payload
+
+
+def _yaml_scalar(text: str) -> str:
+    """Format a single-line YAML string matching existing registry.yaml conventions."""
+    escaped = text.replace("\\", "\\\\").replace('"', '\\"')
+    return f'"{escaped}"'
+
+
+def _default_title(pack_name: str, version: str) -> str:
+    words = [w.capitalize() for w in pack_name.split("-")]
+    return f"{' '.join(words)} {version}"
+
+
+def _lf_bytes(path: Path) -> bytes:
+    return path.read_bytes().replace(b"\r\n", b"\n")
+
+
+def update_registry_yaml(registry_path: Path, pack_name: str, version: str, description: str, tag: str) -> str | None:
+    """Surgically update `.lorelum/registry.yaml` without reformatting unrelated Packs.
+
+    Returns the previous latest version if the Pack already existed, else None.
+    """
+    raw = registry_path.read_text(encoding="utf-8")
+    newline = "\r\n" if "\r\n" in raw else "\n"
+    data = yaml.safe_load(raw)
+    packs = data.get("packs") or []
+    existing = [p for p in packs if p.get("name") == pack_name]
+    prev_version: str | None = None
+
+    if existing:
+        releases = existing[0].get("releases") or []
+        if any(str(r.get("version")) == version for r in releases):
+            raise RuntimeError(f".lorelum/registry.yaml already contains {pack_name}@{version}")
+        if releases:
+            prev_version = str(releases[-1].get("version"))
+
+        lines = raw.splitlines()
+        start_idx = None
+        for i, line in enumerate(lines):
+            if re.match(rf"^  - name:\s*{re.escape(pack_name)}\s*$", line):
+                start_idx = i
+                break
+        if start_idx is None:
+            raise RuntimeError(f"could not locate `- name: {pack_name}` block in {registry_path}")
+
+        end_idx = len(lines)
+        for i in range(start_idx + 1, len(lines)):
+            if re.match(r"^  - name:\s*", lines[i]):
+                end_idx = i
+                break
+
+        # Update description line inside [start_idx, end_idx)
+        desc_updated = False
+        for i in range(start_idx + 1, end_idx):
+            if re.match(r"^    description:\s*", lines[i]):
+                lines[i] = f"    description: {_yaml_scalar(description)}"
+                desc_updated = True
+                break
+        if not desc_updated:
+            raise RuntimeError(f"could not locate description field for {pack_name} in {registry_path}")
+
+        # Insert new release right before end_idx (skipping trailing blank lines)
+        insert_at = end_idx
+        while insert_at > start_idx and not lines[insert_at - 1].strip():
+            insert_at -= 1
+        release_lines = [
+            f"      - version: {version}",
+            f"        ref: {tag}",
+            f"        path: packs/{pack_name}",
+        ]
+        lines[insert_at:insert_at] = release_lines
+        updated = newline.join(lines) + (newline if raw.endswith("\n") else "")
+    else:
+        block = newline.join(
+            [
+                f"  - name: {pack_name}",
+                f"    description: {_yaml_scalar(description)}",
+                "    releases:",
+                f"      - version: {version}",
+                f"        ref: {tag}",
+                f"        path: packs/{pack_name}",
+            ]
+        )
+        updated = raw.rstrip("\r\n") + newline + block + newline
+
+    registry_path.write_text(updated, encoding="utf-8")
+
+    # Verify parsed result matches pack.yaml verbatim
+    reparsed = yaml.safe_load(registry_path.read_text(encoding="utf-8"))
+    check = [p for p in reparsed["packs"] if p["name"] == pack_name]
+    if len(check) != 1 or check[0]["description"] != description:
+        raise RuntimeError("registry.yaml verification failed: description mismatch after update")
+    rels = check[0]["releases"]
+    if rels[-1] != {"version": version, "ref": tag, "path": f"packs/{pack_name}"}:
+        raise RuntimeError(f"registry.yaml verification failed: unexpected last release {rels[-1]}")
+    return prev_version
+
+
+def update_root_readme(readme_path: Path, pack_name: str, version: str, prev_version: str | None, tag: str) -> bool:
+    """Update the Pack's catalog bullet in root README.md if present."""
+    if not readme_path.is_file():
+        return False
+    raw = readme_path.read_text(encoding="utf-8")
+    lines = raw.splitlines(keepends=True)
+    changed = False
+    for i, line in enumerate(lines):
+        if f"`{pack_name}`" in line or (prev_version and f"`{pack_name}@{prev_version}`" in line):
+            new_line = line
+            if prev_version:
+                new_line = new_line.replace(f"`{pack_name}@{prev_version}`", f"`{pack_name}@{version}`")
+                new_line = new_line.replace(f"`{pack_name}-v{prev_version}`", f"`{tag}`")
+            new_line = new_line.replace(f"`{pack_name}`", f"`{pack_name}@{version}`", 1)
+            new_line = re.sub(r"—\s*unreleased\s+", "— ", new_line)
+            if f"`{tag}`" not in new_line:
+                new_line = new_line.rstrip("\r\n")
+                if not new_line.endswith("."):
+                    new_line += "."
+                eol = "\r\n" if line.endswith("\r\n") else "\n"
+                new_line += f" Immutable release ref `{tag}`.{eol}"
+            if new_line != line:
+                lines[i] = new_line
+                changed = True
+                break
+    if changed:
+        readme_path.write_text("".join(lines), encoding="utf-8")
+    return changed
+
+
+def update_pack_readmes(pack_root: Path, pack_name: str, version: str, prev_version: str | None, tag: str) -> list[str]:
+    """Update version references and release history markers in EN and zh-CN Pack READMEs."""
+    updated: list[str] = []
+    targets = [pack_root / "README.md"] + sorted((pack_root / "i18n").glob("*/README.md"))
+    for rm in targets:
+        if not rm.is_file():
+            continue
+        orig = rm.read_text(encoding="utf-8")
+        txt = orig
+        if prev_version:
+            txt = txt.replace(f"`{pack_name}@{prev_version}`", f"`{pack_name}@{version}`")
+            txt = txt.replace(f"lore pack install {pack_name}@{prev_version}", f"lore pack install {pack_name}@{version}")
+            # Keep upgrade mention referring to prev_version accurate
+            txt = txt.replace(f"Upgrade an existing `{version}` installation", f"Upgrade an existing `{prev_version}` installation")
+            txt = txt.replace(f"从 `{version}` 升级已有安装", f"从 `{prev_version}` 升级已有安装")
+        # Promote unreleased candidate notes for this version
+        txt = txt.replace(f"- `{version}` (unreleased candidate)", f"- `{version}` (immutable release ref `{tag}`)")
+        txt = txt.replace(f"- `{version}`（未发布候选版）", f"- `{version}`（不可变发布 ref：`{tag}`）")
+        txt = txt.replace(
+            f"- `{version}` is the initial working-tree version; it is not yet an official Registry release.",
+            f"- `{version}` is the initial official Registry release (immutable release ref `{tag}`).",
+        )
+        txt = txt.replace(
+            f"- `{version}` 为初始工作树版本，尚未作为官方 Registry 版本发布。",
+            f"- `{version}` 为首个官方 Registry 正式发布版本（不可变发布 ref：`{tag}`）。",
+        )
+        if txt != orig:
+            rm.write_text(txt, encoding="utf-8")
+            updated.append(rm.relative_to(pack_root).as_posix())
+    return updated
+
+
+def verify_live_registry_install(
+    lore: str,
+    pack_name: str,
+    version: str,
+    prev_version: str | None,
+    tag: str,
+    commit_sha: str,
+    source_pack_root: Path,
+) -> dict[str, Any]:
+    """Verify live official Registry fresh install, resource integrity, and upgrade from prev_version."""
+    with tempfile.TemporaryDirectory(prefix="pack-release-verify-") as tmp:
+        fresh_store = str(Path(tmp) / "fresh")
+        inst_env = _run_lore_json(lore, ["pack", "install", f"{pack_name}@{version}"], store_root=fresh_store)
+        tool_version = inst_env.get("toolVersion", "unknown")
+        inst = inst_env["data"]
+
+        if inst["pack"] != {"name": pack_name, "version": version}:
+            raise RuntimeError(f"installed pack mismatch: {inst['pack']}")
+        if (inst.get("source") or {}).get("ref") != tag:
+            raise RuntimeError(f"resolved ref mismatch: {inst.get('source')}")
+        if (inst.get("source") or {}).get("commit") != commit_sha:
+            raise RuntimeError(f"resolved commit mismatch: expected {commit_sha}, got {inst.get('source')}")
+        if inst.get("diagnostics"):
+            raise RuntimeError(f"non-empty install diagnostics: {inst['diagnostics']}")
+
+        artifact_digest = inst["artifactDigest"]
+        installed_ids = (inst.get("delta") or {}).get("added") or []
+        pack_root_installed = Path(inst["packRoot"])
+
+        # Verify pack list & representative lore get
+        lst = _run_lore_json(lore, ["pack", "list", pack_name], store_root=fresh_store)["data"]
+        listed = lst.get("practices", lst.get("items", []))
+        if len(listed) != len(installed_ids):
+            raise RuntimeError(f"pack list count {len(listed)} != installed {len(installed_ids)}")
+        if installed_ids:
+            _run_lore_json(lore, ["get", installed_ids[0]], store_root=fresh_store)
+
+        # Verify all Pack-native resources match tagged bytes
+        verified_resources: list[dict[str, Any]] = []
+        for rdir in RESOURCE_DIRS:
+            src_dir = source_pack_root / rdir
+            if not src_dir.is_dir():
+                continue
+            for src_file in sorted(src_dir.rglob("*")):
+                if not src_file.is_file() or src_file.is_symlink():
+                    continue
+                rel = src_file.relative_to(source_pack_root).as_posix()
+                inst_file = pack_root_installed / rel
+                if not inst_file.is_file():
+                    raise RuntimeError(f"missing installed resource: {rel}")
+                b_inst = _lf_bytes(inst_file)
+                b_src = _lf_bytes(src_file)
+                if b_inst != b_src:
+                    raise RuntimeError(f"resource digest mismatch for {rel}")
+                verified_resources.append({
+                    "path": rel,
+                    "bytes": len(b_inst),
+                    "sha256": hashlib.sha256(b_inst).hexdigest(),
+                })
+
+        # Verify real upgrade from prev_version if one exists
+        upgrade_info: dict[str, Any] | None = None
+        if prev_version:
+            upg_store = str(Path(tmp) / "upgrade")
+            u0 = _run_lore_json(lore, ["pack", "install", f"{pack_name}@{prev_version}"], store_root=upg_store)["data"]
+            u1 = _run_lore_json(lore, ["pack", "update", pack_name], store_root=upg_store)["data"]
+            if u0["pack"]["version"] != prev_version or u1["pack"]["version"] != version:
+                raise RuntimeError(f"upgrade version mismatch: {u0['pack']} -> {u1['pack']}")
+            if (u1.get("source") or {}).get("ref") != tag:
+                raise RuntimeError(f"upgrade ref mismatch: {u1.get('source')}")
+            if u1["artifactDigest"] != artifact_digest:
+                raise RuntimeError(f"upgrade digest {u1['artifactDigest']} != fresh digest {artifact_digest}")
+            delta = u1.get("delta") or {}
+            upgrade_info = {
+                "from_version": prev_version,
+                "to_version": version,
+                "added": len(delta.get("added") or []),
+                "changed": len(delta.get("changed") or []),
+                "invalidated": len(delta.get("invalidated") or []),
+                "digest_match": True,
+            }
+
+        return {
+            "tool_version": tool_version,
+            "commit": commit_sha,
+            "ref": tag,
+            "artifact_digest": artifact_digest,
+            "installed_count": len(installed_ids),
+            "verified_resources": verified_resources,
+            "upgrade": upgrade_info,
+        }
+
+
+def build_default_release_notes(
+    pack_name: str,
+    version: str,
+    prev_version: str | None,
+    description: str,
+    pr_number: int | None,
+    verify_info: dict[str, Any] | None,
+) -> str:
+    lines = [
+        f"Official Registry release of `{pack_name}@{version}`.",
+        "",
+        description,
+        "",
+        f"- Install: `lore pack install {pack_name}@{version}`",
+    ]
+    if prev_version:
+        lines.append(f"- Upgrade an official Registry `{prev_version}` install: `lore pack update {pack_name}`")
+    lines.append(f"- Browse Practices: `lore pack list {pack_name}`")
+    if verify_info:
+        lines.append(
+            f"- Verified `artifactDigest` (`Lorelum {verify_info['tool_version']}`): `{verify_info['artifact_digest']}`"
+        )
+    if pr_number:
+        lines.extend(["", f"Pack changes: #{pr_number}."])
+    return "\n".join(lines) + "\n"
+
+
+def parse_args() -> argparse.Namespace:
+    p = argparse.ArgumentParser(description="Deterministic official Registry + GitHub Release pipeline for a Lorelum Pack.")
+    p.add_argument("pack", help="Pack directory name under packs/ (e.g. product-first-spec)")
+    p.add_argument("version", nargs="?", help="Version to publish (default: version from origin/main packs/<pack>/pack.yaml)")
+    p.add_argument("--pr", type=int, help="Optional PR number to verify MERGED on main and cite in release notes")
+    p.add_argument("--title", help="GitHub Release title (default: Title-Cased pack name + version)")
+    p.add_argument("--notes-file", type=Path, help="Optional Markdown file for GitHub Release notes body")
+    p.add_argument("--remote", default="origin", help="Git remote to fetch and push to (default: origin)")
+    p.add_argument("--repo", default="lorelum/lorelum-packs", help="GitHub repo for gh pr/release commands")
+    p.add_argument("--dry-run", action="store_true", help="Prepare and validate release edits in a temp worktree without pushing, tagging, or creating a GitHub Release")
+    p.add_argument("--skip-github-release", action="store_true", help="Skip `gh release create` (default: always publish GitHub Release)")
+    p.add_argument("--json", action="store_true", help="Emit machine-readable JSON summary")
+    p.add_argument("--lore", default="lore", help="lore CLI executable (default: lore)")
+    return p.parse_args()
+
+
+def main() -> int:
+    args = parse_args()
+    repo_root = Path(__file__).resolve().parent.parent
+    lore_bin = shutil.which(args.lore) or args.lore
+    gh_bin = shutil.which("gh") or "gh"
+
+    # 1. Fetch latest main and tags
+    _run(["git", "-C", str(repo_root), "fetch", args.remote, "--tags"], check=True)
+
+    # 2. Verify PR merged if --pr given
+    if args.pr:
+        pr_out = _run([gh_bin, "pr", "view", str(args.pr), "--repo", args.repo, "--json", "state,mergeCommit"], check=True).stdout
+        pr_meta = json.loads(pr_out)
+        if pr_meta.get("state") != "MERGED":
+            raise RuntimeError(f"PR #{args.pr} is not MERGED (state={pr_meta.get('state')})")
+        merge_oid = (pr_meta.get("mergeCommit") or {}).get("oid")
+        if merge_oid:
+            anc = _run(["git", "-C", str(repo_root), "merge-base", "--is-ancestor", merge_oid, f"{args.remote}/main"])
+            if anc.returncode != 0:
+                raise RuntimeError(f"PR #{args.pr} merge commit {merge_oid} is not an ancestor of {args.remote}/main")
+
+    # 3. Read pack.yaml from <remote>/main
+    pack_yaml_raw = _run(["git", "-C", str(repo_root), "show", f"{args.remote}/main:packs/{args.pack}/pack.yaml"], check=True).stdout
+    pack_meta = yaml.safe_load(pack_yaml_raw)
+    pack_version = str(pack_meta["version"])
+    version = args.version or pack_version
+    if version != pack_version:
+        raise RuntimeError(f"requested version {version} != packs/{args.pack}/pack.yaml version {pack_version} on {args.remote}/main")
+    description = str(pack_meta["description"])
+    tag = f"{args.pack}-v{version}"
+    title = args.title or _default_title(args.pack, version)
+
+    # 4. Verify tag does not already exist locally or remotely (immutable release invariant)
+    local_tag = _run(["git", "-C", str(repo_root), "tag", "-l", tag]).stdout.strip()
+    remote_tag = _run(["git", "-C", str(repo_root), "ls-remote", "--tags", args.remote, f"refs/tags/{tag}"]).stdout.strip()
+    if local_tag or remote_tag:
+        raise RuntimeError(f"tag `{tag}` already exists (immutable release; bump version instead)")
+
+    # 5. Create isolated detached worktree off <remote>/main
+    wt_parent = Path(tempfile.mkdtemp(prefix=f"pack-release-{args.pack}-"))
+    wt_dir = wt_parent / "wt"
+    try:
+        _run(["git", "-C", str(repo_root), "worktree", "add", "--detach", str(wt_dir), f"{args.remote}/main"], check=True)
+        wt_pack_root = wt_dir / "packs" / args.pack
+
+        prev_version = update_registry_yaml(wt_dir / ".lorelum" / "registry.yaml", args.pack, version, description, tag)
+        root_readme_changed = update_root_readme(wt_dir / "README.md", args.pack, version, prev_version, tag)
+        pack_readmes_changed = update_pack_readmes(wt_pack_root, args.pack, version, prev_version, tag)
+
+        # Pre-tag validation
+        val_env = _run_lore_json(lore_bin, ["validate", str(wt_pack_root)])
+        val_data = val_env["data"]
+        if not (val_data.get("pack") or {}).get("valid") or (val_data.get("pack") or {}).get("diagnostics"):
+            raise RuntimeError(f"lore validate failed: {val_data}")
+        for loc in (val_data.get("localization") or {}).get("locales") or []:
+            if loc.get("stale") or loc.get("missing") or loc.get("orphaned"):
+                raise RuntimeError(f"localization not current: {loc}")
+        _run(["git", "-C", str(wt_dir), "diff", "--check"], check=True)
+
+        diff_text = _run(["git", "-C", str(wt_dir), "diff"], check=True).stdout
+
+        if args.dry_run:
+            summary = {
+                "dry_run": True,
+                "pack": args.pack,
+                "version": version,
+                "prev_version": prev_version,
+                "tag": tag,
+                "title": title,
+                "root_readme_updated": root_readme_changed,
+                "pack_readmes_updated": pack_readmes_changed,
+                "validate_ok": True,
+                "diff_lines": len(diff_text.splitlines()),
+            }
+            if args.json:
+                print(json.dumps(summary, indent=2, ensure_ascii=False))
+            else:
+                print(f"DRY-RUN OK: {args.pack}@{version} (tag `{tag}`, prev={prev_version})")
+                print(f"  root README updated : {root_readme_changed}")
+                print(f"  pack READMEs updated: {pack_readmes_changed}")
+                print("  --- planned git diff ---")
+                print(diff_text)
+            return 0
+
+        # 6. Commit, annotated tag, push
+        _run(["git", "-C", str(wt_dir), "add", ".lorelum/registry.yaml", "README.md", f"packs/{args.pack}"], check=True)
+        commit_body = (
+            f"Register the immutable {tag} ref and document official Registry installation"
+            + (" and upgrade." if prev_version else ".")
+            + (f" Preserve prior releases and the Practice content merged in #{args.pr}." if args.pr else "")
+        )
+        _run(["git", "-C", str(wt_dir), "commit", "-m", f"release: publish {args.pack} {version}", "-m", commit_body], check=True)
+        commit_sha = _run(["git", "-C", str(wt_dir), "rev-parse", "HEAD"], check=True).stdout.strip()
+        _run(["git", "-C", str(wt_dir), "tag", "-a", tag, "-m", title], check=True)
+        _run(["git", "-C", str(wt_dir), "push", args.remote, "HEAD:refs/heads/main", f"refs/tags/{tag}"], check=True)
+
+        # 7. Verify live official Registry install (+ upgrade from prev_version)
+        verify_info = verify_live_registry_install(
+            lore_bin, args.pack, version, prev_version, tag, commit_sha, wt_pack_root
+        )
+
+        # 8. Publish GitHub Release & read back
+        release_url: str | None = None
+        if not args.skip_github_release:
+            notes_path = wt_parent / "release-notes.md"
+            if args.notes_file:
+                notes_text = args.notes_file.read_text(encoding="utf-8")
+            else:
+                notes_text = build_default_release_notes(
+                    args.pack, version, prev_version, description, args.pr, verify_info
+                )
+            notes_path.write_text(notes_text, encoding="utf-8")
+            _run(
+                [
+                    gh_bin,
+                    "release",
+                    "create",
+                    tag,
+                    "--repo",
+                    args.repo,
+                    "--title",
+                    title,
+                    "--notes-file",
+                    str(notes_path),
+                    "--verify-tag",
+                ],
+                check=True,
+            )
+            rel_view = json.loads(
+                _run([gh_bin, "release", "view", tag, "--repo", args.repo, "--json", "url,tagName,name,isDraft,isPrerelease"], check=True).stdout
+            )
+            release_url = rel_view.get("url")
+
+        _run(["git", "-C", str(repo_root), "fetch", args.remote, "--tags"], check=True)
+
+        result = {
+            "dry_run": False,
+            "pack": args.pack,
+            "version": version,
+            "tag": tag,
+            "commit": commit_sha,
+            "release_url": release_url,
+            "verification": verify_info,
+        }
+        if args.json:
+            print(json.dumps(result, indent=2, ensure_ascii=False))
+        else:
+            print(f"RELEASED: {args.pack}@{version} ({tag} -> {commit_sha[:7]})")
+            print(f"  artifactDigest: {verify_info['artifact_digest']} (Lorelum {verify_info['tool_version']})")
+            print(f"  installed     : {verify_info['installed_count']} Practices, {len(verify_info['verified_resources'])} resource(s) verified")
+            if verify_info.get("upgrade"):
+                u = verify_info["upgrade"]
+                print(f"  upgrade       : {u['from_version']} -> {u['to_version']} (changed={u['changed']}, added={u['added']}, invalidated={u['invalidated']})")
+            if release_url:
+                print(f"  GitHub Release: {release_url}")
+        return 0
+    finally:
+        if wt_dir.exists():
+            _run(["git", "-C", str(repo_root), "worktree", "remove", "--force", str(wt_dir)])
+        shutil.rmtree(wt_parent, ignore_errors=True)
+
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except Exception as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        raise SystemExit(1)
