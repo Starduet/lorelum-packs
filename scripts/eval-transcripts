@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Aggregate exact token, turn, tool-call, and lore/openspec metrics from Antigravity transcript.jsonl files.
 
-Designed for reproducible Pack A/B evaluations (e.g. OpenSpec vs. Pack, 0.1.0 vs. 0.1.1)
-and automated workflow accounting (reading `a.conversation_id` transcripts emitted by
-`run_workflow` scripts).
+Handles Antigravity's JSON-encoded string values inside `tool_calls[*].args`
+and tokenizes shell command segments cleanly so global boolean flags (such as
+`--json` or `--debug`) never swallow subsequent flags or subcommands.
 
 Usage:
     python scripts/eval-transcripts --run openspec=<cid1> --run pack011=<cid2> --baseline openspec
@@ -24,14 +24,10 @@ from pathlib import Path
 from typing import Any
 
 SCHEMA = "eval-transcripts-report/1"
-LORE_CMD_RE = re.compile(
-    r"(?:^|[;&|\n]\s*)(?:&\s*)?(?:[\"'][^\"']*[/\\])?lore(?:\.exe)?[\"']?\s+(?:--[^\s]+(?:\s+[^\s;&|]+)?\s+)*(get|query|pack|validate|format|i18n|index|describe|backend)\b",
-    re.IGNORECASE,
-)
-OPENSPEC_CMD_RE = re.compile(
-    r"(?:^|[;&|\n]\s*)(?:&\s*)?(?:[\"'][^\"']*[/\\])?openspec(?:\.exe)?[\"']?(?:\s|$)",
-    re.IGNORECASE,
-)
+CMD_SPLIT_RE = re.compile(r"(?:&&|\|\||[;|\r\n]+)")
+TOKEN_RE = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|[^\s]+')
+LORE_VALUED_FLAGS = {"--store-root", "--log-level", "--registry", "--project-root", "--config", "--cwd"}
+LORE_KNOWN_SUBCOMMANDS = {"get", "query", "pack", "validate", "format", "i18n", "index", "describe", "backend", "doctor"}
 
 
 def _now() -> str:
@@ -60,15 +56,99 @@ def resolve_transcript(spec: str, brain_dir: Path) -> Path:
     raise FileNotFoundError(f"transcript not found for `{spec}` (checked direct path and {cand})")
 
 
+def _unwrap_json_value(val: Any) -> Any:
+    """Unwrap JSON-encoded string values emitted by Antigravity transcript.jsonl tool_calls.args."""
+    if isinstance(val, str) and len(val) >= 2 and val[0] == '"' and val[-1] == '"':
+        try:
+            decoded = json.loads(val)
+            if isinstance(decoded, str):
+                return decoded
+        except json.JSONDecodeError:
+            pass
+    return val
+
+
 def _parse_args_dict(tc: dict[str, Any]) -> dict[str, Any]:
     raw = tc.get("args") or tc.get("arguments") or {}
     if isinstance(raw, str):
         try:
-            parsed = json.loads(raw)
-            return parsed if isinstance(parsed, dict) else {}
+            raw = json.loads(raw)
         except json.JSONDecodeError:
             return {}
-    return raw if isinstance(raw, dict) else {}
+    if not isinstance(raw, dict):
+        return {}
+    return {k: _unwrap_json_value(v) for k, v in raw.items()}
+
+
+def _strip_quotes(tok: str) -> str:
+    if len(tok) >= 2 and tok[0] == tok[-1] and tok[0] in ("'", '"'):
+        return tok[1:-1]
+    return tok
+
+
+def _extract_cli_invocations(cmd: str) -> tuple[list[str], int]:
+    """Return (lore_subcommands_found, openspec_command_count) from a shell command string."""
+    lore_subs: list[str] = []
+    openspec_count = 0
+
+    for segment in CMD_SPLIT_RE.split(cmd):
+        seg = segment.strip()
+        if not seg or seg.startswith("#"):
+            continue
+        tokens = TOKEN_RE.findall(seg)
+        if not tokens:
+            continue
+
+        # Skip leading PowerShell call operator `&`, shell env assignments (`FOO=bar`), or variable assignment (`$x = ...`)
+        idx = 0
+        if len(tokens) >= 3 and tokens[0].startswith("$") and tokens[1] == "=":
+            idx = 2
+        while idx < len(tokens):
+            t = tokens[idx]
+            if t == "&" or (re.match(r"^[A-Za-z_][A-Za-z0-9_]*=", t) and not t.startswith("-")):
+                idx += 1
+                continue
+            break
+        if idx >= len(tokens):
+            continue
+
+        exe_raw = _strip_quotes(tokens[idx]).replace("\\", "/")
+        exe_name = exe_raw.rsplit("/", 1)[-1].lower()
+        rest = [_strip_quotes(t) for t in tokens[idx + 1 :]]
+
+        if exe_name in ("lore", "lore.exe"):
+            # Walk global options cleanly without letting boolean flags swallow the next flag
+            j = 0
+            sub: str | None = None
+            while j < len(rest):
+                tok = rest[j]
+                if tok.startswith("--"):
+                    if "=" in tok:
+                        j += 1
+                        continue
+                    if tok in LORE_VALUED_FLAGS:
+                        j += 2
+                        continue
+                    j += 1
+                    continue
+                if tok.startswith("-"):
+                    j += 1
+                    continue
+                sub = tok.lower()
+                break
+            if sub in LORE_KNOWN_SUBCOMMANDS:
+                lore_subs.append(sub)
+            elif sub is not None or rest:
+                lore_subs.append("other")
+        elif exe_name in ("openspec", "openspec.exe"):
+            openspec_count += 1
+
+    return lore_subs, openspec_count
+
+
+def _basename(path_str: str) -> str:
+    cleaned = path_str.strip().replace("\\", "/")
+    return cleaned.rsplit("/", 1)[-1] if cleaned else ""
 
 
 def analyze_transcript(path: Path, label: str, extract_signals: bool = False) -> dict[str, Any]:
@@ -103,19 +183,18 @@ def analyze_transcript(path: Path, label: str, extract_signals: bool = False) ->
             targs = _parse_args_dict(tc)
             if tname == "run_command":
                 cmd = str(targs.get("CommandLine") or "")
-                lore_matches = LORE_CMD_RE.findall(cmd)
-                if lore_matches:
+                lore_subs, os_cnt = _extract_cli_invocations(cmd)
+                if lore_subs:
                     lore_invocations += 1
-                    for sub in lore_matches:
-                        key = sub.lower()
-                        if key in lore_breakdown:
-                            lore_breakdown[key] += 1
+                    for sub in lore_subs:
+                        if sub in lore_breakdown:
+                            lore_breakdown[sub] += 1
                         else:
                             lore_breakdown["other"] += 1
-                if OPENSPEC_CMD_RE.search(cmd):
-                    openspec_invocations += 1
+                if os_cnt:
+                    openspec_invocations += os_cnt
             elif tname in ("write_file", "edit_file"):
-                fp = str(targs.get("Path") or "")
+                fp = str(targs.get("Path") or "").strip()
                 if fp and fp not in seen_files:
                     seen_files.add(fp)
                     files_written.append(fp)
@@ -137,7 +216,7 @@ def analyze_transcript(path: Path, label: str, extract_signals: bool = False) ->
         "total_prompt_tokens": total_prompt,
         "output_tokens": output_tokens,
         "files_touched_count": len(files_written),
-        "files_touched": [Path(f).name for f in files_written],
+        "files_touched": [_basename(f) for f in files_written],
     }
     if extract_signals:
         signals: list[str] = []

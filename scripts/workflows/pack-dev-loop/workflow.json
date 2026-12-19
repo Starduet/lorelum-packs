@@ -13,7 +13,7 @@
       },
       "branch": {
         "type": "string",
-        "description": "Git branch name to create from base_ref (e.g. feat/product-first-spec-0.1.2)."
+        "description": "New Git branch name to create from base_ref (fails fast if the local branch already exists)."
       },
       "brief": {
         "type": "string",
@@ -22,7 +22,7 @@
       "base_ref": {
         "type": "string",
         "default": "origin/main",
-        "description": "Git ref to branch from and compare UTF-8/diff deltas against."
+        "description": "Git ref to branch from, target for PR base, and compare UTF-8/diff deltas against."
       },
       "eval_mode": {
         "type": "string",
@@ -59,17 +59,23 @@
         "minimum": 0,
         "maximum": 2,
         "default": 2,
-        "description": "Maximum zero-history Adversarial Critic <-> Author convergence rounds."
+        "description": "Maximum Critic-driven Author fix cycles (each fix cycle is followed by a verification Critic review)."
       },
       "allow_fixture_edits": {
         "type": "boolean",
         "default": false,
         "description": "Anti-Goodhart guard: when false, flags and blocks unauthorized edits under fixtures/."
       },
+      "allowed_extra_paths": {
+        "type": "array",
+        "items": {"type": "string"},
+        "default": [],
+        "description": "Optional extra repo-relative paths outside packs/<pack>/ allowed for this brief (e.g. [\"README.md\"])."
+      },
       "open_pr": {
         "type": "boolean",
         "default": false,
-        "description": "When true (and gates + Critic pass), push to remote and open an OPEN PR without merging. Default false stops at a verified local branch + generated pr-body.md."
+        "description": "When true (and gates + Critic approve), push to remote and open an OPEN PR without merging. Default false stops at a verified local branch + generated pr-body.md."
       },
       "remote": {
         "type": "string",
@@ -104,7 +110,7 @@
       },
       "scripts_dir": {
         "type": "string",
-        "description": "Optional override directory containing pack-check and eval-transcripts (useful when testing an unmerged scripts/ branch)."
+        "description": "Optional fallback directory for scripts not yet present in the worktree (worktree scripts always take precedence)."
       }
     }
   }
