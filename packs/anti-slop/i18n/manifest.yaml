@@ -1,0 +1,33 @@
+schema_version: 1
+source_locale: en
+locales:
+  zh-CN:
+    entries:
+      - path: practices/evolution/anchor-greenfield-on-durable-boundaries.md
+        source_digest: sha256:debcad54afd67bf599bc66585701ef0cf3f1572ccd871190b7a692b8f59f3fa5
+      - path: practices/evolution/require-real-job-for-layers-and-splits.md
+        source_digest: sha256:31b359b44059fcaed601cd7cf09d35dc9d92f2f6b9406e23538230b968415603
+      - path: practices/evolution/share-rules-that-change-together.md
+        source_digest: sha256:b7bb9c660b4034c497818e6af2d2476aeb94090a6d8bd1d3b69f740e379e14b7
+      - path: practices/evolution/split-diverging-flows-instead-of-flag-soup.md
+        source_digest: sha256:9beaaa7f35b28e405b848107faf72abb310e402d612b098d0d684e0e241e1c56
+      - path: practices/legacy/characterize-uncertain-behavior-before-changing.md
+        source_digest: sha256:85dd66c12221d363cebd3d152b669cc769ec525e37eee1f577ede86044db0a8a
+      - path: practices/legacy/contain-inherited-representations.md
+        source_digest: sha256:605c8608f7b3d9aaf681909e4d2df3e3c6bc14f7071f3d1e601f8ac503987e43
+      - path: practices/legacy/isolate-new-behavior-with-a-seam.md
+        source_digest: sha256:f44bdb49e3eb0a887b459914842b19300fefc0e0e019b27f536dfa6f0d72c389
+      - path: practices/lifecycle/bound-temporary-paths-and-dual-worlds.md
+        source_digest: sha256:c1b34ec1d28df51e0f79c3ed7796ff536756305e1a5746732d0adf357f48e49c
+      - path: practices/lifecycle/reset-shape-after-trial-and-error-fixes.md
+        source_digest: sha256:19bea3eb973dec84e219afc00f9042afd7fd5d149f0627ea3e1a031af4bd7d2a
+      - path: practices/lifecycle/retire-superseded-code-and-fake-shims.md
+        source_digest: sha256:e87e0d5020831edc444357dabf26553508f366dc415e8a3df17d7bd1619890dc
+      - path: practices/semantics/fix-the-broken-assumption-not-the-symptom.md
+        source_digest: sha256:e92f5d7603a053a7b81a0019345d9c43ea78b9b6c6945939f8cf78c5b25ffe4b
+      - path: practices/semantics/keep-one-authority-for-state.md
+        source_digest: sha256:b9cd189b8e29ef6e4417f8c7fdbf1e030f11af277a294d896b49913f3e7bfa71
+      - path: practices/semantics/preserve-failure-and-state-distinctions.md
+        source_digest: sha256:706e5d1fe67b9627f97d9aa0b036f41d434b4aa854dfbfe975a4fba2a52405f3
+      - path: practices/triage/choose-change-posture.md
+        source_digest: sha256:7d27e47baef0ae7a72959126c2ef6ddf57d330b78b2767a677801e4cbdf2edc5
