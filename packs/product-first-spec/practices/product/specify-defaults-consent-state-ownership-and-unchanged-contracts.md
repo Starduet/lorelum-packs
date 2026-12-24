@@ -5,7 +5,7 @@ anti_patterns:
     name: Implicit defaults, consent, frozen legacy boundaries, or deferred scope
     severity: warn
 applies_when: a Behavior Brief introduces or alters defaults, configuration precedence, user-confirmed mutations, persisted state, or existing interfaces—or must declare which legacy behaviors stay frozen unchanged and which adjacent features are deferred
-id: product-first-spec.product.state-defaults-consent-ownership-and-invariants
+id: product-first-spec.product.specify-defaults-consent-state-ownership-and-unchanged-contracts
 severity: warn
 stage: product
 tech_stack:

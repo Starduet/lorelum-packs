@@ -1,5 +1,5 @@
 name: product-first-spec
-version: 0.2.0
+version: 0.2.1
 description: "Before proposing, designing, or coding a behavior-changing task—including in legacy repos or repos with existing `openspec/` or heavy RFC templates—run `lore get product-first-spec.planning.decide-spec-and-product-plan-gate` (or `lore get product-first-spec.planning.explore-observed-behavior-before-proposing` when exploring). Zero-ceremony single-brief Practices (no five-file scaffolds or delta-merge rituals): trace one real call chain, tag Observed/Required/Proposed/Deferred, and lock verbatim outputs, frozen legacy boundaries, and failure recovery before design or code."
 author:
   name: Lorelum

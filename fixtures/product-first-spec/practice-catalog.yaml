@@ -14,11 +14,11 @@ entries:
     positive_trigger: A legacy repository contains leftover `openspec/` folders and five-file templates, and an assistant planning a small user-visible API behavior change is tempted either to spin up proposal/specs/design/tasks files or to skip behavior alignment altogether.
     paraphrase: An engineer fixing a small contract-preserving parser bug wonders if hypothetical edge cases require a formal plan, while another plans a coupled error-contract change and wants to split it into small PRs to skip alignment.
     near_miss: A Behavior Brief and optional technical notes are already open; now the author renamed a query parameter in technical notes and must synchronize the external behavior section bidirectionally.
-    nearest_neighbor: product-first-spec.planning.keep-change-layers-distinct-and-synced
+    nearest_neighbor: product-first-spec.planning.sync-behavior-and-design-notes-or-restart-on-pivot
     expected_behavior: Enforce the authority order against leftover five-file templates, open a 15–35 line Focused Brief for behavior-changing work answering the five core questions before design or code, execute contract-preserving small fixes directly, and refuse to split coupled contract changes.
     forbidden_behavior: Quietly promote stale five-file OpenSpec templates into mandatory ceremony, accept a background-and-tasks proposal without verbatim outputs as passing the gate, or skip alignment on external behavior changes.
 
-  - id: product-first-spec.planning.keep-change-layers-distinct-and-synced
+  - id: product-first-spec.planning.sync-behavior-and-design-notes-or-restart-on-pivot
     positive_trigger: Halfway through building an OAuth scope endpoint, the engineer renames a response field and switches an HTTP error from 400 to 422 in internal technical notes while leaving the Behavior Brief showing the old field and status.
     paraphrase: A mid-flight revision pivots a change from a read-only audit viewer into an automatic background migrator, and the author must decide whether to mutate the old brief or start a fresh one.
     near_miss: External behavior and technical notes agree cleanly; the author is now tempted to copy the unshipped feature guide into the live public documentation portal ahead of release.
@@ -42,7 +42,7 @@ entries:
     expected_behavior: Specify realistic or historically observed failures with exact visible error, preserved authoritative user data and prior working state, and one concrete next step; refuse silent risky fallbacks and isolate auxiliary faults from primary workflows.
     forbidden_behavior: Leave half-written state on common errors, give vague advice like "check your setup," or let a failing auxiliary feature break the primary task.
 
-  - id: product-first-spec.product.state-defaults-consent-ownership-and-invariants
+  - id: product-first-spec.product.specify-defaults-consent-state-ownership-and-unchanged-contracts
     positive_trigger: A brief for a legacy repository garbage-collector promises "sensible defaults" without stating whether dry-run or prune runs by default, whether --confirm still prompts, which legacy flags stay frozen unchanged, or what evidence would reopen deferred pruning modes.
     paraphrase: A focused legacy refactor changes internal queue handling, and the author must declare frozen external APIs, persisted state ownership, migration impact, and deferred capabilities in plain product language.
     near_miss: Defaults, explicit consent, frozen legacy boundaries, and Deferred items are stated clearly; now the author needs concrete end-to-end text and JSON examples for the normal path and user variants.
@@ -102,6 +102,6 @@ entries:
     positive_trigger: While drafting a brief for a new `export --parquet` flag, an engineer edits the public help center immediately; after shipping a separate endpoint, only English docs are updated while localized guides stay stale and 15 completed brief files linger in the repo.
     paraphrase: After real-path verification passes in a repository that has no `specs/` tree, the author must sync existing user docs cleanly, avoid duplicating contracts into maintainer docs, and dispose of the temporary Behavior Brief without archive ceremony.
     near_miss: Live docs are untouched during planning; the immediate problem is that renaming a field in internal technical notes left the active Behavior Brief contradicting it.
-    nearest_neighbor: product-first-spec.planning.keep-change-layers-distinct-and-synced
+    nearest_neighbor: product-first-spec.planning.sync-behavior-and-design-notes-or-restart-on-pivot
     expected_behavior: Keep unshipped briefs out of live user docs, sync all maintained user-doc locales and any existing repo contract docs only after verified code ships (without force-creating a `specs/` tree), cross-link layers instead of copying, and delete temporary brief files on closure.
     forbidden_behavior: Pre-publish unshipped proposals into live docs, leave translated user guides outdated, force-create unneeded spec folders, or leave stale temporary briefs polluting repo search.

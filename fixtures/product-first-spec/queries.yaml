@@ -1,7 +1,7 @@
 fixture_set: product-first-spec-queries
 evaluation_only: true
 description: Uncontaminated retrieval hypotheses for the 13 product-first-spec 0.2.0 Practices across greenfield and legacy brownfield scenarios (CLIs, HTTP APIs, web apps, services, single-file briefs) without copying titles, applies_when, or Practice examples. Evaluation only, not runtime input or proof of downstream quality.
-target_pack: product-first-spec@0.2.0
+target_pack: product-first-spec@0.2.1
 top_k: 3
 min_top3: 0.85
 queries:
@@ -26,7 +26,7 @@ queries:
   - id: planning.explore-observed-behavior-before-proposing.n2
     kind: neighbor
     resembles: product-first-spec.planning.explore-observed-behavior-before-proposing
-    expect: product-first-spec.planning.keep-change-layers-distinct-and-synced
+    expect: product-first-spec.planning.sync-behavior-and-design-notes-or-restart-on-pivot
     text: "a change brief is already open, and midway through review we decided to pivot its entire purpose from read-only monitoring to an automated repair worker; should we mutate the existing brief or start fresh?"
 
   # planning.decide-spec-and-product-plan-gate
@@ -45,7 +45,7 @@ queries:
   - id: planning.decide-spec-and-product-plan-gate.n1
     kind: neighbor
     resembles: product-first-spec.planning.decide-spec-and-product-plan-gate
-    expect: product-first-spec.planning.keep-change-layers-distinct-and-synced
+    expect: product-first-spec.planning.sync-behavior-and-design-notes-or-restart-on-pivot
     text: "alignment is already underway for our OAuth scope feature, and during review we renamed a query parameter in the technical design section while the external behavior section still lists the old name"
   - id: planning.decide-spec-and-product-plan-gate.n2
     kind: neighbor
@@ -56,24 +56,24 @@ queries:
   # planning.keep-change-layers-distinct-and-synced
   - id: planning.keep-change-layers-distinct-and-synced.p1
     kind: positive
-    expect: product-first-spec.planning.keep-change-layers-distinct-and-synced
+    expect: product-first-spec.planning.sync-behavior-and-design-notes-or-restart-on-pivot
     text: "midway through building an OAuth endpoint we changed the conflict status from 400 to 422 in internal design notes, leaving the older payload examples in the external behavior section out of sync"
   - id: planning.keep-change-layers-distinct-and-synced.p2
     kind: positive
-    expect: product-first-spec.planning.keep-change-layers-distinct-and-synced
+    expect: product-first-spec.planning.sync-behavior-and-design-notes-or-restart-on-pivot
     text: "our feature brief started as a read-only quota dashboard, but review feedback pivoted it into an automatic billing throttler; should we keep patching the old brief or open a fresh change?"
   - id: planning.keep-change-layers-distinct-and-synced.p3
     kind: positive
-    expect: product-first-spec.planning.keep-change-layers-distinct-and-synced
+    expect: product-first-spec.planning.sync-behavior-and-design-notes-or-restart-on-pivot
     text: "we use one lean Markdown PR description instead of separate files, and I want to keep user-facing promises separate from internal architecture notes and keep both updated as edits happen"
   - id: planning.keep-change-layers-distinct-and-synced.n1
     kind: neighbor
-    resembles: product-first-spec.planning.keep-change-layers-distinct-and-synced
+    resembles: product-first-spec.planning.sync-behavior-and-design-notes-or-restart-on-pivot
     expect: product-first-spec.closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping
     text: "all sections inside our active change brief agree cleanly, and now the author wants to publish the proposed feature guide onto the public documentation portal before the code lands"
   - id: planning.keep-change-layers-distinct-and-synced.n2
     kind: neighbor
-    resembles: product-first-spec.planning.keep-change-layers-distinct-and-synced
+    resembles: product-first-spec.planning.sync-behavior-and-design-notes-or-restart-on-pivot
     expect: product-first-spec.execution.protect-agreed-behavior-during-implementation
     text: "the behavior brief and design notes are fully aligned, but while coding I hit a tricky legacy SQLite write-lock timing issue and am tempted to quietly drop that verification guarantee and mark the work finished"
 
@@ -98,7 +98,7 @@ queries:
   - id: product.trace-end-to-end-user-journeys-with-concrete-examples.n2
     kind: neighbor
     resembles: product-first-spec.product.trace-end-to-end-user-journeys-with-concrete-examples
-    expect: product-first-spec.product.state-defaults-consent-ownership-and-invariants
+    expect: product-first-spec.product.specify-defaults-consent-state-ownership-and-unchanged-contracts
     text: "the normal journey and sample payloads are already written; what is still missing is which setting overrides which by default, whether --confirm prompts again, and which legacy API routes stay frozen untouched"
 
   # product.define-realistic-failures-and-recovery
@@ -122,30 +122,30 @@ queries:
   - id: product.define-realistic-failures-and-recovery.n2
     kind: neighbor
     resembles: product-first-spec.product.define-realistic-failures-and-recovery
-    expect: product-first-spec.product.state-defaults-consent-ownership-and-invariants
+    expect: product-first-spec.product.specify-defaults-consent-state-ownership-and-unchanged-contracts
     text: "the error recovery table is settled; now we need to clarify whether repository garbage collection runs dry-run by default, whether --prune skips interactive prompts, and which layer owns exclusion rules"
 
   # product.state-defaults-consent-ownership-and-invariants
   - id: product.state-defaults-consent-ownership-and-invariants.p1
     kind: positive
-    expect: product-first-spec.product.state-defaults-consent-ownership-and-invariants
+    expect: product-first-spec.product.specify-defaults-consent-state-ownership-and-unchanged-contracts
     text: "the repository garbage-collector brief promises sensible defaults without saying whether dry-run or deletion runs automatically, whether passing --prune still asks interactively, or which config layer owns saved exclusion lists"
   - id: product.state-defaults-consent-ownership-and-invariants.p2
     kind: positive
-    expect: product-first-spec.product.state-defaults-consent-ownership-and-invariants
+    expect: product-first-spec.product.specify-defaults-consent-state-ownership-and-unchanged-contracts
     text: "we are changing a default session timeout for team accounts and need plain product wording for org-versus-account override order, migration impact on existing tenants, and which legacy auth endpoints stay frozen"
   - id: product.state-defaults-consent-ownership-and-invariants.p3
     kind: positive
-    expect: product-first-spec.product.state-defaults-consent-ownership-and-invariants
+    expect: product-first-spec.product.specify-defaults-consent-state-ownership-and-unchanged-contracts
     text: "for a legacy queue modification, how do I declare which public endpoints and quirk behaviors stay untouched while parking priority lanes and batch retries as deferred with concrete reopening criteria"
   - id: product.state-defaults-consent-ownership-and-invariants.n1
     kind: neighbor
-    resembles: product-first-spec.product.state-defaults-consent-ownership-and-invariants
+    resembles: product-first-spec.product.specify-defaults-consent-state-ownership-and-unchanged-contracts
     expect: product-first-spec.product.trace-end-to-end-user-journeys-with-concrete-examples
     text: "defaults, override order, and frozen legacy routes are settled, but readers still cannot picture what the dashboard copy or exact Before/After JSON payload looks like on first setup versus repeat use"
   - id: product.state-defaults-consent-ownership-and-invariants.n2
     kind: neighbor
-    resembles: product-first-spec.product.state-defaults-consent-ownership-and-invariants
+    resembles: product-first-spec.product.specify-defaults-consent-state-ownership-and-unchanged-contracts
     expect: product-first-spec.product.define-realistic-failures-and-recovery
     text: "default precedence is written down; now we need to specify what shoppers see when card authorization times out and guarantee no duplicate charge or partial order is saved"
 
@@ -266,7 +266,7 @@ queries:
   - id: execution.protect-agreed-behavior-during-implementation.n2
     kind: neighbor
     resembles: product-first-spec.execution.protect-agreed-behavior-during-implementation
-    expect: product-first-spec.planning.keep-change-layers-distinct-and-synced
+    expect: product-first-spec.planning.sync-behavior-and-design-notes-or-restart-on-pivot
     text: "we have not started coding yet; during design review we renamed a query parameter in technical notes and need to propagate that rename backward into the external behavior section"
 
   # closure.verify-on-the-real-supported-user-path
@@ -309,7 +309,7 @@ queries:
   - id: closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping.n1
     kind: neighbor
     resembles: product-first-spec.closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping
-    expect: product-first-spec.planning.keep-change-layers-distinct-and-synced
+    expect: product-first-spec.planning.sync-behavior-and-design-notes-or-restart-on-pivot
     text: "nothing is going onto the public help site yet; inside our active PR brief, changing a field name in technical notes left the external behavior section still showing the old field"
   - id: closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping.n2
     kind: neighbor

@@ -228,36 +228,36 @@ queries:
   # planning.keep-acceptance-path-completable
   - id: planning.keep-acceptance-path-completable.p1
     kind: positive
-    expect: agentic-coding.planning.keep-acceptance-path-completable
+    expect: agentic-coding.planning.ensure-combined-checks-keep-workflows-and-repair-completable
     text: "the new export command asks for confirmation on every run and the nightly script that calls it just hangs, because nobody can answer the prompt"
   - id: planning.keep-acceptance-path-completable.p2
     kind: positive
-    expect: agentic-coding.planning.keep-acceptance-path-completable
+    expect: agentic-coding.planning.ensure-combined-checks-keep-workflows-and-repair-completable
     text: "I am about to ship an import feature where one invalid row rejects the whole batch, and I have not traced the happy path through all the new checks"
   - id: planning.keep-acceptance-path-completable.p3
     kind: positive
-    expect: agentic-coding.planning.keep-acceptance-path-completable
+    expect: agentic-coding.planning.ensure-combined-checks-keep-workflows-and-repair-completable
     text: "every write on this route now passes three validators and a permission gate, and the demo account can no longer finish the flow the ticket asked for"
   - id: planning.keep-acceptance-path-completable.n1
     kind: neighbor
-    resembles: agentic-coding.planning.keep-acceptance-path-completable
+    resembles: agentic-coding.planning.ensure-combined-checks-keep-workflows-and-repair-completable
     expect: agentic-coding.implementation.validate-at-the-owning-boundary
     text: "the same payload rule is checked at the controller, the service, and the repository, and I need to decide where it actually belongs"
   - id: planning.keep-acceptance-path-completable.n2
     kind: neighbor
-    resembles: agentic-coding.planning.keep-acceptance-path-completable
+    resembles: agentic-coding.planning.ensure-combined-checks-keep-workflows-and-repair-completable
     expect: agentic-coding.implementation.validate-at-the-owning-boundary
     text: "the data was already validated where it entered; downstream modules want their own copy of the same check just because they are separate layers"
 
   # Secondary ownership neighbors above remain; these isolate why a new gate should exist.
   - id: planning.keep-acceptance-path-completable.n5
     kind: neighbor
-    resembles: agentic-coding.planning.keep-acceptance-path-completable
+    resembles: agentic-coding.planning.ensure-combined-checks-keep-workflows-and-repair-completable
     expect: agentic-coding.implementation.justify-added-checks
     text: "the supported launch and repair routes all finish today; while planning a startup audit I have not yet established a failure that reading every installed file would catch"
   - id: planning.keep-acceptance-path-completable.n6
     kind: neighbor
-    resembles: agentic-coding.planning.keep-acceptance-path-completable
+    resembles: agentic-coding.planning.ensure-combined-checks-keep-workflows-and-repair-completable
     expect: agentic-coding.implementation.justify-added-checks
     text: "nothing is blocked and there are no overlapping guards; during implementation I want a new confirmation before a local preview, although I cannot say what mistake it would prevent"
 
@@ -924,24 +924,24 @@ queries:
     text: "the launch verifier and its behavior are agreed and will stay; to demonstrate it rejects a damaged model, should I use a tiny corrupted artifact, an end-to-end launch, or both"
   - id: planning.keep-acceptance-path-completable.p4
     kind: positive
-    expect: agentic-coding.planning.keep-acceptance-path-completable
+    expect: agentic-coding.planning.ensure-combined-checks-keep-workflows-and-repair-completable
     text: "before adding a full model-directory walk to every launch, can we trace a fresh install with no model yet and a user importing one, rather than making both fail before setup opens"
   - id: planning.keep-acceptance-path-completable.p5
     kind: positive
-    expect: agentic-coding.planning.keep-acceptance-path-completable
+    expect: agentic-coding.planning.ensure-combined-checks-keep-workflows-and-repair-completable
     text: "the proposed repair command first asks the broken backend for a healthy response, but repair is how users are supposed to replace its missing model; what has to change before we implement that prerequisite"
   - id: planning.keep-acceptance-path-completable.p6
     kind: positive
-    expect: agentic-coding.planning.keep-acceptance-path-completable
+    expect: agentic-coding.planning.ensure-combined-checks-keep-workflows-and-repair-completable
     text: "after an upgrade we must stop our identified old worker, yet the suggested shared preflight refuses to send stop unless its business API speaks the new version; I still need process ownership and permission checks"
   - id: planning.keep-acceptance-path-completable.n3
     kind: neighbor
-    resembles: agentic-coding.planning.keep-acceptance-path-completable
+    resembles: agentic-coding.planning.ensure-combined-checks-keep-workflows-and-repair-completable
     expect: agentic-coding.implementation.make-recovery-behavior-explicit
     text: "repair can already run while the backend is down and its prerequisites are settled; how long should reconnect wait and which failures may use a saved snapshot"
   - id: planning.keep-acceptance-path-completable.n4
     kind: neighbor
-    resembles: agentic-coding.planning.keep-acceptance-path-completable
+    resembles: agentic-coding.planning.ensure-combined-checks-keep-workflows-and-repair-completable
     expect: agentic-coding.planning.plan-sufficient-evidence
     text: "first launch, model import, and offline repair all have agreed working routes; which observations should the test plan collect to prove each result without repeating equivalent runs"
 
@@ -967,7 +967,7 @@ queries:
   - id: implementation.justify-added-checks.n2
     kind: neighbor
     resembles: agentic-coding.implementation.justify-added-checks
-    expect: agentic-coding.planning.keep-acceptance-path-completable
+    expect: agentic-coding.planning.ensure-combined-checks-keep-workflows-and-repair-completable
     text: "identity, model admission, and inference readiness checks are all required and already assigned; I only need to walk setup, ordinary use, and repair through their combined prerequisites so a missing model cannot lock users out of fixing it"
 
   # context.recommend-session-handoff

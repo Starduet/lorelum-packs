@@ -93,8 +93,8 @@ Keep three decisions distinct:
   (`agentic-coding.implementation.validate-at-the-owning-boundary`) decides ownership, when an
   established fact can become stale, and whether an internal handoff introduces a new failure.
 - **Can the combined path still complete?**
-  [Keep the Acceptance Path Completable](./practices/planning/keep-acceptance-path-completable.md)
-  (`agentic-coding.planning.keep-acceptance-path-completable`) walks normal use, startup,
+  [Keep the Acceptance Path Completable](./practices/planning/ensure-combined-checks-keep-workflows-and-repair-completable.md)
+  (`agentic-coding.planning.ensure-combined-checks-keep-workflows-and-repair-completable`) walks normal use, startup,
   maintenance, and recovery with the checks combined. Choose the blocking level and preserve a
   reachable repair/stop path; do not require the healthy state that recovery exists to restore.
 
@@ -126,7 +126,7 @@ that its host is configured to require at this decision point:
 > For ownership, stale facts, or internal handoffs, also read
 > `agentic-coding.implementation.validate-at-the-owning-boundary`.
 > If checks could block normal use, startup, maintenance, repair, or stop, also read
-> `agentic-coding.planning.keep-acceptance-path-completable` before choosing the prerequisites.
+> `agentic-coding.planning.ensure-combined-checks-keep-workflows-and-repair-completable` before choosing the prerequisites.
 > Reuse the applicable current body if it is already available in this session. Otherwise, use
 > `lore get` with the known full ID; a query or summary hit alone is not the body.
 > An empty search is not evidence that no rule applies: get the known ID directly, or consult the
@@ -173,11 +173,12 @@ This Pack is not a workflow engine, task manager, test framework, compactor, aut
 
 ## Release history
 
-- `0.9.2` (unreleased candidate): renames four high-obscurity Practice IDs after cross-model ID-only (`L0`) and retrieval regression gating (issue #70), preserving all 39 Practices and their decision guidance:
+- `0.9.2` (unreleased candidate): renames five high-obscurity Practice IDs after cross-model ID-only (`L0`) and retrieval regression gating (issue #70, Batches 1–2), preserving all 39 Practices and their decision guidance:
   - `agentic-coding.correction.restore-authoritative-baseline` → `agentic-coding.correction.reset-obsolete-work-after-user-correction`
   - `agentic-coding.planning.map-plan-to-user-capability` → `agentic-coding.planning.connect-plan-tasks-to-complete-user-flow`
   - `agentic-coding.planning.derive-committed-set-from-concerns` → `agentic-coding.planning.derive-plans-checklists-and-criteria-from-decisions`
   - `agentic-coding.implementation.preserve-responsibility-boundaries` → `agentic-coding.implementation.place-shared-cross-boundary-rules-in-owning-component`
+  - `agentic-coding.planning.keep-acceptance-path-completable` → `agentic-coding.planning.ensure-combined-checks-keep-workflows-and-repair-completable`
 - `0.9.1` moves the engineering explanation Practice and its worked examples to `plain-language@0.1.0`.
 - `0.9.0` adds [Keep Detours from Taking Over Delivery](./practices/implementation/keep-detours-from-taking-over-delivery.md) and revises `planning.organize-work-around-the-solution` with engineering tradeoffs and diagnostic cleanup guidance.
 - `0.8.0` adds two engineering communication Practices and revises existing guidance for readability. The earlier `0.7.0` artifact remains unchanged.

@@ -4,12 +4,13 @@
 
 ### 0.9.2 变更（ID 可读性精修）
 
-按 #70 跨模型纯 ID（`L0`）与检索回归门禁，对 4 条高晦涩 Practice ID 完成更名（不改变 39 条条目数量与决策内容）：
+按 #70 跨模型纯 ID（`L0`）与检索回归门禁（Batch 1–2），对 5 条高晦涩 Practice ID 完成更名（不改变 39 条条目数量与决策内容）：
 
 - `agentic-coding.correction.restore-authoritative-baseline` → `agentic-coding.correction.reset-obsolete-work-after-user-correction`
 - `agentic-coding.planning.map-plan-to-user-capability` → `agentic-coding.planning.connect-plan-tasks-to-complete-user-flow`
 - `agentic-coding.planning.derive-committed-set-from-concerns` → `agentic-coding.planning.derive-plans-checklists-and-criteria-from-decisions`
 - `agentic-coding.implementation.preserve-responsibility-boundaries` → `agentic-coding.implementation.place-shared-cross-boundary-rules-in-owning-component`
+- `agentic-coding.planning.keep-acceptance-path-completable` → `agentic-coding.planning.ensure-combined-checks-keep-workflows-and-repair-completable`
 
 ## Pack 简介
 
@@ -62,8 +63,8 @@
   （`agentic-coding.implementation.validate-at-the-owning-boundary`）判断检查归属、
   既有事实何时会失效，以及内部交接是否引入新的失败。
 - **组合后的路径还能完成吗？**
-  [保持验收路径可完成](practices/planning/keep-acceptance-path-completable.md)
-  （`agentic-coding.planning.keep-acceptance-path-completable`）把检查组合起来，
+  [保持验收路径可完成](practices/planning/ensure-combined-checks-keep-workflows-and-repair-completable.md)
+  （`agentic-coding.planning.ensure-combined-checks-keep-workflows-and-repair-completable`）把检查组合起来，
   走过正常使用、启动、维护和恢复路径，选择阻断级别，保留可达的修复/停止路径；
   不能要求先处于恢复本来要重建的健康状态。
 
@@ -91,7 +92,7 @@ Pack description 与 `applies_when` 能帮助发现后的选择，不能让 Agen
 > 涉及检查归属、事实失效或内部交接时，再读取
 > `agentic-coding.implementation.validate-at-the-owning-boundary`。
 > 如果检查可能阻断正常使用、启动、维护、修复或停止，再读取
-> `agentic-coding.planning.keep-acceptance-path-completable`，然后才选择前置条件。
+> `agentic-coding.planning.ensure-combined-checks-keep-workflows-and-repair-completable`，然后才选择前置条件。
 > 当前会话已有适用的当前正文时可以复用；否则用已知完整 ID 执行 `lore get`。
 > query 或 summary 命中不等于拿到正文。检索为空不代表没有规则：直接 get 已知 ID，
 > 或查可用 catalog 确认 ID。同一决策和正文仍适用时，不必每写一个 helper 或每次调用工具都重查。
@@ -132,7 +133,7 @@ keyword 改善及旧查询退化、语义准备失败、正文成功提供，但
 
 - [开工前定下范围和停止条件](practices/planning/decide-scope-and-stop-conditions.md)
 - [从关切推导承诺集，不从条目堆叠](practices/planning/derive-plans-checklists-and-criteria-from-decisions.md)
-- [保持验收路径可完成](practices/planning/keep-acceptance-path-completable.md)
+- [保持验收路径可完成](practices/planning/ensure-combined-checks-keep-workflows-and-repair-completable.md)
 - [按用户完成的整条能力来检查计划](practices/planning/connect-plan-tasks-to-complete-user-flow.md)
 - [为每项验收要求安排够用的最小证明](practices/planning/plan-sufficient-evidence.md)
 - [按失败代价决定投入多少工程工作](practices/planning/scale-work-to-risk-and-cost.md)

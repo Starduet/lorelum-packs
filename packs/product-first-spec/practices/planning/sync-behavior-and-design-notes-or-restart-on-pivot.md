@@ -5,7 +5,7 @@ anti_patterns:
     name: Blurred behavior vs. design concerns, one-way drift, or mutated intent
     severity: warn
 applies_when: an active change includes both external behavior commitments and optional technical design notes (as sections of one Behavior Brief or separate files) and the author must divide ownership, synchronize edits bidirectionally after a mid-work decision changes, or decide whether to revise versus start fresh
-id: product-first-spec.planning.keep-change-layers-distinct-and-synced
+id: product-first-spec.planning.sync-behavior-and-design-notes-or-restart-on-pivot
 severity: warn
 stage: planning
 tech_stack:

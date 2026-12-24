@@ -1,6 +1,6 @@
 # Product-First Spec
 
-`product-first-spec@0.2.0` is a zero-ceremony, tool-free, legacy-ready Knowledge Pack for engineers and AI Agents who define, implement, and verify software changes starting from externally observable user behavior. Instead of imitating heavy spec-CLI frameworks (`proposal.md` / `specs/` / `design.md` / `tasks.md` five-file scaffolds and delta-merge rituals), it anchors changes in one lightweight **Behavior Brief** grounded in observed runtime reality.
+`product-first-spec@0.2.1` (unreleased candidate; latest Registry release `0.2.0`) is a zero-ceremony, tool-free, legacy-ready Knowledge Pack for engineers and AI Agents who define, implement, and verify software changes starting from externally observable user behavior. Instead of imitating heavy spec-CLI frameworks (`proposal.md` / `specs/` / `design.md` / `tasks.md` five-file scaffolds and delta-merge rituals), it anchors changes in one lightweight **Behavior Brief** grounded in observed runtime reality.
 
 Canonical English · [简体中文 companion](./i18n/zh-CN/README.md)
 
@@ -64,5 +64,8 @@ This Pack does not require any spec CLI, `openspec/` directory, `specs/` living-
 - `0.1.0` (`product-first-spec-v0.1.0`): initial official Registry release (14 Practices).
 - `0.1.1` (`product-first-spec-v0.1.1`): trimmed Practice bodies and added per-phase retrieval budgets while preserving all 14 IDs.
 - `0.2.0` (immutable release ref `product-first-spec-v0.2.0`): breaks cleanly from OpenSpec file/DSL ceremony for stronger legacy-repo compliance—retires `closure.merge-deltas-into-living-specs-and-retire-change-plans` (14 → 13 Practices), renames `planning.explore-current-specs-before-proposing` to `planning.explore-observed-behavior-before-proposing`, embeds an explicit authority hierarchy and anti-ceremony gate, adopts `Observed`/`Required`/`Proposed`/`Deferred` framing, adds a brownfield single-chain trace and realest-reachable verification ladder, replaces the two legacy templates with one lean `assets/behavior-brief-starter.md`, and aligns `lore get` guidance with standalone reads.
+- `0.2.1` (unreleased candidate): renames two Practice IDs after cross-model ID-only (`L0`) and retrieval regression gating (issue #70), preserving all 13 Practices and their decision guidance:
+  - `product-first-spec.planning.keep-change-layers-distinct-and-synced` → `product-first-spec.planning.sync-behavior-and-design-notes-or-restart-on-pivot`
+  - `product-first-spec.product.state-defaults-consent-ownership-and-invariants` → `product-first-spec.product.specify-defaults-consent-state-ownership-and-unchanged-contracts`
 
 See [SOURCES.md](./SOURCES.md) for provenance and distillation boundaries.

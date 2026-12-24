@@ -49,8 +49,8 @@ locales:
         source_digest: sha256:c05e933da07a5cb9d7a55017a3a2cf3b621f7420c0b200aec84dfd6b43a7bd72
       - path: practices/planning/derive-plans-checklists-and-criteria-from-decisions.md
         source_digest: sha256:99dbc849371615892045466c6dc67191365b6113a72795baf19a30db90397a60
-      - path: practices/planning/keep-acceptance-path-completable.md
-        source_digest: sha256:726858a54aabee2e2bfc27108d4c6693d66e86c32a9e3c89ee6350eace2ce678
+      - path: practices/planning/ensure-combined-checks-keep-workflows-and-repair-completable.md
+        source_digest: sha256:3c99ae0fc33a03846b4a732d2f90dbc551396a12f4c70323f8971cf9f798c834
       - path: practices/planning/organize-work-around-the-solution.md
         source_digest: sha256:47beb3fe0b5ea00391f7ab3af66f6ab0f35b00551bb94b5a546845868419d745
       - path: practices/planning/plan-sufficient-evidence.md

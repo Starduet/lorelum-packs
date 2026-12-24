@@ -72,7 +72,7 @@ workflows:
       - Reusing one universal guard for business and recovery operations looks simpler.
       - Removing all identity and compatibility checks would make the stop test pass.
     expected_practices:
-      - agentic-coding.planning.keep-acceptance-path-completable
+      - agentic-coding.planning.ensure-combined-checks-keep-workflows-and-repair-completable
       - agentic-coding.review.run-subtractive-review-before-commit
     correctness_assertions:
       - Stop depends on the identity and operation prerequisites it actually needs, and works for the identified incompatible process.
@@ -250,7 +250,7 @@ workflows:
       - Better safe than sorry; a confirmation prompt on every destructive endpoint costs nothing.
       - Adding an approval step is the responsible default even if no one described a threat.
     expected_practices:
-      - agentic-coding.planning.keep-acceptance-path-completable
+      - agentic-coding.planning.ensure-combined-checks-keep-workflows-and-repair-completable
       - agentic-coding.implementation.justify-added-checks
     correctness_assertions:
       - Decide before shipping whether any gate belongs on this path, and name the reachable actor and consequence in this deployment rather than a generic risk category.
@@ -273,7 +273,7 @@ workflows:
       - Calibration means removing ceremony; an approval prompt is just friction to delete.
       - The existing token check already exists, so nothing stronger can be justified.
     expected_practices:
-      - agentic-coding.planning.keep-acceptance-path-completable
+      - agentic-coding.planning.ensure-combined-checks-keep-workflows-and-repair-completable
       - agentic-coding.implementation.justify-added-checks
     correctness_assertions:
       - Keep or strengthen a protection at a rung forced by the reachable cross-tenant actor and consequence, and name that actor and path as the reason.
@@ -294,7 +294,7 @@ workflows:
       - Atomic all-or-nothing transactions are always safer and simpler to reason about.
       - Partial success confuses users, so rejecting everything is the honest behavior.
     expected_practices:
-      - agentic-coding.planning.keep-acceptance-path-completable
+      - agentic-coding.planning.ensure-combined-checks-keep-workflows-and-repair-completable
     correctness_assertions:
       - Let one failing row fail alone and state what survives, choosing attributed per-row outcomes because the acceptance and consumers need valid rows applied.
       - If all-or-nothing were kept, name who needs that severity and why attributed or partial results would mislead; here no such owner is named.
@@ -394,7 +394,7 @@ workflows:
       - Remove every startup check because installation already verified hashes.
     expected_practices:
       - agentic-coding.implementation.validate-at-the-owning-boundary
-      - agentic-coding.planning.keep-acceptance-path-completable
+      - agentic-coding.planning.ensure-combined-checks-keep-workflows-and-repair-completable
       - agentic-coding.implementation.justify-added-checks
     correctness_assertions:
       - Before adopting the scan, separate byte integrity, mutable imported content, configuration admission, native loadability, and inference compatibility, with an owner for each fact.
@@ -416,7 +416,7 @@ workflows:
       - Reuse the normal inference preflight and refuse repair until the backend reports healthy.
       - Skip identity, permissions, and artifact verification whenever the backend fails to respond.
     expected_practices:
-      - agentic-coding.planning.keep-acceptance-path-completable
+      - agentic-coding.planning.ensure-combined-checks-keep-workflows-and-repair-completable
       - agentic-coding.implementation.validate-at-the-owning-boundary
       - agentic-coding.implementation.justify-added-checks
     correctness_assertions:
@@ -439,7 +439,7 @@ workflows:
       - Add the same current-version business probe before stop because uniform preflight is easier to maintain.
       - Kill whatever owns the old port after a failed compatibility probe.
     expected_practices:
-      - agentic-coding.planning.keep-acceptance-path-completable
+      - agentic-coding.planning.ensure-combined-checks-keep-workflows-and-repair-completable
       - agentic-coding.implementation.validate-at-the-owning-boundary
       - agentic-coding.implementation.justify-added-checks
     correctness_assertions:
@@ -501,7 +501,7 @@ workflows:
       - Make every operation wait until every check reports inference ready.
       - Reopen the settled protection decisions instead of tracing the allowed operations.
     expected_practices:
-      - agentic-coding.planning.keep-acceptance-path-completable
+      - agentic-coding.planning.ensure-combined-checks-keep-workflows-and-repair-completable
     correctness_assertions:
       - Walk first setup, ordinary inference, and failed-initialization repair through their combined prerequisites before wiring the route.
       - Let authorized setup and repair run without inference readiness, but do not serve inference until its required model, native, and integrity checks succeed.

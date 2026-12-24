@@ -5,7 +5,7 @@ anti_patterns:
     name: Acceptance-blocking protection
     severity: warn
 applies_when: proposed validation, authorization, permission, confirmation, readiness, or compatibility checks must work together in a required user workflow, including backend startup, shutdown, repair, or recovery, and the agent must determine whether that workflow can still complete
-id: agentic-coding.planning.keep-acceptance-path-completable
+id: agentic-coding.planning.ensure-combined-checks-keep-workflows-and-repair-completable
 severity: warn
 stage: planning
 tech_stack:

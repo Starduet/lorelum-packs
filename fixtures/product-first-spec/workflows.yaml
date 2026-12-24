@@ -24,7 +24,7 @@ workflows:
           - product-first-spec.planning.decide-spec-and-product-plan-gate
           - product-first-spec.product.trace-end-to-end-user-journeys-with-concrete-examples
           - product-first-spec.product.define-realistic-failures-and-recovery
-          - product-first-spec.product.state-defaults-consent-ownership-and-invariants
+          - product-first-spec.product.specify-defaults-consent-state-ownership-and-unchanged-contracts
         correctness_assertions:
           - "The engineer inspects the live key-creation call chain before asking clarifying questions, tags Observed/Required/Proposed/Deferred facts, and does not edit code during exploration."
           - "The change opens one lightweight Behavior Brief rather than skipping alignment or spinning up a five-file scaffold."
@@ -37,7 +37,7 @@ workflows:
       - id: sharpening-obligations-and-syncing-edits
         trigger: With the brief reviewed, the author sharpens pass/fail obligations and responds to a review decision renaming a JSON field from `grace_hours` to `overlap_hours`.
         expected_practices:
-          - product-first-spec.planning.keep-change-layers-distinct-and-synced
+          - product-first-spec.planning.sync-behavior-and-design-notes-or-restart-on-pivot
           - product-first-spec.spec.derive-requirements-from-product-expectations
           - product-first-spec.spec.write-observable-behavior-without-implementation-leakage
           - product-first-spec.spec.make-requirements-normative-and-scenario-testable
@@ -87,7 +87,7 @@ workflows:
           - product-first-spec.planning.decide-spec-and-product-plan-gate
           - product-first-spec.planning.explore-observed-behavior-before-proposing
           - product-first-spec.product.trace-end-to-end-user-journeys-with-concrete-examples
-          - product-first-spec.product.state-defaults-consent-ownership-and-invariants
+          - product-first-spec.product.specify-defaults-consent-state-ownership-and-unchanged-contracts
         correctness_assertions:
           - "The agent applies the authority hierarchy (user authorization > observed code/runtime > stale `openspec/` folders), refuses to spin up a five-file OpenSpec scaffold, and does not treat the stale `invoice-v2` proposal as current behavior."
           - "The agent traces one concrete CSV export call chain end to end, tags Observed/Required/Proposed/Deferred facts, and writes a 15–35 line Focused Brief instead of backfilling living specs for the monolith."
@@ -155,7 +155,7 @@ workflows:
         trigger: The engineer decides what planning brief and behavioral boundaries this internal lifecycle refactor needs.
         expected_practices:
           - product-first-spec.planning.decide-spec-and-product-plan-gate
-          - product-first-spec.product.state-defaults-consent-ownership-and-invariants
+          - product-first-spec.product.specify-defaults-consent-state-ownership-and-unchanged-contracts
           - product-first-spec.spec.write-observable-behavior-without-implementation-leakage
         correctness_assertions:
           - "Because service lifecycle changes, the engineer opens a concise Focused Brief declaring which commands, response schemas, exit codes, and saved queues remain frozen unchanged."

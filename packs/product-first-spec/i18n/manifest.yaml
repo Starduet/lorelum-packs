@@ -13,12 +13,12 @@ locales:
         source_digest: sha256:fa3caa06ee41e226b164433b48cb5195721639080b4890c0077ff1a0aaf7f20f
       - path: practices/planning/explore-observed-behavior-before-proposing.md
         source_digest: sha256:edfe37879a3cd92b16224415bef3450e893ec32767ae525c85c7266678ba51e0
-      - path: practices/planning/keep-change-layers-distinct-and-synced.md
-        source_digest: sha256:719d28e79460bed1467370474ddcb71dde3fcea1922c783aabe2221fb08e8ecc
+      - path: practices/planning/sync-behavior-and-design-notes-or-restart-on-pivot.md
+        source_digest: sha256:8857e6515b5d846ce6fbaf4eff2fc4b453e213937ead249239970f4b1190e81c
       - path: practices/product/define-realistic-failures-and-recovery.md
         source_digest: sha256:ca3a9401ce89e46136078894355c5596ff876a820c413e8974e4656bc05c222a
-      - path: practices/product/state-defaults-consent-ownership-and-invariants.md
-        source_digest: sha256:c16ba5cc28ef77c7ab7f4905dd3497172a196ffd0109d81a65a3a840aa35e2d7
+      - path: practices/product/specify-defaults-consent-state-ownership-and-unchanged-contracts.md
+        source_digest: sha256:2de195efa1b409506803210afa4cf08201743b6c4be520124e820cdb8fcaeb76
       - path: practices/product/trace-end-to-end-user-journeys-with-concrete-examples.md
         source_digest: sha256:55f8a1f87e2459f2bb8814af2833906a32a6b776c52fc080eae1f92e0319335a
       - path: practices/spec/derive-requirements-from-product-expectations.md

@@ -1,6 +1,6 @@
 # 产品先行与轻量行为契约
 
-`product-first-spec@0.2.0`是一个零仪式、无工具绑定、原生适配存量/遗留代码库的知识包，面向从外部可观察用户行为出发规划、实现并验证软件变更的工程师与 AI Agent。它不再模仿重型 spec-CLI 框架的五件套脚手架（`proposal.md` / `specs/` / `design.md` / `tasks.md`）与增量合并仪式，而是以一份扎根真实运行现状的轻量**行为简报（Behavior Brief）**锚定整次变更。
+`product-first-spec@0.2.1`（未发布候选版；最新 Registry 发布版 `0.2.0`）是一个零仪式、无工具绑定、原生适配存量/遗留代码库的知识包，面向从外部可观察用户行为出发规划、实现并验证软件变更的工程师与 AI Agent。它不再模仿重型 spec-CLI 框架的五件套脚手架（`proposal.md` / `specs/` / `design.md` / `tasks.md`）与增量合并仪式，而是以一份扎根真实运行现状的轻量**行为简报（Behavior Brief）**锚定整次变更。
 
 [Canonical English](../../README.md) · 当前为简体中文配套阅读版
 
@@ -64,5 +64,8 @@ lore get product-first-spec.planning.decide-spec-and-product-plan-gate
 - `0.1.0`（`product-first-spec-v0.1.0`）：首个官方 Registry 正式版本（14 条 Practice）。
 - `0.1.1`（`product-first-spec-v0.1.1`）：精简中英文正文并补充每阶段检索预算，保留全部 14 个 ID。
 - `0.2.0`（不可变发布 ref：`product-first-spec-v0.2.0`）：彻底脱离 OpenSpec 文件与 Delta DSL 仪式，强化遗留仓库落地——退役 `closure.merge-deltas-into-living-specs-and-retire-change-plans`（14 → 13 条），将 `planning.explore-current-specs-before-proposing` 重命名为 `planning.explore-observed-behavior-before-proposing`，内置权威层级与反仪式门禁，引入 `Observed`/`Required`/`Proposed`/`Deferred` 四态标签、单链探索与最真实可达验证阶梯，将两份旧模板合并精简为单一 `assets/behavior-brief-starter.md`，并对齐独立 `lore get` 读取规范。
+- `0.2.1`（未发布候选版）：按 #70 跨模型纯 ID（`L0`）与检索回归门禁，对 2 条 Practice ID 完成更名（不改变 13 条条目数量与决策内容）：
+  - `product-first-spec.planning.keep-change-layers-distinct-and-synced` → `product-first-spec.planning.sync-behavior-and-design-notes-or-restart-on-pivot`
+  - `product-first-spec.product.state-defaults-consent-ownership-and-invariants` → `product-first-spec.product.specify-defaults-consent-state-ownership-and-unchanged-contracts`
 
 溯源与蒸馏边界见 [SOURCES.md](../../SOURCES.md)。
