@@ -1,6 +1,6 @@
 name: product-first-spec
-version: 0.1.1
-description: "Before designing or coding a behavior-changing feature, run `lore get product-first-spec.planning.decide-spec-and-product-plan-gate` (or `lore get product-first-spec.planning.explore-current-specs-before-proposing` when exploring) for gate triage and retrieval budget, and browse all 14 Practices with `lore pack list product-first-spec`. Tool-free Markdown + Git Practices: define concrete product expectations first and derive living behavioral specs from them—bounded scope, no implementation leakage, no sandbox workarounds, no silent narrowing during coding, and no premature doc publishing."
+version: 0.2.0
+description: "Before proposing, designing, or coding a behavior-changing task—including in legacy repos or repos with existing `openspec/` or heavy RFC templates—run `lore get product-first-spec.planning.decide-spec-and-product-plan-gate` (or `lore get product-first-spec.planning.explore-observed-behavior-before-proposing` when exploring). Zero-ceremony single-brief Practices (no five-file scaffolds or delta-merge rituals): trace one real call chain, tag Observed/Required/Proposed/Deferred, and lock verbatim outputs, frozen legacy boundaries, and failure recovery before design or code."
 author:
   name: Lorelum
 license: CC-BY-4.0

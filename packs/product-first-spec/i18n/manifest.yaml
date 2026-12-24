@@ -4,30 +4,28 @@ locales:
   zh-CN:
     entries:
       - path: practices/closure/keep-proposal-docs-separate-and-sync-user-docs-after-shipping.md
-        source_digest: sha256:eb78c303d1b034bc74e4bbda10c6e19933fec2081885c51029e0ec4f3f0978d9
-      - path: practices/closure/merge-deltas-into-living-specs-and-retire-change-plans.md
-        source_digest: sha256:f7fa54d5d473d0135e9b3d07b0eac28dbae05fcf7252f470741f23b0ab2870c9
+        source_digest: sha256:2f50360f0da027a26a28a17f028333707c6b3180ab88c72d0c10a30c466beadf
       - path: practices/closure/verify-on-the-real-supported-user-path.md
-        source_digest: sha256:037a18ba4b4ca1df02c9bc1e0ab78203153326221d8133fc886aca9dc710ad41
+        source_digest: sha256:6b96b38a999b26ffff9febfd66608bc0a5a394eefb10cf4490ba32b035fd2601
       - path: practices/execution/protect-agreed-behavior-during-implementation.md
-        source_digest: sha256:2f1a63bb410b13137cefe00c44513fd2c98bea8c7737f993f74c9a1beae6eac4
+        source_digest: sha256:f9110596f90117d4ac50e68a7f4f6ba05d4f21adaa370648b249bf1d2ed68574
       - path: practices/planning/decide-spec-and-product-plan-gate.md
-        source_digest: sha256:dd868c636b1c74030db9d007cd631ab8818e0cb4d32f6b5012d4bc6b963a0ca6
-      - path: practices/planning/explore-current-specs-before-proposing.md
-        source_digest: sha256:b66db7433193ac2bdc22e44f9fa663f17143a3bda614fd0d4d7cbaa7c4c1b026
+        source_digest: sha256:fa3caa06ee41e226b164433b48cb5195721639080b4890c0077ff1a0aaf7f20f
+      - path: practices/planning/explore-observed-behavior-before-proposing.md
+        source_digest: sha256:edfe37879a3cd92b16224415bef3450e893ec32767ae525c85c7266678ba51e0
       - path: practices/planning/keep-change-layers-distinct-and-synced.md
-        source_digest: sha256:9007f807f013918ab5fdcca5d8fa5b94ea7a911617a5a2f6494a43ac303d5658
+        source_digest: sha256:719d28e79460bed1467370474ddcb71dde3fcea1922c783aabe2221fb08e8ecc
       - path: practices/product/define-realistic-failures-and-recovery.md
-        source_digest: sha256:a563203765ff8b7a100b0067ebf20ce40b4018329364c5b898f33b54cc407020
+        source_digest: sha256:ca3a9401ce89e46136078894355c5596ff876a820c413e8974e4656bc05c222a
       - path: practices/product/state-defaults-consent-ownership-and-invariants.md
-        source_digest: sha256:2a1118e1cd342e6a0b6bb00343faffc560588c083b5c3cc20991a354e017d301
+        source_digest: sha256:c16ba5cc28ef77c7ab7f4905dd3497172a196ffd0109d81a65a3a840aa35e2d7
       - path: practices/product/trace-end-to-end-user-journeys-with-concrete-examples.md
-        source_digest: sha256:23631053dcb2d091873933e7a37d9af6739d98d120cd3d51ca483203c6bb226b
+        source_digest: sha256:55f8a1f87e2459f2bb8814af2833906a32a6b776c52fc080eae1f92e0319335a
       - path: practices/spec/derive-requirements-from-product-expectations.md
-        source_digest: sha256:705d00a1611cd25d969e55be1a71f18670aca7b783138bf87b377286962609bc
+        source_digest: sha256:5929f7e2d5555a54c4e19ec085dba924d02b00680cb566eb36f7b50659bd8fed
       - path: practices/spec/make-requirements-normative-and-scenario-testable.md
-        source_digest: sha256:387a458472381675c665c09be0b58f6c9b3c2c874f99347682d2e372cb9bb642
+        source_digest: sha256:d9dc6099d1304b556fae81305a6e681fb41cedb260406dd29bb8135b8022b5ee
       - path: practices/spec/restrain-speculative-defenses-and-sandbox-workarounds.md
-        source_digest: sha256:92b923476e0776505dfe707d10f9145170713040b8d613e9de9a883de08bfc50
+        source_digest: sha256:4dba6df2c2e4d89cdde9e11b2d8575618e1b32654773178fea674663b0e798d4
       - path: practices/spec/write-observable-behavior-without-implementation-leakage.md
-        source_digest: sha256:6ea93e4c6791a6d499135ed60620f4ddc0c557b9fa12a4e1a20d41cdd8ba0282
+        source_digest: sha256:34cde79500b761239a4f369a05f56f033a0032d316f2302cebf65232af967bfb
