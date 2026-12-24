@@ -1,6 +1,6 @@
 ---
 anti_patterns:
-  - description: Entering tangled legacy code or a high-risk refactor without choosing a posture—either stuffing new branches directly into rot or launching an unauthorized rewrite while bypassing simple local edits with unnecessary ceremony.
+  - description: Entering tangled legacy code or a high-risk refactor without choosing a posture—either stuffing new branches directly into rot or launching an unauthorized rewrite while burdening simple local edits with unnecessary ceremony.
     id: anti-slop.triage.unbounded-rewrite-or-blind-patch
     name: Unbounded rewrite or blind patching
     severity: warn
@@ -25,9 +25,10 @@ small local edits.
     paths strictly within the active area.
   - **Tangled legacy -> isolate via seam:** Open a narrow seam at the dirty edge for new behavior
     and leave surrounding untouched rot alone.
-  - **Live incident -> minimal containment:** When root-cause repair exceeds the recovery budget,
-    stabilize the affected path while keeping alerting and visibility intact, and record a tracked
-    root-cause follow-up plus an observable Exit Test.
+  - **Live incident -> minimal containment:** Repair the upstream invariant within the recovery
+    budget; when root-cause repair exceeds the recovery budget, stabilize only the affected path
+    while keeping alerting and visibility intact, and record a tracked root-cause follow-up plus an
+    observable Exit Test.
 - **Exempt small local edits directly:** Skip structural triage altogether for localized bug fixes,
   copy edits, or small changes inside one clean boundary.
 - **Cap structural scope:** Seeing old decay nearby is never authority to rewrite unrelated modules;

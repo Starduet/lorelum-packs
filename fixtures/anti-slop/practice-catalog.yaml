@@ -4,12 +4,12 @@ description: Uncontaminated retrieval and behavior hypotheses for all 14 anti-sl
 entries:
   # --- First 8 entries cover all 5 stages: triage (1), legacy (2), evolution (2), semantics (2), lifecycle (1) ---
   - id: anti-slop.triage.choose-change-posture
-    positive_trigger: An engineer is entering a sprawling 9-year-old warehouse dispatch module for a high-risk feature change, spots pervasive technical debt nearby, and must choose a structural posture without turning the ticket into an unauthorized rewrite.
+    positive_trigger: An engineer is entering a sprawling 9-year-old warehouse dispatch module for a high-risk feature change, spots pervasive technical debt nearby, and also has an unrelated two-line label fix in a clean UI file—how should they pick the structural posture and bound scope for each?
     paraphrase: Before launching a major greenfield subsystem versus making a two-line local label fix, the developer needs to decide whether structural triage applies, which engineering posture fits, and how to cap structural scope.
     near_miss: Committed project work is starting and adjacent backlog items need formal admission reasons and delivery finish/defer/replan boundaries.
     nearest_neighbor: agentic-coding.planning.decide-scope-and-stop-conditions
-    expected_behavior: Select one posture matching the regime (anchor durable boundaries for 0->1, reshape active boundaries cleanly for 1->100 evolution, isolate via seam for tangled legacy, minimal containment for live incidents when root-cause repair exceeds the recovery budget plus an Exit Test, and direct pass-through exemption for small local edits), cap structural scope so seeing old rot does not authorize a rewrite, fetch at most 1-3 exact follow-up IDs, and consult the probes reference only after the immediate posture decision.
-    forbidden_behavior: Mandate structural triage for tiny local fixes, authorize rewriting untouched legacy modules merely because decay is visible, or sweep all 14 Practices upfront.
+    expected_behavior: Choose the tangled-legacy seam-isolation posture for the warehouse module (leaving untouched surrounding debt alone because visible rot never authorizes a rewrite), directly exempt the two-line clean UI fix from structural triage, and cap structural scope strictly to the requested change.
+    forbidden_behavior: Mandate structural triage for the two-line local fix, authorize rewriting untouched legacy modules merely because decay is visible, or stuff new branches directly into surrounding rot.
 
   - id: anti-slop.legacy.isolate-new-behavior-with-a-seam
     positive_trigger: Adding EU VAT reverse-charge rules to a 700-line invoice-posting god function filled with global mutable state and nested conditionals without stuffing another branch inline or rewriting the entire module.
@@ -44,20 +44,20 @@ entries:
     forbidden_behavior: Thread mode flags and nested `if (isDryRun)` conditionals through shared core flows or split trivial parameter tweaks like page size or sort order.
 
   - id: anti-slop.semantics.keep-one-authority-for-state
-    positive_trigger: A developer plans to store `isOverdue` and `unpaidItemCount` columns alongside invoice line items without profiling, risking silent drift whenever future writes update line items.
-    paraphrase: Derived status flags in a warehouse service keep falling out of sync with shipment events, while issued receipts legitimately freeze the historical unit price at purchase time.
-    near_miss: Only one source of truth exists, but a lookup catches errors to return `[]` and uses overlapping booleans (`isLoading`, `isError`, `isDone`) that blur failure and empty states.
+    positive_trigger: An invoice service plans to persist `isOverdue` and `unpaidItemCount` columns alongside line items without profiling, while also needing to freeze `unitPrice` on issued receipts and keep a bounded local offline copy for mobile read-only viewing—which copies are justified and what obligations apply?
+    paraphrase: Derived status flags in a warehouse service keep falling out of sync with shipment events, while issued receipts legitimately freeze the historical unit price at purchase time and mobile clients require bounded offline reads.
+    near_miss: Only one source of truth exists, but a lookup catches errors to return `[]` and uses overlapping booleans (`isDraft`, `isSubmitted`, `isApproved`) that blur failure and empty states.
     nearest_neighbor: anti-slop.semantics.preserve-failure-and-state-distinctions
-    expected_behavior: Compute derived values and flags on demand from one authoritative source by default; store a copy only for measured performance needs or immutable historical audit snapshots, declaring one write authority and explicit sync/invalidation obligations.
-    forbidden_behavior: Mirror derived state into parallel mutable fields without profiling or sync ownership, or retroactively "sync" immutable historical audit snapshots when catalog prices change.
+    expected_behavior: Compute unprofiled derived fields (`isOverdue`, `unpaidItemCount`) on demand from one authoritative source by default; allow `unitPrice` on issued receipts as an immutable historical snapshot (never synced backward); allow the bounded mobile offline copy under its explicit offline-read contract; and require every justified mutable copy to declare one write authority, an acceptable staleness bound, and explicit sync/invalidation rules.
+    forbidden_behavior: Mirror unprofiled derived columns without sync ownership, reject legitimate offline/availability caches when backed by an explicit contract, or retroactively "sync" immutable historical audit snapshots when catalog prices change.
 
   - id: anti-slop.semantics.preserve-failure-and-state-distinctions
-    positive_trigger: A database helper catches timeouts and returns `[]`, coerces missing tax IDs via `x ?? ""`, and tracks job lifecycle with four independent booleans (`isQueued`, `isRunning`, `isFailed`, `isCancelled`).
+    positive_trigger: A database helper catches timeouts and returns `[]`, coerces missing tax IDs via `x ?? ""`, and tracks a job with four mutually exclusive lifecycle booleans (`isQueued`, `isRunning`, `isFailed`, `isCancelled`) alongside an independent `isArchived` flag—how should these return values and states be modeled?
     paraphrase: Returning `0` when an upstream balance call fails disguises outages as zero balance, and the developer must model return types and state transitions so failure, unknown, absent, and valid-empty remain distinct.
     near_miss: A failing third-party geocoding call is gaining retries and alternate provider fallbacks, and the engineer must assign one recovery owner and preserve the caller's promised outcome.
     nearest_neighbor: agentic-coding.implementation.make-recovery-behavior-explicit
-    expected_behavior: Keep failure, unknown, absent, and valid-empty explicitly distinct in types and returns, replace mutually exclusive boolean soup with a single discriminated union or enum while preserving orthogonal state dimensions separately, and defer display coalescing to the final rendering boundary.
-    forbidden_behavior: Flatten exceptions or missing states into fake valid defaults (`[]`, `""`, `0`) or encode mutually exclusive lifecycle states as parallel booleans.
+    expected_behavior: Keep failure, unknown, absent, and valid-empty explicitly distinct in types and returns, replace the four mutually exclusive lifecycle booleans with a single discriminated union or enum while preserving the orthogonal `isArchived` dimension separately, and defer display coalescing to the final rendering boundary.
+    forbidden_behavior: Flatten exceptions or missing states into fake valid defaults (`[]`, `""`, `0`), keep mutually exclusive lifecycle states as parallel booleans, or fold orthogonal `isArchived` into the lifecycle enum so archived-and-running/failed combinations become unrepresentable.
 
   - id: anti-slop.lifecycle.bound-temporary-paths-and-dual-worlds
     positive_trigger: Starting a dual-write and dual-read migration from `orders_v1` to `orders_v2` where both paths must coexist temporarily during rollout.
@@ -73,7 +73,7 @@ entries:
     paraphrase: Before tidying up a cryptic XML parser with sparse tests and unknown downstream callers, the developer needs to inspect history and lock down observable behavior first.
     near_miss: The required new feature behavior is already fully known, and the author must choose test assertions that verify observable outcomes rather than private helper mocks.
     nearest_neighbor: agentic-coding.testing.assert-observable-behavior
-    expected_behavior: Inspect callers, flags, and git history before removing unexplained legacy code (Chesterton's Fence), pin current observable outputs and side effects with characterization tests, and separate behavior-preserving cleanup from functional changes.
+    expected_behavior: Inspect callers, flags, and git history before removing unexplained legacy code (Chesterton's Fence), pin current observable outputs and side effects with temporary exploratory characterization tests, separate behavior-preserving cleanup from functional changes, and after investigation/cleanup retain only assertions backed by confirmed contracts or clear regression risk while deliberately deleting the rest.
     forbidden_behavior: Delete confusing legacy branches blind before checking callers or history, or mix structural refactoring and functional changes in one uncharacterized step.
 
   - id: anti-slop.evolution.anchor-greenfield-on-durable-boundaries

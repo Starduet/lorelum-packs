@@ -1,7 +1,7 @@
 {
  "schema": "eval-queries-run/1",
  "note": "Evaluation-only evidence: observed retrieval selection for the fixture queries on one machine and one Pack revision. It is not a claim about content quality, other queries, other modes that were unavailable, or downstream Agent behavior.",
- "generated": "2026-12-21T04:34:49+00:00",
+ "generated": "2026-12-24T06:20:19+00:00",
  "fixture_set": "anti-slop-queries",
  "fixtures_path": "fixtures/anti-slop/queries.yaml",
  "pack": {
@@ -19,7 +19,7 @@
    "version": "0.2.2"
   }
  ],
- "lore_version": "0.1.0-alpha.8",
+ "lore_version": "0.1.0-beta.1",
  "store_root": null,
  "requested_modes": [
   "keyword"
@@ -51,14 +51,14 @@
    "metrics": {
     "positive": {
      "n": 43,
-     "top1_rate": 0.9767,
-     "top3_rate": 1.0
+     "top1_rate": 0.9535,
+     "top3_rate": 0.9767
     },
     "neighbor": {
      "n": 25,
-     "expect_top1_rate": 0.88,
+     "expect_top1_rate": 0.96,
      "expect_top3_rate": 1.0,
-     "trap_top1_rate": 0.04
+     "trap_top1_rate": 0.0
     },
     "confusion_matrix": {
      "anti-slop.triage.choose-change-posture": {
@@ -85,14 +85,14 @@
       "agentic-coding.implementation.preserve-responsibility-boundaries": 1
      },
      "anti-slop.evolution.split-diverging-flows-instead-of-flag-soup": {
-      "anti-slop.evolution.split-diverging-flows-instead-of-flag-soup": 1
+      "anti-slop.evolution.share-rules-that-change-together": 1
      },
      "anti-slop.evolution.require-real-job-for-layers-and-splits": {
       "anti-slop.evolution.anchor-greenfield-on-durable-boundaries": 1,
       "code-review.maintainability.weigh-complexity-and-scope": 1
      },
      "anti-slop.semantics.keep-one-authority-for-state": {
-      "agentic-coding.implementation.make-recovery-behavior-explicit": 1
+      "anti-slop.semantics.preserve-failure-and-state-distinctions": 1
      },
      "anti-slop.semantics.preserve-failure-and-state-distinctions": {
       "anti-slop.semantics.keep-one-authority-for-state": 1,
@@ -114,16 +114,6 @@
      }
     },
     "worst_confused_pairs": [
-     {
-      "resembles": "anti-slop.evolution.split-diverging-flows-instead-of-flag-soup",
-      "actual_top1": "anti-slop.evolution.split-diverging-flows-instead-of-flag-soup",
-      "count": 1
-     },
-     {
-      "resembles": "anti-slop.semantics.keep-one-authority-for-state",
-      "actual_top1": "agentic-coding.implementation.make-recovery-behavior-explicit",
-      "count": 1
-     },
      {
       "resembles": "anti-slop.evolution.anchor-greenfield-on-durable-boundaries",
       "actual_top1": "code-review.navigation.backend",
@@ -161,7 +151,7 @@
      },
      "anti-slop.legacy.characterize-uncertain-behavior-before-changing": {
       "hit_ranks": [
-       1,
+       null,
        1,
        1
       ],
@@ -267,13 +257,13 @@
      "kind": "positive",
      "expect": "anti-slop.triage.choose-change-posture",
      "resembles": null,
-     "text": "I am entering a sprawling 9-year-old warehouse dispatch module for a high-risk architectural change and want to decide my structural posture—isolate behind a seam, contain minimally, or skip heavy triage—without turning this into an unauthorized rewrite",
+     "text": "I am entering a sprawling 9-year-old warehouse dispatch module for a major feature edit and spot pervasive technical debt nearby—how do I choose my structural posture and bound the scope without turning this into an unauthorized rewrite?",
      "hits": [
       "anti-slop.triage.choose-change-posture",
       "anti-slop.legacy.isolate-new-behavior-with-a-seam",
-      "code-review.navigation.large-or-mixed-pr",
-      "code-review.navigation.start-review",
-      "agentic-coding.testing.justify-regression-protection"
+      "anti-slop.lifecycle.bound-temporary-paths-and-dual-worlds",
+      "agentic-coding.delivery.claim-only-supported-outcome",
+      "code-review.maintainability.weigh-complexity-and-scope"
      ],
      "hit_rank": 1,
      "error": null
@@ -350,8 +340,8 @@
      "text": "how do I carve a narrow seam at the edge of an old shipment-routing script so my new customs tariff calculator stays independently testable while still honoring repo-wide auth and logging contracts?",
      "hits": [
       "anti-slop.legacy.isolate-new-behavior-with-a-seam",
-      "anti-slop.triage.choose-change-posture",
       "code-review.maintainability.weigh-complexity-and-scope",
+      "anti-slop.triage.choose-change-posture",
       "code-review.contracts.check-compatibility-and-migrations",
       "code-review.navigation.start-review"
      ],
@@ -395,13 +385,13 @@
      "kind": "positive",
      "expect": "anti-slop.legacy.contain-inherited-representations",
      "resembles": null,
-     "text": "a warehouse telemetry feed sends legacy two-letter region markers and magic numeric status code 99 for retired bins; how do I translate those historical encodings once at the read adapter so core domain logic never sees them?",
+     "text": "a warehouse telemetry feed sends legacy two-letter region markers and magic numeric status code 99 for retired bins, and downstream handlers keep branching on code 99—where should we handle those historical encodings?",
      "hits": [
       "anti-slop.legacy.contain-inherited-representations",
-      "code-review.navigation.large-or-mixed-pr",
       "code-review.correctness.check-control-flow-and-fallbacks",
-      "anti-slop.semantics.keep-one-authority-for-state",
-      "code-review.maintainability.weigh-complexity-and-scope"
+      "anti-slop.evolution.split-diverging-flows-instead-of-flag-soup",
+      "anti-slop.triage.choose-change-posture",
+      "code-review.navigation.start-review"
      ],
      "hit_rank": 1,
      "error": null
@@ -427,15 +417,15 @@
      "kind": "positive",
      "expect": "anti-slop.legacy.characterize-uncertain-behavior-before-changing",
      "resembles": null,
-     "text": "there is a bizarre rounding fallback inside an untested payroll calculator from 2018 that looks dead; before cleaning it up or changing how overtime works, how should I inspect history and pin current outputs?",
+     "text": "there is a bizarre rounding fallback inside an untested payroll calculator from 2018 that looks dead; before tidying it up or changing how overtime works, how should I verify whether anything still depends on it?",
      "hits": [
-      "anti-slop.legacy.characterize-uncertain-behavior-before-changing",
       "agentic-coding.implementation.preserve-responsibility-boundaries",
+      "agentic-coding.implementation.choose-smallest-sufficient-design",
       "anti-slop.lifecycle.reset-shape-after-trial-and-error-fixes",
-      "agentic-coding.delivery.lead-with-engineering-conclusion",
-      "agentic-coding.implementation.choose-smallest-sufficient-design"
+      "agentic-coding.testing.classify-failure-before-changing-test",
+      "code-review.correctness.check-control-flow-and-fallbacks"
      ],
-     "hit_rank": 1,
+     "hit_rank": null,
      "error": null
     },
     {
@@ -443,13 +433,13 @@
      "kind": "positive",
      "expect": "anti-slop.legacy.characterize-uncertain-behavior-before-changing",
      "resembles": null,
-     "text": "I have to tidy up a cryptic XML import parser with sparse tests and unknown downstream consumers—should I write characterization tests first and separate cleanup from my functional change?",
+     "text": "I have to clean up a cryptic XML import parser with sparse tests and unknown downstream consumers while also changing one field mapping—how should I sequence the work so cleanup does not silently break hidden callers?",
      "hits": [
       "anti-slop.legacy.characterize-uncertain-behavior-before-changing",
-      "code-review.contracts.check-compatibility-and-migrations",
       "anti-slop.legacy.contain-inherited-representations",
-      "code-review.security.check-auth-and-tenant-boundaries",
-      "agentic-coding.review.run-subtractive-review-before-commit"
+      "code-review.contracts.check-compatibility-and-migrations",
+      "agentic-coding.planning.decide-scope-and-stop-conditions",
+      "agentic-coding.implementation.validate-at-the-owning-boundary"
      ],
      "hit_rank": 1,
      "error": null
@@ -459,13 +449,13 @@
      "kind": "positive",
      "expect": "anti-slop.legacy.characterize-uncertain-behavior-before-changing",
      "resembles": null,
-     "text": "this ugly tax-reconciliation helper has an unexplained early return and zero unit tests; how do I apply Chesterton's Fence and lock down observable behavior before refactoring it?",
+     "text": "this ugly tax-reconciliation helper has an unexplained early return and zero unit tests; can I just remove that odd branch while refactoring, or how should I guard against undocumented legacy behavior first?",
      "hits": [
       "anti-slop.legacy.characterize-uncertain-behavior-before-changing",
-      "agentic-coding.testing.assert-observable-behavior",
+      "anti-slop.legacy.isolate-new-behavior-with-a-seam",
       "code-review.correctness.check-control-flow-and-fallbacks",
-      "anti-slop.evolution.require-real-job-for-layers-and-splits",
-      "anti-slop.evolution.split-diverging-flows-instead-of-flag-soup"
+      "agentic-coding.testing.assert-observable-behavior",
+      "anti-slop.evolution.require-real-job-for-layers-and-splits"
      ],
      "hit_rank": 1,
      "error": null
@@ -558,10 +548,10 @@
      "text": "copy-pasted password-expiry rules drifted between CLI login and web SSO, while two coincidental 30-day archive timers belong to unrelated departments; when should similar blocks share one rule versus remain independent?",
      "hits": [
       "anti-slop.evolution.share-rules-that-change-together",
-      "anti-slop.semantics.keep-one-authority-for-state",
       "agentic-coding.planning.map-plan-to-user-capability",
-      "anti-slop.evolution.split-diverging-flows-instead-of-flag-soup",
-      "agentic-coding.implementation.inspect-and-reuse-existing-capability"
+      "anti-slop.semantics.keep-one-authority-for-state",
+      "agentic-coding.implementation.inspect-and-reuse-existing-capability",
+      "anti-slop.evolution.split-diverging-flows-instead-of-flag-soup"
      ],
      "hit_rank": 1,
      "error": null
@@ -603,13 +593,13 @@
      "kind": "positive",
      "expect": "anti-slop.evolution.split-diverging-flows-instead-of-flag-soup",
      "resembles": null,
-     "text": "when does adding a mode enum or boolean option to an existing endpoint stay a harmless parameter tweak versus signaling a semantic fork that deserves its own entry point while sharing helpers that can branch on business rules but not caller mode?",
+     "text": "when does adding a mode enum or boolean option to an existing endpoint stay a harmless parameter tweak versus signaling a behavioral fork that needs a separate operation, and what helper logic can both operations still safely share?",
      "hits": [
       "anti-slop.evolution.split-diverging-flows-instead-of-flag-soup",
-      "anti-slop.semantics.preserve-failure-and-state-distinctions",
-      "agentic-coding.implementation.validate-at-the-owning-boundary",
-      "code-review.security.check-auth-and-tenant-boundaries",
-      "anti-slop.evolution.share-rules-that-change-together"
+      "anti-slop.evolution.share-rules-that-change-together",
+      "agentic-coding.implementation.inspect-and-reuse-existing-capability",
+      "agentic-coding.implementation.make-recovery-behavior-explicit",
+      "anti-slop.semantics.preserve-failure-and-state-distinctions"
      ],
      "hit_rank": 1,
      "error": null
@@ -638,8 +628,8 @@
      "text": "a linter-style habit pushed someone to chop a clear 55-line linear onboarding function into seven tiny single-use private helpers; how do I decide whether a helper split actually pays for its indirection?",
      "hits": [
       "anti-slop.evolution.require-real-job-for-layers-and-splits",
-      "anti-slop.evolution.split-diverging-flows-instead-of-flag-soup",
       "code-review.navigation.large-or-mixed-pr",
+      "anti-slop.evolution.split-diverging-flows-instead-of-flag-soup",
       "agentic-coding.implementation.choose-smallest-sufficient-design",
       "anti-slop.legacy.isolate-new-behavior-with-a-seam"
      ],
@@ -655,9 +645,9 @@
      "hits": [
       "anti-slop.evolution.require-real-job-for-layers-and-splits",
       "agentic-coding.implementation.choose-smallest-sufficient-design",
+      "anti-slop.semantics.keep-one-authority-for-state",
       "code-review.security.check-auth-and-tenant-boundaries",
-      "agentic-coding.implementation.confirm-product-surface-expansion",
-      "agentic-coding.implementation.validate-at-the-owning-boundary"
+      "agentic-coding.implementation.confirm-product-surface-expansion"
      ],
      "hit_rank": 1,
      "error": null
@@ -699,13 +689,13 @@
      "kind": "positive",
      "expect": "anti-slop.semantics.keep-one-authority-for-state",
      "resembles": null,
-     "text": "derived status flags in our warehouse service keep drifting from the underlying shipment events; how do we enforce a single authoritative source unless profiling justifies a synchronized cache?",
+     "text": "derived status flags in our warehouse service keep drifting from the underlying shipment events, while mobile clients also want a bounded local offline copy—how should we decide what to compute versus persist?",
      "hits": [
       "anti-slop.semantics.keep-one-authority-for-state",
       "code-review.maintainability.weigh-complexity-and-scope",
-      "agentic-coding.correction.restore-authoritative-baseline",
-      "code-review.navigation.ui",
-      "code-review.contracts.check-compatibility-and-migrations"
+      "code-review.security.check-auth-and-tenant-boundaries",
+      "agentic-coding.implementation.make-recovery-behavior-explicit",
+      "anti-slop.evolution.share-rules-that-change-together"
      ],
      "hit_rank": 1,
      "error": null
@@ -767,9 +757,9 @@
      "hits": [
       "anti-slop.semantics.fix-the-broken-assumption-not-the-symptom",
       "code-review.security.check-auth-and-tenant-boundaries",
+      "anti-slop.triage.choose-change-posture",
       "code-review.navigation.backend",
-      "code-review.correctness.check-control-flow-and-fallbacks",
-      "code-review.reliability.check-bounds-and-external-calls"
+      "code-review.correctness.check-control-flow-and-fallbacks"
      ],
      "hit_rank": 1,
      "error": null
@@ -795,13 +785,13 @@
      "kind": "positive",
      "expect": "anti-slop.semantics.fix-the-broken-assumption-not-the-symptom",
      "resembles": null,
-     "text": "during a live production crash loop caused by corrupted cache state, can I add temporary containment on the affected path while keeping alerting visible and scheduling the real upstream invariant fix?",
+     "text": "during a live production crash loop caused by corrupted cache state, repairing the upstream writer will take hours; is a temporary guard on the crashing path acceptable right now and what obligations come with it?",
      "hits": [
       "anti-slop.semantics.fix-the-broken-assumption-not-the-symptom",
       "anti-slop.triage.choose-change-posture",
-      "agentic-coding.testing.anchor-tests-to-requirements",
-      "agentic-coding.context.write-decision-dense-checkpoint",
-      "agentic-coding.implementation.replan-on-material-drift"
+      "agentic-coding.verification.bind-evidence-to-artifact-state",
+      "agentic-coding.implementation.keep-detours-from-taking-over-delivery",
+      "anti-slop.semantics.keep-one-authority-for-state"
      ],
      "hit_rank": 1,
      "error": null
@@ -811,13 +801,13 @@
      "kind": "positive",
      "expect": "anti-slop.lifecycle.bound-temporary-paths-and-dual-worlds",
      "resembles": null,
-     "text": "we are starting a dual-write and dual-read migration from orders_v1 to orders_v2—how do we declare single authority during overlap, freeze new features on v1, and attach an observable Exit Test so the bridge does not calcify?",
+     "text": "we are starting a multi-week dual-write and dual-read migration from orders_v1 to orders_v2—how should we govern both tables during overlap so the transitional bridge does not drift or become permanent?",
      "hits": [
       "anti-slop.lifecycle.bound-temporary-paths-and-dual-worlds",
-      "anti-slop.semantics.keep-one-authority-for-state",
-      "agentic-coding.requirements.ground-user-goal",
-      "anti-slop.semantics.fix-the-broken-assumption-not-the-symptom",
-      "anti-slop.triage.choose-change-posture"
+      "agentic-coding.implementation.replan-on-material-drift",
+      "agentic-coding.implementation.keep-detours-from-taking-over-delivery",
+      "code-review.reliability.check-bounds-and-external-calls",
+      "agentic-coding.implementation.make-recovery-behavior-explicit"
      ],
      "hit_rank": 1,
      "error": null
@@ -832,8 +822,8 @@
       "anti-slop.lifecycle.bound-temporary-paths-and-dual-worlds",
       "agentic-coding.testing.justify-regression-protection",
       "agentic-coding.correction.restore-authoritative-baseline",
-      "anti-slop.triage.choose-change-posture",
-      "agentic-coding.review.run-subtractive-review-before-commit"
+      "agentic-coding.review.run-subtractive-review-before-commit",
+      "anti-slop.triage.choose-change-posture"
      ],
      "hit_rank": 1,
      "error": null
@@ -875,13 +865,13 @@
      "kind": "positive",
      "expect": "anti-slop.lifecycle.retire-superseded-code-and-fake-shims",
      "resembles": null,
-     "text": "finishing an internal storage rewrite: should I delete superseded internal helpers and uncontracted compat re-exports immediately while keeping genuine public API compatibility wrappers and non-obvious invariant comments?",
+     "text": "finishing an internal storage rewrite leaves old internal helpers, fallback re-exports, and public SDK adapters alongside comments narrating loops and subtle lock invariants—what should we remove now versus preserve?",
      "hits": [
       "anti-slop.lifecycle.retire-superseded-code-and-fake-shims",
-      "anti-slop.evolution.require-real-job-for-layers-and-splits",
+      "code-review.contracts.check-compatibility-and-migrations",
       "anti-slop.evolution.anchor-greenfield-on-durable-boundaries",
-      "agentic-coding.testing.assert-observable-behavior",
-      "anti-slop.triage.choose-change-posture"
+      "agentic-coding.implementation.validate-at-the-owning-boundary",
+      "anti-slop.lifecycle.reset-shape-after-trial-and-error-fixes"
      ],
      "hit_rank": 1,
      "error": null
@@ -959,9 +949,9 @@
      "hits": [
       "anti-slop.legacy.isolate-new-behavior-with-a-seam",
       "anti-slop.triage.choose-change-posture",
+      "anti-slop.semantics.keep-one-authority-for-state",
       "code-review.reliability.check-bounds-and-external-calls",
-      "code-review.security.check-auth-and-tenant-boundaries",
-      "agentic-coding.implementation.choose-smallest-sufficient-design"
+      "code-review.security.check-auth-and-tenant-boundaries"
      ],
      "hit_rank": 1,
      "error": null
@@ -987,13 +977,13 @@
      "kind": "neighbor",
      "expect": "anti-slop.legacy.characterize-uncertain-behavior-before-changing",
      "resembles": "anti-slop.legacy.contain-inherited-representations",
-     "text": "there are no sentinel fields to translate here; the problem is an ugly, lightly tested legacy discount routine with an unexplained ordering quirk whose callers and history nobody has pinned yet",
+     "text": "an ugly, lightly tested legacy discount routine has an unexplained ordering quirk and unclear downstream callers; before tidying it up and changing promo stacking, how should we verify its current behavior?",
      "hits": [
       "anti-slop.legacy.characterize-uncertain-behavior-before-changing",
       "anti-slop.legacy.contain-inherited-representations",
-      "agentic-coding.implementation.preserve-responsibility-boundaries",
-      "anti-slop.lifecycle.retire-superseded-code-and-fake-shims",
-      "agentic-coding.implementation.validate-at-the-owning-boundary"
+      "agentic-coding.implementation.replan-on-material-drift",
+      "code-review.navigation.large-or-mixed-pr",
+      "anti-slop.triage.choose-change-posture"
      ],
      "hit_rank": 1,
      "error": null
@@ -1035,12 +1025,12 @@
      "kind": "neighbor",
      "expect": "anti-slop.evolution.split-diverging-flows-instead-of-flag-soup",
      "resembles": "anti-slop.evolution.share-rules-that-change-together",
-     "text": "rather than comparing two separate modules for accidental similarity, I am extending one existing exportReport function with isPreview and skipAudit flags that change its core side effects and return shape",
+     "text": "we are extending our existing exportReport function with isPreview and skipAudit options that change its side effects and return shape—should these stay flags on one function?",
      "hits": [
       "anti-slop.evolution.split-diverging-flows-instead-of-flag-soup",
-      "anti-slop.evolution.share-rules-that-change-together",
-      "anti-slop.lifecycle.reset-shape-after-trial-and-error-fixes",
       "anti-slop.legacy.characterize-uncertain-behavior-before-changing",
+      "anti-slop.lifecycle.reset-shape-after-trial-and-error-fixes",
+      "agentic-coding.implementation.keep-detours-from-taking-over-delivery",
       "code-review.logging.check-log-changes"
      ],
      "hit_rank": 1,
@@ -1051,15 +1041,15 @@
      "kind": "neighbor",
      "expect": "anti-slop.evolution.share-rules-that-change-together",
      "resembles": "anti-slop.evolution.split-diverging-flows-instead-of-flag-soup",
-     "text": "there is no boolean mode flag involved; two separate services both implement a 14-day return policy that looks identical to a 14-day quote expiry, and I need to decide which pair must change together",
+     "text": "two separate services both implement a 14-day return eligibility policy that looks identical to a third service's 14-day sales quote expiry—which pair should be unified into one shared rule and which should remain separate?",
      "hits": [
-      "anti-slop.evolution.split-diverging-flows-instead-of-flag-soup",
       "anti-slop.evolution.share-rules-that-change-together",
       "agentic-coding.implementation.preserve-responsibility-boundaries",
-      "code-review.correctness.check-control-flow-and-fallbacks",
-      "agentic-coding.requirements.resolve-source-authority"
+      "anti-slop.evolution.split-diverging-flows-instead-of-flag-soup",
+      "agentic-coding.requirements.resolve-source-authority",
+      "agentic-coding.implementation.validate-at-the-owning-boundary"
      ],
-     "hit_rank": 2,
+     "hit_rank": 1,
      "error": null
     },
     {
@@ -1083,15 +1073,15 @@
      "kind": "neighbor",
      "expect": "anti-slop.semantics.preserve-failure-and-state-distinctions",
      "resembles": "anti-slop.semantics.keep-one-authority-for-state",
-     "text": "we only have one source of truth, but our lookup returns an empty list on network errors and uses three overlapping booleans isLoading, isError, isDone instead of keeping errors, missing records, and genuinely empty lists distinct",
+     "text": "our approval lookup returns an empty list on network errors and stores isDraft, isSubmitted, and isApproved as three separate booleans that sometimes conflict—how should we keep errors, missing records, genuinely empty results, and mutually exclusive lifecycle states distinct?",
      "hits": [
-      "agentic-coding.implementation.make-recovery-behavior-explicit",
-      "agentic-coding.planning.derive-committed-set-from-concerns",
       "anti-slop.semantics.preserve-failure-and-state-distinctions",
-      "code-review.correctness.check-control-flow-and-fallbacks",
-      "agentic-coding.requirements.define-acceptance-and-non-goals"
+      "agentic-coding.implementation.make-recovery-behavior-explicit",
+      "code-review.navigation.ui",
+      "agentic-coding.planning.decide-scope-and-stop-conditions",
+      "agentic-coding.planning.keep-acceptance-path-completable"
      ],
-     "hit_rank": 3,
+     "hit_rank": 1,
      "error": null
     },
     {
@@ -1163,13 +1153,13 @@
      "kind": "neighbor",
      "expect": "anti-slop.lifecycle.bound-temporary-paths-and-dual-worlds",
      "resembles": "anti-slop.lifecycle.retire-superseded-code-and-fake-shims",
-     "text": "we cannot delete the old payment table yet because live traffic still needs two weeks of dual-write overlap; how do we name single authority, freeze new v1 features, and define a concrete Exit Test?",
+     "text": "live payment traffic still needs two weeks of dual-write overlap before we can drop the old payment table—how do we keep both paths bounded during transition so the temporary bridge actually gets retired?",
      "hits": [
       "anti-slop.lifecycle.bound-temporary-paths-and-dual-worlds",
-      "agentic-coding.requirements.define-acceptance-and-non-goals",
-      "anti-slop.triage.choose-change-posture",
-      "agentic-coding.implementation.inspect-and-reuse-existing-capability",
-      "anti-slop.semantics.fix-the-broken-assumption-not-the-symptom"
+      "agentic-coding.planning.derive-committed-set-from-concerns",
+      "agentic-coding.planning.plan-sufficient-evidence",
+      "agentic-coding.testing.justify-regression-protection",
+      "code-review.maintainability.weigh-complexity-and-scope"
      ],
      "hit_rank": 1,
      "error": null
@@ -1179,13 +1169,13 @@
      "kind": "neighbor",
      "expect": "anti-slop.lifecycle.reset-shape-after-trial-and-error-fixes",
      "resembles": "anti-slop.lifecycle.retire-superseded-code-and-fake-shims",
-     "text": "we did not replace an older subsystem or leave _legacy aliases; instead, four rounds of trial-and-error bug hunting left stacked band-aid guards and dead attempts inside our new fix that must be reshaped",
+     "text": "four rounds of trial-and-error bug hunting finally got our new fix passing tests, but the working diff still carries stacked band-aid guards, debug tweaks, and dead attempts from earlier guesses—what cleanup is needed before finishing?",
      "hits": [
       "anti-slop.lifecycle.reset-shape-after-trial-and-error-fixes",
-      "anti-slop.lifecycle.retire-superseded-code-and-fake-shims",
       "anti-slop.semantics.fix-the-broken-assumption-not-the-symptom",
-      "code-review.maintainability.weigh-complexity-and-scope",
-      "code-review.testing.check-test-changes"
+      "anti-slop.lifecycle.retire-superseded-code-and-fake-shims",
+      "code-review.contracts.check-compatibility-and-migrations",
+      "code-review.navigation.ui"
      ],
      "hit_rank": 1,
      "error": null
@@ -1354,7 +1344,7 @@
    "gate": {
     "metric": "positive_top3",
     "min": 0.85,
-    "observed": 1.0,
+    "observed": 0.9767,
     "passed": true,
     "source": "fixture"
    }

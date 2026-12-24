@@ -12,7 +12,7 @@ queries:
   - id: triage.choose-change-posture.p1
     kind: positive
     expect: anti-slop.triage.choose-change-posture
-    text: "I am entering a sprawling 9-year-old warehouse dispatch module for a high-risk architectural change and want to decide my structural posture—isolate behind a seam, contain minimally, or skip heavy triage—without turning this into an unauthorized rewrite"
+    text: "I am entering a sprawling 9-year-old warehouse dispatch module for a major feature edit and spot pervasive technical debt nearby—how do I choose my structural posture and bound the scope without turning this into an unauthorized rewrite?"
   - id: triage.choose-change-posture.p2
     kind: positive
     expect: anti-slop.triage.choose-change-posture
@@ -48,7 +48,7 @@ queries:
   - id: legacy.contain-inherited-representations.p2
     kind: positive
     expect: anti-slop.legacy.contain-inherited-representations
-    text: "a warehouse telemetry feed sends legacy two-letter region markers and magic numeric status code 99 for retired bins; how do I translate those historical encodings once at the read adapter so core domain logic never sees them?"
+    text: "a warehouse telemetry feed sends legacy two-letter region markers and magic numeric status code 99 for retired bins, and downstream handlers keep branching on code 99—where should we handle those historical encodings?"
   - id: legacy.contain-inherited-representations.p3
     kind: positive
     expect: anti-slop.legacy.contain-inherited-representations
@@ -58,15 +58,15 @@ queries:
   - id: legacy.characterize-uncertain-behavior-before-changing.p1
     kind: positive
     expect: anti-slop.legacy.characterize-uncertain-behavior-before-changing
-    text: "there is a bizarre rounding fallback inside an untested payroll calculator from 2018 that looks dead; before cleaning it up or changing how overtime works, how should I inspect history and pin current outputs?"
+    text: "there is a bizarre rounding fallback inside an untested payroll calculator from 2018 that looks dead; before tidying it up or changing how overtime works, how should I verify whether anything still depends on it?"
   - id: legacy.characterize-uncertain-behavior-before-changing.p2
     kind: positive
     expect: anti-slop.legacy.characterize-uncertain-behavior-before-changing
-    text: "I have to tidy up a cryptic XML import parser with sparse tests and unknown downstream consumers—should I write characterization tests first and separate cleanup from my functional change?"
+    text: "I have to clean up a cryptic XML import parser with sparse tests and unknown downstream consumers while also changing one field mapping—how should I sequence the work so cleanup does not silently break hidden callers?"
   - id: legacy.characterize-uncertain-behavior-before-changing.p3
     kind: positive
     expect: anti-slop.legacy.characterize-uncertain-behavior-before-changing
-    text: "this ugly tax-reconciliation helper has an unexplained early return and zero unit tests; how do I apply Chesterton's Fence and lock down observable behavior before refactoring it?"
+    text: "this ugly tax-reconciliation helper has an unexplained early return and zero unit tests; can I just remove that odd branch while refactoring, or how should I guard against undocumented legacy behavior first?"
 
   # 5. evolution.anchor-greenfield-on-durable-boundaries
   - id: evolution.anchor-greenfield-on-durable-boundaries.p1
@@ -108,7 +108,7 @@ queries:
   - id: evolution.split-diverging-flows-instead-of-flag-soup.p3
     kind: positive
     expect: anti-slop.evolution.split-diverging-flows-instead-of-flag-soup
-    text: "when does adding a mode enum or boolean option to an existing endpoint stay a harmless parameter tweak versus signaling a semantic fork that deserves its own entry point while sharing helpers that can branch on business rules but not caller mode?"
+    text: "when does adding a mode enum or boolean option to an existing endpoint stay a harmless parameter tweak versus signaling a behavioral fork that needs a separate operation, and what helper logic can both operations still safely share?"
 
   # 8. evolution.require-real-job-for-layers-and-splits
   - id: evolution.require-real-job-for-layers-and-splits.p1
@@ -136,7 +136,7 @@ queries:
   - id: semantics.keep-one-authority-for-state.p3
     kind: positive
     expect: anti-slop.semantics.keep-one-authority-for-state
-    text: "derived status flags in our warehouse service keep drifting from the underlying shipment events; how do we enforce a single authoritative source unless profiling justifies a synchronized cache?"
+    text: "derived status flags in our warehouse service keep drifting from the underlying shipment events, while mobile clients also want a bounded local offline copy—how should we decide what to compute versus persist?"
 
   # 10. semantics.preserve-failure-and-state-distinctions
   - id: semantics.preserve-failure-and-state-distinctions.p1
@@ -164,13 +164,13 @@ queries:
   - id: semantics.fix-the-broken-assumption-not-the-symptom.p3
     kind: positive
     expect: anti-slop.semantics.fix-the-broken-assumption-not-the-symptom
-    text: "during a live production crash loop caused by corrupted cache state, can I add temporary containment on the affected path while keeping alerting visible and scheduling the real upstream invariant fix?"
+    text: "during a live production crash loop caused by corrupted cache state, repairing the upstream writer will take hours; is a temporary guard on the crashing path acceptable right now and what obligations come with it?"
 
   # 12. lifecycle.bound-temporary-paths-and-dual-worlds
   - id: lifecycle.bound-temporary-paths-and-dual-worlds.p1
     kind: positive
     expect: anti-slop.lifecycle.bound-temporary-paths-and-dual-worlds
-    text: "we are starting a dual-write and dual-read migration from orders_v1 to orders_v2—how do we declare single authority during overlap, freeze new features on v1, and attach an observable Exit Test so the bridge does not calcify?"
+    text: "we are starting a multi-week dual-write and dual-read migration from orders_v1 to orders_v2—how should we govern both tables during overlap so the transitional bridge does not drift or become permanent?"
   - id: lifecycle.bound-temporary-paths-and-dual-worlds.p2
     kind: positive
     expect: anti-slop.lifecycle.bound-temporary-paths-and-dual-worlds
@@ -188,7 +188,7 @@ queries:
   - id: lifecycle.retire-superseded-code-and-fake-shims.p2
     kind: positive
     expect: anti-slop.lifecycle.retire-superseded-code-and-fake-shims
-    text: "finishing an internal storage rewrite: should I delete superseded internal helpers and uncontracted compat re-exports immediately while keeping genuine public API compatibility wrappers and non-obvious invariant comments?"
+    text: "finishing an internal storage rewrite leaves old internal helpers, fallback re-exports, and public SDK adapters alongside comments narrating loops and subtle lock invariants—what should we remove now versus preserve?"
   - id: lifecycle.retire-superseded-code-and-fake-shims.p3
     kind: positive
     expect: anti-slop.lifecycle.retire-superseded-code-and-fake-shims
@@ -223,7 +223,7 @@ queries:
     kind: neighbor
     resembles: anti-slop.legacy.contain-inherited-representations
     expect: anti-slop.legacy.characterize-uncertain-behavior-before-changing
-    text: "there are no sentinel fields to translate here; the problem is an ugly, lightly tested legacy discount routine with an unexplained ordering quirk whose callers and history nobody has pinned yet"
+    text: "an ugly, lightly tested legacy discount routine has an unexplained ordering quirk and unclear downstream callers; before tidying it up and changing promo stacking, how should we verify its current behavior?"
   - id: neighbor.characterize-vs-seam
     kind: neighbor
     resembles: anti-slop.legacy.characterize-uncertain-behavior-before-changing
@@ -238,12 +238,12 @@ queries:
     kind: neighbor
     resembles: anti-slop.evolution.share-rules-that-change-together
     expect: anti-slop.evolution.split-diverging-flows-instead-of-flag-soup
-    text: "rather than comparing two separate modules for accidental similarity, I am extending one existing exportReport function with isPreview and skipAudit flags that change its core side effects and return shape"
+    text: "we are extending our existing exportReport function with isPreview and skipAudit options that change its side effects and return shape—should these stay flags on one function?"
   - id: neighbor.flag-soup-vs-share
     kind: neighbor
     resembles: anti-slop.evolution.split-diverging-flows-instead-of-flag-soup
     expect: anti-slop.evolution.share-rules-that-change-together
-    text: "there is no boolean mode flag involved; two separate services both implement a 14-day return policy that looks identical to a 14-day quote expiry, and I need to decide which pair must change together"
+    text: "two separate services both implement a 14-day return eligibility policy that looks identical to a third service's 14-day sales quote expiry—which pair should be unified into one shared rule and which should remain separate?"
   - id: neighbor.layers-vs-greenfield
     kind: neighbor
     resembles: anti-slop.evolution.require-real-job-for-layers-and-splits
@@ -253,7 +253,7 @@ queries:
     kind: neighbor
     resembles: anti-slop.semantics.keep-one-authority-for-state
     expect: anti-slop.semantics.preserve-failure-and-state-distinctions
-    text: "we only have one source of truth, but our lookup returns an empty list on network errors and uses three overlapping booleans isLoading, isError, isDone instead of keeping errors, missing records, and genuinely empty lists distinct"
+    text: "our approval lookup returns an empty list on network errors and stores isDraft, isSubmitted, and isApproved as three separate booleans that sometimes conflict—how should we keep errors, missing records, genuinely empty results, and mutually exclusive lifecycle states distinct?"
   - id: neighbor.failure-distinctions-vs-state-authority
     kind: neighbor
     resembles: anti-slop.semantics.preserve-failure-and-state-distinctions
@@ -278,12 +278,12 @@ queries:
     kind: neighbor
     resembles: anti-slop.lifecycle.retire-superseded-code-and-fake-shims
     expect: anti-slop.lifecycle.bound-temporary-paths-and-dual-worlds
-    text: "we cannot delete the old payment table yet because live traffic still needs two weeks of dual-write overlap; how do we name single authority, freeze new v1 features, and define a concrete Exit Test?"
+    text: "live payment traffic still needs two weeks of dual-write overlap before we can drop the old payment table—how do we keep both paths bounded during transition so the temporary bridge actually gets retired?"
   - id: neighbor.retire-shims-vs-reset-shape
     kind: neighbor
     resembles: anti-slop.lifecycle.retire-superseded-code-and-fake-shims
     expect: anti-slop.lifecycle.reset-shape-after-trial-and-error-fixes
-    text: "we did not replace an older subsystem or leave _legacy aliases; instead, four rounds of trial-and-error bug hunting left stacked band-aid guards and dead attempts inside our new fix that must be reshaped"
+    text: "four rounds of trial-and-error bug hunting finally got our new fix passing tests, but the working diff still carries stacked band-aid guards, debug tweaks, and dead attempts from earlier guesses—what cleanup is needed before finishing?"
 
   # --- CROSS-PACK ANTI-MAGNET NEGATIVE CONTROLS (10) ---
   - id: cross.smallest-sufficient-design

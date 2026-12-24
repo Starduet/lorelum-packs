@@ -29,7 +29,10 @@ and separate behavior-preserving cleanup from functional changes.
 **Limits:** Distinct from `agentic-coding.testing.assert-observable-behavior`, which selects stable
 assertions for already-known requirements; this Practice pins undocumented legacy behavior before
 touching code. Skip redundant characterization suites when the target path already has strong
-behavioral tests and every caller is known. Characterization tests record current legacy behavior
-rather than eternal requirements—update or remove them deliberately when retiring a quirk is part of
-the approved change. Stop once uncertain external behavior is pinned and cleanup is separated from
-intentional behavior changes.
+behavioral tests and every caller is known. Mark exploratory characterization tests as temporary
+while investigating—they record current legacy behavior rather than eternal requirements. Once
+investigation or cleanup finishes, retain only assertions backed by confirmed contracts or clear
+regression risk and deliberately delete the rest (see
+`agentic-coding.testing.anchor-tests-to-requirements`), updating or removing tests when retiring a
+quirk is approved. Stop once uncertain external behavior is pinned, cleanup is separated from
+intentional behavior changes, and only justified long-term assertions remain.

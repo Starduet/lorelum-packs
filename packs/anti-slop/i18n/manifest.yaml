@@ -12,7 +12,7 @@ locales:
       - path: practices/evolution/split-diverging-flows-instead-of-flag-soup.md
         source_digest: sha256:9beaaa7f35b28e405b848107faf72abb310e402d612b098d0d684e0e241e1c56
       - path: practices/legacy/characterize-uncertain-behavior-before-changing.md
-        source_digest: sha256:85dd66c12221d363cebd3d152b669cc769ec525e37eee1f577ede86044db0a8a
+        source_digest: sha256:31794bd79012ee9ff2b98cd50c6b2689e791b4245e068ecc47d6f5337965bebf
       - path: practices/legacy/contain-inherited-representations.md
         source_digest: sha256:605c8608f7b3d9aaf681909e4d2df3e3c6bc14f7071f3d1e601f8ac503987e43
       - path: practices/legacy/isolate-new-behavior-with-a-seam.md
@@ -26,8 +26,8 @@ locales:
       - path: practices/semantics/fix-the-broken-assumption-not-the-symptom.md
         source_digest: sha256:e92f5d7603a053a7b81a0019345d9c43ea78b9b6c6945939f8cf78c5b25ffe4b
       - path: practices/semantics/keep-one-authority-for-state.md
-        source_digest: sha256:b9cd189b8e29ef6e4417f8c7fdbf1e030f11af277a294d896b49913f3e7bfa71
+        source_digest: sha256:884ddc6879446212c8eb702ec44e77cc84cda309f39590c4d1722fea5a327f04
       - path: practices/semantics/preserve-failure-and-state-distinctions.md
         source_digest: sha256:706e5d1fe67b9627f97d9aa0b036f41d434b4aa854dfbfe975a4fba2a52405f3
       - path: practices/triage/choose-change-posture.md
-        source_digest: sha256:7d27e47baef0ae7a72959126c2ef6ddf57d330b78b2767a677801e4cbdf2edc5
+        source_digest: sha256:5e0e812ac15eca0b8462bdffdc8ef210c1918491ed79a432119373c81bca6696
