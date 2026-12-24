@@ -1,115 +1,107 @@
 fixture_set: product-first-spec-practice-catalog
 evaluation_only: true
-description: Uncontaminated retrieval and content hypotheses for the 14 product-first-spec Practices across CLI, HTTP API, web, and service domains; not a runtime schema or proof of content, retrieval, or downstream quality.
+description: Uncontaminated retrieval and content hypotheses for the 13 product-first-spec 0.2.0 Practices across greenfield, legacy brownfield, CLI, HTTP API, web, and service domains; not a runtime schema or proof of content, retrieval, or downstream quality.
 entries:
-  - id: product-first-spec.planning.explore-current-specs-before-proposing
-    positive_trigger: A developer says "our billing export feels messy and slow, let's think through improving it," and an assistant is about to ask six generic architecture questions and edit files without reading current living specs or confirming scope.
-    paraphrase: Before drafting a feature plan for a vague cross-device sync idea, the engineer must inspect existing capability specs and code first, resolve blocking product scope questions in order, and hold back edits during exploration.
-    near_miss: Exploration is complete and the user has confirmed the goal; now the author must classify whether this change needs a formal product plan and spec or can go straight to code.
+  - id: product-first-spec.planning.explore-observed-behavior-before-proposing
+    positive_trigger: A developer says "our legacy billing export feels fragile and the old openspec folder contradicts the code—let's think through improving it," and an assistant is about to trust the stale proposal, scan the whole repo, ask generic architecture questions, and start editing files.
+    paraphrase: Before framing a change in an undocumented legacy service, the engineer must trace one end-to-end call chain from the real entry point, separate Observed/Required/Proposed/Deferred facts, ask dependency-ordered product questions, and hold back edits during exploration.
+    near_miss: Exploration is complete and the user confirmed the target outcome; now the author must decide whether to go straight to code or open a lightweight Behavior Brief instead of following a five-file OpenSpec template sitting in the repo.
     nearest_neighbor: product-first-spec.planning.decide-spec-and-product-plan-gate
-    expected_behavior: Read living capability specs, code, and tests first (excluding historical archives), ask dependency-ordered blocking questions with grounded recommendations, and never treat discussion or answers as permission to edit code.
-    forbidden_behavior: Ask the user facts verifiable in code, debate internal schemas before product scope, or start editing source files during an open-ended exploration chat.
+    expected_behavior: Ground discovery in real code and runtime behavior over stale proposals, trace one complete entry-point call chain rather than backfilling specs for the whole repo, tag Observed/Required/Proposed/Deferred explicitly, ask blocking questions in dependency order, and never treat clarifying answers as permission to edit files.
+    forbidden_behavior: Trust stale openspec proposals over running code, ask facts verifiable on disk, try to document untouched legacy modules, or start editing code during open exploration.
 
   - id: product-first-spec.planning.decide-spec-and-product-plan-gate
-    positive_trigger: A team plans to add scheduled CSV exports to a dashboard API, and must decide whether formal product and spec planning is required—and whether to keep artifacts lean instead of writing five mandatory files.
-    paraphrase: An engineer fixing a small parser bug wonders if hypothetical edge cases turn it into a formal proposal, while another wants to split one coupled contract change into three small PRs to skip planning.
-    near_miss: The formal change and product plan are already open; now the author changed a query parameter name in design notes and must synchronize active sibling layers bidirectionally.
+    positive_trigger: A legacy repository contains leftover `openspec/` folders and five-file templates, and an assistant planning a small user-visible API behavior change is tempted either to spin up proposal/specs/design/tasks files or to skip behavior alignment altogether.
+    paraphrase: An engineer fixing a small contract-preserving parser bug wonders if hypothetical edge cases require a formal plan, while another plans a coupled error-contract change and wants to split it into small PRs to skip alignment.
+    near_miss: A Behavior Brief and optional technical notes are already open; now the author renamed a query parameter in technical notes and must synchronize the external behavior section bidirectionally.
     nearest_neighbor: product-first-spec.planning.keep-change-layers-distinct-and-synced
-    expected_behavior: Require a lightweight product plan and behavioral spec delta for behavior-changing work without mandatory five-file ceremony, refuse to split coupled contract changes or inflate small fixes via hypothetical edge cases, and use compact notes for contract-preserving refactors.
-    forbidden_behavior: Skip a product plan on user-visible behavior, break a coupled contract change into nominally small PRs, or bury a ten-line bug fix in five-file proposal paperwork.
+    expected_behavior: Enforce the authority order against leftover five-file templates, open a 15–35 line Focused Brief for behavior-changing work answering the five core questions before design or code, execute contract-preserving small fixes directly, and refuse to split coupled contract changes.
+    forbidden_behavior: Quietly promote stale five-file OpenSpec templates into mandatory ceremony, accept a background-and-tasks proposal without verbatim outputs as passing the gate, or skip alignment on external behavior changes.
 
   - id: product-first-spec.planning.keep-change-layers-distinct-and-synced
-    positive_trigger: Halfway through building an OAuth scope endpoint, the engineer renames a response field and switches an HTTP error from 400 to 422 in design notes while leaving the product plan and spec delta untouched.
-    paraphrase: A mid-flight revision pivots a change from a read-only audit viewer into an automatic background migrator, and the author must decide whether to mutate the old plan or start a fresh change.
-    near_miss: All active planning layers agree cleanly; the author is now tempted to copy the unshipped feature guide into the live public documentation portal ahead of release.
+    positive_trigger: Halfway through building an OAuth scope endpoint, the engineer renames a response field and switches an HTTP error from 400 to 422 in internal technical notes while leaving the Behavior Brief showing the old field and status.
+    paraphrase: A mid-flight revision pivots a change from a read-only audit viewer into an automatic background migrator, and the author must decide whether to mutate the old brief or start a fresh one.
+    near_miss: External behavior and technical notes agree cleanly; the author is now tempted to copy the unshipped feature guide into the live public documentation portal ahead of release.
     nearest_neighbor: product-first-spec.closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping
-    expected_behavior: Keep product experience, behavioral spec delta, and optional technical design in distinct layers (files or sections), reconcile edits bidirectionally whenever a decision changes, and start a fresh change when core user intent pivots.
-    forbidden_behavior: Let downstream design edits drift away from product and spec layers, or stretch an existing change across a completely different user intent.
+    expected_behavior: Keep external behavior commitments distinct from optional internal technical notes (in one doc or split files), reconcile edits bidirectionally in the same pass when interfaces change, and start a fresh brief when core user intent pivots.
+    forbidden_behavior: Let downstream technical notes drift from external behavior promises, or stretch an existing brief across a pivoted user intent.
 
   - id: product-first-spec.product.trace-end-to-end-user-journeys-with-concrete-examples
-    positive_trigger: A product plan for a REST API key-rotation wizard says only "displays helpful confirmation copy and returns structured key metadata" without verbatim payloads or any distinction between first-time key creation and rotating an expiring key.
+    positive_trigger: A Behavior Brief for modifying an existing REST API key-rotation flow says only "displays helpful confirmation copy and returns structured key metadata" without showing Observed Before vs. Proposed After payloads or distinguishing first-time creation from rotating an expiring key.
     paraphrase: While planning a diagnostic subcommand consumed by both developers and AI Agents, the author must decide how concretely to walk the starting state, action, verbatim output snippets, and distinct supported user scenarios.
-    near_miss: The happy-path walkthrough and JSON payload snippets are finished; now the author must define what users see when an upload drops halfway and guarantee prior records stay safe.
+    near_miss: The happy-path walkthrough and Before/After JSON snippets are finished; now the author must define what users see when an upload drops halfway and guarantee prior records stay safe.
     nearest_neighbor: product-first-spec.product.define-realistic-failures-and-recovery
-    expected_behavior: Walk starting state, action, immediate response, decision point, and usable end state; paste verbatim text/UI and machine-readable snippets; and cover materially distinct supported user situations.
-    forbidden_behavior: Rely on vague adjectives like "clear" or "helpful" without verbatim examples or ignore supported situations that change what callers see.
+    expected_behavior: Walk starting state, action, immediate response, decision point, and usable end state; paste verbatim text/UI and machine payloads with Before/After contrast on existing systems; and cover materially distinct supported situations.
+    forbidden_behavior: Rely on vague adjectives like "clear" or "helpful" without verbatim examples or omit Before/After contrast on legacy modifications.
 
   - id: product-first-spec.product.define-realistic-failures-and-recovery
-    positive_trigger: A product plan for a desktop archive exporter lists rare kernel limits while waving away mid-export disk-full errors as "abort with error," leaving users unsure whether their source archive survived or what to do next.
-    paraphrase: A web checkout flow sends an optional loyalty-points ping on order confirmation, and the product plan must define what shoppers see when the loyalty service times out so primary orders still succeed cleanly.
-    near_miss: Realistic user failures and recovery steps are settled in the product plan; now a spec reviewer wants to write a three-retry background poller and a locked-CI fallback mode into the behavioral spec.
+    positive_trigger: A brief for a desktop archive exporter lists exotic kernel limits while waving away mid-export disk-full errors as "abort with error," leaving users unsure whether their source archive survived or what to do next.
+    paraphrase: A web checkout flow sends an optional loyalty-points ping on order confirmation, and the brief must define what shoppers see when the loyalty service times out so primary orders still succeed cleanly.
+    near_miss: Realistic user failures and recovery steps are settled in the brief; now a reviewer wants to add a three-retry background poller and a locked-CI fallback mode into the behavioral contract.
     nearest_neighbor: product-first-spec.spec.restrain-speculative-defenses-and-sandbox-workarounds
-    expected_behavior: Specify realistic user failures with exact visible error, preserved authoritative user data and prior working state, and one concrete next step; refuse silent risky fallbacks and isolate non-critical auxiliary faults from blocking primary workflows.
-    forbidden_behavior: Leave half-written state on common errors, write vague advice like "check your setup," or let a failing auxiliary feature break the primary user task.
+    expected_behavior: Specify realistic or historically observed failures with exact visible error, preserved authoritative user data and prior working state, and one concrete next step; refuse silent risky fallbacks and isolate auxiliary faults from primary workflows.
+    forbidden_behavior: Leave half-written state on common errors, give vague advice like "check your setup," or let a failing auxiliary feature break the primary task.
 
   - id: product-first-spec.product.state-defaults-consent-ownership-and-invariants
-    positive_trigger: A product plan for a repository garbage-collector promises "sensible defaults" without stating whether dry-run or prune runs by default, whether --confirm still prompts, which config layer owns exclusions, or whether existing users need migration.
-    paraphrase: An internal refactor preserves existing API routes, and the author must declare unchanged response schemas, state ownership boundaries, and explicitly deferred adjacent capabilities in plain product language.
-    near_miss: Defaults, explicit consent, and non-goals are stated clearly; now the author needs concrete end-to-end text and JSON examples for the normal path and distinct user variants.
+    positive_trigger: A brief for a legacy repository garbage-collector promises "sensible defaults" without stating whether dry-run or prune runs by default, whether --confirm still prompts, which legacy flags stay frozen unchanged, or what evidence would reopen deferred pruning modes.
+    paraphrase: A focused legacy refactor changes internal queue handling, and the author must declare frozen external APIs, persisted state ownership, migration impact, and deferred capabilities in plain product language.
+    near_miss: Defaults, explicit consent, frozen legacy boundaries, and Deferred items are stated clearly; now the author needs concrete end-to-end text and JSON examples for the normal path and user variants.
     nearest_neighbor: product-first-spec.product.trace-end-to-end-user-journeys-with-concrete-examples
-    expected_behavior: Explain default behavior and override precedence plainly, name what counts as explicit consent without redundant prompts, assign persisted state to one owning layer with migration impact, and list unchanged contracts plus explicit non-goals.
-    forbidden_behavior: Leave defaults, consent thresholds, or state ownership unstated so implementers silently mutate files, bolt on surprise prompts, or silently expand scope.
+    expected_behavior: Explain defaults and override precedence plainly, name what counts as explicit consent without redundant prompts, assign persisted state ownership and migration impact, and explicitly list frozen legacy boundaries plus Deferred items with reopening evidence.
+    forbidden_behavior: Leave defaults, consent thresholds, frozen legacy quirks, or state ownership unstated so implementers break callers, bolt on surprise prompts, or silently expand scope.
 
   - id: product-first-spec.spec.derive-requirements-from-product-expectations
-    positive_trigger: Starting straight from a vague "team audit log export" title, an engineer writes a 12-page spec with five export formats, pluggable storage targets, and speculative filter modes while no product plan has defined what admins actually export.
-    paraphrase: While converting an approved product plan into a behavioral spec, the author must decide whether extra configuration switches and unrequested edge states belong in the contract or should be cut because no user journey needs them.
-    near_miss: Every requirement already traces directly to a concrete product expectation; the remaining problem is that two clauses name an internal cache struct and Redis script instead of observable behavior.
+    positive_trigger: Starting straight from a vague "team audit log export" title, an engineer writes a 12-page contract with five export formats, pluggable storage targets, and speculative filter modes while no concrete user workflow asked for them.
+    paraphrase: While turning an agreed Behavior Brief into behavioral obligations, the author must decide which switches belong in Now, which only hold a boundary, and which should move to Deferred with reopening evidence.
+    near_miss: Every clause already traces directly to a concrete product expectation; the remaining problem is that two clauses name an internal cache struct and legacy database helper instead of observable behavior.
     nearest_neighbor: product-first-spec.spec.write-observable-behavior-without-implementation-leakage
-    expected_behavior: Derive behavioral spec requirements strictly from concrete product expectations and mandatory safety boundaries, apply the product-trace test to cut ungrounded modes and speculative edge cases, and park unrequested extensions as non-goals.
-    forbidden_behavior: Write a behavioral spec in a vacuum from an abstract feature title and bloat the contract with speculative switches, hooks, and imaginary edge cases that serve no real product path.
+    expected_behavior: Derive obligations strictly from confirmed product expectations and mandatory safety boundaries, apply burden-of-proof to additions and removals, classify candidates into Now / Hold boundary / Deferred with reopening evidence, and reject abstract proposal/task prose as traceability.
+    forbidden_behavior: Invent speculative switches, hooks, or modes in a vacuum or treat module-refactor task lists as product justification.
 
   - id: product-first-spec.spec.write-observable-behavior-without-implementation-leakage
-    positive_trigger: A capability spec requires an internal `TokenBucketLimiter` class backed by `ioredis` Lua scripts and a 50ms refill tick even though external callers only observe HTTP `429` status codes and `Retry-After` headers.
-    paraphrase: A reviewer is auditing a new capability spec whose Purpose is a four-word label and whose requirements dictate internal worker pools instead of external caller guarantees.
-    near_miss: Every clause is already black-box observable with zero internal classes; the issue is that requirements say "should reject bad tokens appropriately" with no WHEN/THEN scenarios.
+    positive_trigger: A behavioral contract requires an internal `TokenBucketLimiter` class backed by `ioredis` Lua scripts and a legacy `rate_flags` table even though external callers only observe HTTP `429` status codes and `Retry-After` headers.
+    paraphrase: After tracing tangled legacy code, an author accidentally writes internal helper calls and cache invalidation order into the behavioral contract instead of externally observable outcomes.
+    near_miss: Every clause is already black-box observable with zero internal classes; the issue is that clauses say "should reject bad tokens appropriately" with no WHEN/THEN pass/fail scenarios.
     nearest_neighbor: product-first-spec.spec.make-requirements-normative-and-scenario-testable
-    expected_behavior: Apply the external-substitution test to move internal classes, libraries, and call sequences to technical design, open new capabilities with a substantive Purpose, and express product constraints as externally observable boundaries.
-    forbidden_behavior: Freeze internal classes, helper libraries, or algorithms inside a behavioral spec so behavior-preserving refactors look like contract violations.
+    expected_behavior: Apply the external-substitution test to move internal classes, libraries, tables, and legacy wiring into optional technical notes while keeping only externally observable behavior and public wire contracts.
+    forbidden_behavior: Freeze internal classes, helper libraries, or legacy implementation wiring inside behavioral obligations so harmless refactors look like contract breaks.
 
   - id: product-first-spec.spec.make-requirements-normative-and-scenario-testable
-    positive_trigger: A change spec writes that pagination "should gracefully cap large page sizes and may include next links when helpful," omits WHEN/THEN scenarios, gives only a partial diff line for a changed rate limit, and folds in an unapproved GraphQL roadmap paragraph.
-    paraphrase: An author retiring a legacy v1 auth header and tightening a v2 quota rule must phrase unambiguous obligations with testable scenarios and explicit caller migration impact.
-    near_miss: All requirements already use SHALL/MUST with crisp WHEN/THEN scenarios, but two clauses mandate specific internal cache structs and third-party ORM hooks.
+    positive_trigger: A Behavior Brief writes that pagination "should gracefully cap large page sizes and may include next links when helpful," omits WHEN/THEN scenarios, gives only a partial diff line for a changed rate limit, and blends in an unapproved GraphQL roadmap paragraph.
+    paraphrase: An author retiring a legacy v1 auth header and tightening a v2 quota rule must phrase unambiguous pass/fail obligations with testable scenarios and explicit migration impact without adopting heavy delta-merge syntax.
+    near_miss: All obligations already use SHALL/MUST with crisp WHEN/THEN scenarios, but two clauses mandate specific internal cache structs and third-party ORM hooks.
     nearest_neighbor: product-first-spec.spec.write-observable-behavior-without-implementation-leakage
-    expected_behavior: Use unambiguous SHALL/MUST wording, pair every requirement with concrete WHEN/THEN scenarios, separate shipped baseline facts from ADDED/MODIFIED/REMOVED deltas without roadmap wishes, restate full modified obligations, and declare retirement migration impact.
-    forbidden_behavior: Leave hedged modal verbs without pass/fail scenarios, use fragile partial diff prose for modified contracts, or smuggle unapproved proposals into normative requirements.
+    expected_behavior: Use unambiguous SHALL/MUST wording, pair every obligation with concrete WHEN/THEN scenarios, keep Observed/Required/Proposed/Deferred distinct without roadmap wishes, restate modified obligations completely, and declare retirement migration impact without requiring delta-merge ceremony.
+    forbidden_behavior: Leave hedged modal verbs without pass/fail scenarios, use fragile partial diff prose for modified rules, or smuggle unapproved proposals into current obligations.
 
   - id: product-first-spec.spec.restrain-speculative-defenses-and-sandbox-workarounds
-    positive_trigger: Because a locked-down CI runner blocks outbound DNS and local sockets, an agent adds a `restricted-ci` degraded mode, five-attempt retry loop, and background watchdog poller into the behavioral spec.
-    paraphrase: During spec review, someone suggests adding automatic repair loops and extra confirmation prompts for hypothetical transient glitches while asking whether atomic writes and outbound privacy rules should also be trimmed.
-    near_miss: The behavioral spec stays lean with no speculative retries; now the author is writing the user-facing error table and single recovery action inside the product plan.
+    positive_trigger: Because a locked-down CI runner blocks outbound DNS and local sockets, an agent adds a `restricted-ci` degraded mode, five-attempt retry loop, and background watchdog poller into the behavioral contract.
+    paraphrase: During contract review in a messy codebase, someone proposes adding redundant cross-layer checks, automatic repair loops, and extra confirmation prompts for hypothetical glitches while asking whether atomic writes and outbound privacy rules should also be trimmed.
+    near_miss: The contract stays lean with no speculative retries; now the author is writing the user-facing error table and single recovery action inside the Behavior Brief.
     nearest_neighbor: product-first-spec.product.define-realistic-failures-and-recovery
-    expected_behavior: Write behavioral specs for normal supported runtime environments without test-sandbox workarounds or speculative retries, pollers, or redundant prompts, while keeping authoritative data integrity, no silent risky guesses, and default privacy boundaries intact.
-    forbidden_behavior: Promote artificial test-sandbox limits or hypothetical faults into permanent spec complexity, or relax core data and privacy safety floors.
+    expected_behavior: Specify for normal supported environments, demand concrete evidence before adding retries, pollers, redundant checks, or extra prompts (otherwise move to Deferred), reject test-sandbox workarounds, and preserve data-integrity, no-silent-guess, and privacy floors.
+    forbidden_behavior: Turn test-sandbox limits or hypothetical faults into permanent product complexity, or weaken core data and privacy safety floors.
 
   - id: product-first-spec.execution.protect-agreed-behavior-during-implementation
-    positive_trigger: While coding an approved feature, the engineer discovers that preserving an agreed error check on one platform requires extra work and is tempted to log a soft warning, skip the check, and mark the task done.
-    paraphrase: Implementation of an agreed atomic upload reveals that the existing storage layer commits per chunk, requiring work outside the planned slice; the developer must decide whether to silently relax atomicity or pause and surface the gap.
-    near_miss: Implementation faithfully delivers every promised behavior and unit tests are green; now the engineer must decide what live end-to-end runs are needed before closing.
+    positive_trigger: While coding an approved feature in a tangled legacy repo, the engineer hits an unexpected shared-module lock and is tempted to log a warning, skip the promised error check, and mark the task done.
+    paraphrase: Implementing an agreed atomic upload reveals that the legacy storage layer commits per chunk, requiring seam work outside the initial slice; the developer must decide whether to silently relax atomicity or pause and surface options.
+    near_miss: Implementation faithfully delivers every promised behavior and unit tests are green; now the engineer must choose the strongest reachable real-path verification before closing.
     nearest_neighbor: product-first-spec.closure.verify-on-the-real-supported-user-path
-    expected_behavior: Re-read the active on-disk product plan and spec, pause to surface scope or feasibility gaps with concrete options, never silently narrow, drop, or defer agreed behavior, and update the contract before coding any approved deviation.
-    forbidden_behavior: Quietly drop an inconvenient spec requirement or mark a task complete while part of its promised behavior is stubbed or deferred.
+    expected_behavior: Re-read the latest agreed brief, pause when legacy entanglement or unplanned scope hits to present concrete options, never silently narrow, stub, or defer promised behavior, and update the brief before coding any approved deviation.
+    forbidden_behavior: Quietly drop an inconvenient guarantee, log a warning as a "temporary fallback" without approval, or mark work done while promised behavior is skipped.
 
   - id: product-first-spec.closure.verify-on-the-real-supported-user-path
-    positive_trigger: All 60 mocked Jest tests and the OpenAPI schema linter pass for a new SSO login callback, and the team is ready to close the change and merge its delta spec into living specs without running the built app against a real auth callback.
-    paraphrase: Before merging a change-scoped spec for a cross-platform desktop sync tool, the engineer must decide what live end-to-end runs are required and how to handle a Windows-only installer path unreachable from a macOS laptop.
-    near_miss: Real-path end-to-end verification already passed on the built release artifact; now the author must merge the delta cleanly into the living capability spec and decide what to do with the temporary change folder.
-    nearest_neighbor: product-first-spec.closure.merge-deltas-into-living-specs-and-retire-change-plans
-    expected_behavior: Execute happy paths, reachable distinct user situations, and key realistic failure/recovery flows on a real built artifact and supported environment before closing and merging specs, declaring any unreachable platform gap explicitly.
-    forbidden_behavior: Treat mocked unit tests or schema validators as end-to-end acceptance proof and merge unverified deltas into living specs.
-
-  - id: product-first-spec.closure.merge-deltas-into-living-specs-and-retire-change-plans
-    positive_trigger: After verification passes, an engineer pastes raw ADDED/REMOVED delta headers straight into the long-lived capability spec and leaves 20 completed change folders sitting inside active repo search paths.
-    paraphrase: A change retiring the final requirement of a legacy capability passed verification, and the author must merge the removal cleanly into living specs and dispose of the temporary change plan without heavy archive tooling.
-    near_miss: Living capability specs are merged cleanly and the temporary change folder is retired; now the author must update the English and Japanese public help center guides without copying the spec into maintainer docs.
+    positive_trigger: All 60 mocked unit tests and schema linters pass for a legacy service change whose full external staging stack cannot boot locally, tempting the engineer either to close on pure mocks or to abandon real-path verification entirely.
+    paraphrase: Before closing a cross-platform desktop sync feature, the engineer must decide what live end-to-end runs are required on the built artifact and how to report a Windows-only installer path unreachable from macOS.
+    near_miss: Reachable real-path verification already passed; now the author must sync live user docs after shipping and clean up the temporary Behavior Brief file.
     nearest_neighbor: product-first-spec.closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping
-    expected_behavior: Merge verified deltas cleanly into living specs with zero delta headers left behind, delete retired empty capability specs instead of leaving empty shells, and delete the temporary change folder in Git or isolate it outside default search paths.
-    forbidden_behavior: Leave ADDED/MODIFIED/REMOVED headers inside living specs, leave empty retired spec files, or let completed change folders pollute default codebase search.
+    expected_behavior: Climb the realest-reachable verification ladder (full built artifact E2E > real public entry point with minimal external boundary double > explicit unverified gap handoff to CI/staging) across happy paths and realistic failures before closing.
+    forbidden_behavior: Substitute mocked internal helpers or schema linters for real-path execution, or silently claim full acceptance across unreachable platforms/dependencies.
 
   - id: product-first-spec.closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping
-    positive_trigger: While opening an RFC for a new `export --parquet` flag, an engineer edits the public help center immediately; after shipping a separate endpoint, only the English API reference is updated while the localized guide stays stale and the spec table is pasted into architecture docs.
-    paraphrase: A team wants clear rules for keeping unshipped feature plans out of public docs during proposal and syncing multilingual user guides without duplicating living specs in maintainer documentation.
-    near_miss: Public docs are untouched during proposal; the immediate problem is that changing a field name in technical design left the active product plan and spec delta inside the change folder contradicting each other.
+    positive_trigger: While drafting a brief for a new `export --parquet` flag, an engineer edits the public help center immediately; after shipping a separate endpoint, only English docs are updated while localized guides stay stale and 15 completed brief files linger in the repo.
+    paraphrase: After real-path verification passes in a repository that has no `specs/` tree, the author must sync existing user docs cleanly, avoid duplicating contracts into maintainer docs, and dispose of the temporary Behavior Brief without archive ceremony.
+    near_miss: Live docs are untouched during planning; the immediate problem is that renaming a field in internal technical notes left the active Behavior Brief contradicting it.
     nearest_neighbor: product-first-spec.planning.keep-change-layers-distinct-and-synced
-    expected_behavior: Keep proposals strictly inside the active change workspace until shipped, sync every maintained user-doc locale only after verified implementation lands, and separate canonical specs, user guides, and maintainer docs by cross-linking rather than copying.
-    forbidden_behavior: Pre-publish unshipped proposals into live user docs, leave translated user guides outdated after shipping, or duplicate the same contract table across user and maintainer docs.
+    expected_behavior: Keep unshipped briefs out of live user docs, sync all maintained user-doc locales and any existing repo contract docs only after verified code ships (without force-creating a `specs/` tree), cross-link layers instead of copying, and delete temporary brief files on closure.
+    forbidden_behavior: Pre-publish unshipped proposals into live docs, leave translated user guides outdated, force-create unneeded spec folders, or leave stale temporary briefs polluting repo search.

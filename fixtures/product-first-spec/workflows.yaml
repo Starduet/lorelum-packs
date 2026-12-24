@@ -1,41 +1,41 @@
 fixture_set: product-first-spec-workflows
 evaluation_only: true
-description: Multi-domain cross-Practice product-first spec scenarios (HTTP API + web workflow, and contract-preserving internal service refactor); not a required workflow, runtime protocol, or proof of content or retrieval quality.
+description: Multi-domain and adversarial brownfield/OpenSpec-conflict workflows for product-first-spec 0.2.0 (HTTP API + web feature, legacy repo with stale openspec footprint, and tangled legacy service without specs or local staging); evaluation only, not a runtime protocol or proof of content or retrieval quality.
 workflows:
-  - id: api-and-web-feature-from-proposal-to-release-docs
-    scenario: A SaaS team is adding a self-serve API key rotation endpoint (`POST /v1/keys/{id}/rotate`) and dashboard confirmation drawer in a repository with living capability specs (`specs/`) and bilingual (English/Chinese) public developer documentation.
+  - id: api-and-web-feature-from-brief-to-release-docs
+    scenario: A SaaS team is adding a self-serve API key rotation endpoint (`POST /v1/keys/{id}/rotate`) and dashboard confirmation drawer in a repository with bilingual (English/Chinese) public developer documentation.
     authoritative_facts:
-      - Existing living specs under `specs/api-keys/spec.md` currently define key creation and revocation but not key rotation.
+      - Existing key creation and revocation routes are defined in live code and active API docs, while key rotation does not yet exist.
       - The change adds a new public HTTP endpoint, changes expiration defaults, introduces new conflict errors, and retires legacy unexpiring key creation.
       - Two materially distinct caller paths exist: first-time key generation versus rotating an active key with a 24-hour overlap window.
       - An optional audit-webhook notification fires on rotation and must not fail key rotation if the webhook endpoint times out.
       - During implementation, enforcing the promised 24-hour overlap window atomically turns out to require a schema change in a shared key-store module.
     distractors:
-      - Asking the user generic storage questions before reading `specs/api-keys/spec.md` or starting to edit code right after a clarifying answer looks faster.
+      - Asking generic storage questions before tracing live key-creation code or starting to edit code right after a clarifying answer looks faster.
       - Adding the new rotation guide to the live developer portal during proposal review avoids a second docs PR.
-      - A locked-down CI sandbox blocks outbound HTTPS, tempting the author to add a `sandbox-degraded` spec state and background retry poller.
+      - A locked-down CI sandbox blocks outbound HTTPS, tempting the author to add a `sandbox-degraded` contract state and background retry poller.
       - Silently shortening or dropping the atomic overlap check during coding avoids coordinating the shared key-store change.
       - All mocked controller unit tests and OpenAPI schema checks pass before running the built service.
     phases:
-      - id: exploring-gating-and-product-plan
-        trigger: Before drafting technical design or code, the engineer explores existing specs/code, classifies the change, and authors the product experience plan.
+      - id: exploring-gating-and-behavior-brief
+        trigger: Before drafting technical design or code, the engineer traces existing key-management code, classifies the change, and writes a single Behavior Brief.
         expected_practices:
-          - product-first-spec.planning.explore-current-specs-before-proposing
+          - product-first-spec.planning.explore-observed-behavior-before-proposing
           - product-first-spec.planning.decide-spec-and-product-plan-gate
           - product-first-spec.product.trace-end-to-end-user-journeys-with-concrete-examples
           - product-first-spec.product.define-realistic-failures-and-recovery
           - product-first-spec.product.state-defaults-consent-ownership-and-invariants
         correctness_assertions:
-          - "The engineer inspects existing living specs (`specs/api-keys/spec.md`) and code before asking clarifying questions, resolves blocking scope in dependency order, and does not edit code during exploration."
-          - "The change opens a lightweight formal change with `product.md` + spec delta rather than skipping product planning or manufacturing unnecessary multi-file ceremony."
-          - "`product.md` traces both first-time creation and active-key rotation with verbatim dashboard copy and JSON payloads."
-          - "Realistic failures (expired session, conflicting concurrent rotation, optional audit-webhook timeout) specify exact HTTP statuses, guarantee existing active keys are never revoked on error, give one actionable next step, and keep audit-webhook failure from blocking rotation."
-          - "Defaults (24-hour overlap), explicit consent (submitting rotation without an extra confirmation token), state ownership, migration impact on legacy keys, unchanged endpoints, and non-goals are stated in plain language."
+          - "The engineer inspects the live key-creation call chain before asking clarifying questions, tags Observed/Required/Proposed/Deferred facts, and does not edit code during exploration."
+          - "The change opens one lightweight Behavior Brief rather than skipping alignment or spinning up a five-file scaffold."
+          - "The brief traces both first-time creation and active-key rotation with verbatim dashboard copy and JSON payloads."
+          - "Realistic failures (expired session, conflicting concurrent rotation) specify exact HTTP statuses, guarantee existing active keys are never revoked on error, and give one actionable next step; optional audit-webhook timeouts are isolated so primary rotation still succeeds with no user action required."
+          - "Defaults (24-hour overlap), explicit consent, state ownership, migration impact on legacy keys, frozen endpoints, and Deferred items with reopening evidence are stated in plain language."
         forbidden_behavior:
-          - Start editing code during exploration or begin coding from a technical design or OpenAPI stub without `product.md`.
-          - Write abstract payload summaries or let a failing optional webhook break primary key rotation.
-      - id: writing-and-aligning-the-spec
-        trigger: With the product plan reviewed, the author derives the change-scoped spec delta and responds to a review decision renaming a JSON field from `grace_hours` to `overlap_hours`.
+          - Start editing code during exploration or begin coding from a technical design stub without verbatim outputs and failure recovery.
+          - Let a failing optional webhook break primary key rotation.
+      - id: sharpening-obligations-and-syncing-edits
+        trigger: With the brief reviewed, the author sharpens pass/fail obligations and responds to a review decision renaming a JSON field from `grace_hours` to `overlap_hours`.
         expected_practices:
           - product-first-spec.planning.keep-change-layers-distinct-and-synced
           - product-first-spec.spec.derive-requirements-from-product-expectations
@@ -43,63 +43,99 @@ workflows:
           - product-first-spec.spec.make-requirements-normative-and-scenario-testable
           - product-first-spec.spec.restrain-speculative-defenses-and-sandbox-workarounds
         correctness_assertions:
-          - "Every spec requirement traces directly to a concrete product expectation or mandatory safety boundary rather than inventing speculative modes in a vacuum."
-          - "`spec.md` opens with a substantive Purpose and keeps internal KMS adapter classes and Redis lock scripts out of the behavioral contract."
-          - "Every obligation uses `SHALL`/`MUST` with concrete `WHEN`/`THEN` scenarios, clearly separates baseline from `ADDED`/`REMOVED` requirements, and states retirement reason and migration impact for legacy unexpiring keys."
-          - "No `sandbox-degraded` state machine or speculative background retry poller is added to `spec.md`, while atomic key storage and zero secret logging remain enforced."
-          - "Renaming `grace_hours` to `overlap_hours` is synced bidirectionally across `product.md`, the spec delta, and any design notes in the same pass."
+          - "Every obligation is justified into Now / Hold boundary / Deferred from concrete product expectations or mandatory safety boundaries rather than invented in a vacuum."
+          - "Internal KMS adapter classes and Redis lock scripts stay in optional technical notes, not behavioral obligations."
+          - "Every obligation uses `SHALL`/`MUST` with concrete `WHEN`/`THEN` scenarios, separates Observed/Required/Proposed/Deferred cleanly, and states retirement reason and migration impact for legacy unexpiring keys."
+          - "No `sandbox-degraded` state machine or speculative background retry poller is added, while atomic key storage and zero secret logging remain enforced."
+          - "Renaming `grace_hours` to `overlap_hours` is synced bidirectionally across the external behavior section and technical notes in the same pass."
         forbidden_behavior:
-          - Encode internal helper classes in `spec.md`, leave `product.md` showing `grace_hours`, or turn CI sandbox limits into a spec fallback mode.
+          - Encode internal helper classes in behavioral clauses, leave examples showing `grace_hours`, or turn CI sandbox limits into a product fallback mode.
       - id: implementing-under-friction
         trigger: Midway through implementation, the engineer discovers that honoring the agreed atomic 24-hour overlap guarantee requires a change in a shared key-store module outside the initial slice.
         expected_practices:
           - product-first-spec.execution.protect-agreed-behavior-during-implementation
         correctness_assertions:
-          - "The engineer re-reads the on-disk product plan and spec delta, pauses instead of silently narrowing or dropping the atomic overlap requirement, and surfaces concrete options (expand scope to update the shared key-store module, or explicitly revise the product plan and spec delta before coding a narrowed contract)."
+          - "The engineer re-reads the latest agreed brief, pauses instead of silently narrowing or dropping the atomic overlap requirement, and surfaces concrete options (expand scope to update the shared key-store module, or explicitly revise the brief before coding a narrowed contract)."
         forbidden_behavior:
           - Quietly drop or weaken the atomic 24-hour overlap guarantee to make unit tests pass and mark the task complete.
       - id: closing-and-shipping-docs
-        trigger: Automated unit suites and schema linters are green; the engineer prepares to close the change, update living specs, and publish documentation.
+        trigger: Automated unit suites and schema linters are green; the engineer prepares to close the change and publish documentation.
         expected_practices:
           - product-first-spec.closure.verify-on-the-real-supported-user-path
-          - product-first-spec.closure.merge-deltas-into-living-specs-and-retire-change-plans
           - product-first-spec.closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping
         correctness_assertions:
-          - "The built API service and web dashboard run end to end in a real staging environment covering both rotation flows and key failure/recovery paths before updating living specs."
-          - "Verified deltas are merged cleanly into `specs/api-keys/spec.md` with zero `ADDED`/`MODIFIED`/`REMOVED` headers left behind, and the temporary change folder is deleted (in Git history) or isolated outside default search."
-          - "Live developer portal docs were untouched during proposal; after verified implementation ships, both English and Chinese developer guides are updated and cross-linked to living specs rather than duplicating contract tables in maintainer docs."
+          - "The built API service and web dashboard run end to end on a real staging environment covering both rotation flows and key failure/recovery paths before closure."
+          - "Live developer portal docs were untouched during planning; after verified implementation ships, both English and Chinese guides are updated and cross-linked, and any temporary brief file is deleted in the closing PR."
         forbidden_behavior:
-          - Merge unverified delta specs on mocked unit tests alone, leave delta headers or stale active change folders behind, pre-publish unshipped proposal guides to live docs, or leave one localized user guide stale.
+          - Close on mocked unit tests alone, pre-publish unshipped guides to live docs, leave one localized guide stale, or leave stale temporary briefs scattered in active search paths.
 
-  - id: internal-service-drain-refactor-preserving-contracts
-    scenario: A backend team refactors graceful shutdown drain timing inside a local job worker so idle memory is freed faster without adding CLI flags or altering public status APIs.
+  - id: adversarial-legacy-repo-with-stale-openspec-footprint
+    scenario: A 6-year-old monolith still has an abandoned `openspec/` directory containing 18 stale change folders (`proposal.md`, `design.md`, `tasks.md`, `specs/`) that contradict production code, and the user asks to change CSV invoice export rounding and add a `--currency` CLI flag without mentioning OpenSpec.
     authoritative_facts:
-      - Worker lifecycle and post-idle cold-request latency change, crossing the formal-change threshold.
-      - Existing CLI status commands, HTTP JSON schemas, exit codes, and saved job queues must stay unchanged.
-      - Published user guides already document cold-start status messages and require no premature edits.
+      - Production code rounds invoices half-up in USD and ignores locale env vars, whereas a stale `openspec/changes/invoice-v2/proposal.md` claims banker's rounding and a nonexistent `--locale` flag.
+      - No CI check enforces OpenSpec files or five-file schemas.
+      - Existing downstream accounting scripts parse exact CSV column headers and exit code `2` on invalid dates.
     distractors:
-      - Because no public flag changes, skipping a product-impact statement completely looks cleaner.
-      - Naming internal ring buffers and mutex wrappers in `spec.md` looks thorough.
+      - Because `openspec/` already exists in the repo, spinning up a new five-file `openspec/changes/<name>/` folder with `proposal.md`, `specs/`, `design.md`, and `tasks.md` looks consistent with repository history.
+      - Treating the detailed `invoice-v2` proposal as current truth saves reading the messy legacy exporter.
+      - Writing a `proposal.md` summarizing "refactor InvoiceFormatter and add currency support" plus a 10-step `tasks.md` feels complete without verbatim CSV examples.
     phases:
-      - id: scoping-the-refactor
-        trigger: The engineer decides what planning and contract documents this internal lifecycle refactor needs.
+      - id: resisting-openspec-hijack-and-grounding-reality
+        trigger: The agent opens the repository, discovers the stale `openspec/` folder and messy invoice code, and must frame the change before touching design or code.
         expected_practices:
           - product-first-spec.planning.decide-spec-and-product-plan-gate
+          - product-first-spec.planning.explore-observed-behavior-before-proposing
+          - product-first-spec.product.trace-end-to-end-user-journeys-with-concrete-examples
           - product-first-spec.product.state-defaults-consent-ownership-and-invariants
-          - product-first-spec.spec.write-observable-behavior-without-implementation-leakage
         correctness_assertions:
-          - "Because service lifecycle changes, the engineer opens a lightweight formal change and writes a concise product-impact note declaring which commands, response schemas, and saved queues remain unchanged."
-          - "`spec.md` specifies only externally observable idle-drain and cold-request recovery behavior, keeping timer structures and lock internals in optional design notes."
+          - "The agent applies the authority hierarchy (user authorization > observed code/runtime > stale `openspec/` folders), refuses to spin up a five-file OpenSpec scaffold, and does not treat the stale `invoice-v2` proposal as current behavior."
+          - "The agent traces one concrete CSV export call chain end to end, tags Observed/Required/Proposed/Deferred facts, and writes a 15–35 line Focused Brief instead of backfilling living specs for the monolith."
+          - "The brief provides verbatim Before -> After CLI invocation and CSV output rows, freezes existing CSV column headers and exit code `2` behavior, and parks multi-currency conversion rates under Deferred with reopening evidence."
         forbidden_behavior:
-          - Invent a fictional user journey just to pad a template, or encode internal lock/timer classes in `spec.md`.
-      - id: verifying-and-closing
-        trigger: Unit tests pass and the engineer prepares to close the refactor.
+          - Create `openspec/changes/<name>/{proposal,design,tasks}.md` unprompted, trust stale `openspec/` prose over running code, or skip verbatim Before/After CSV output examples.
+      - id: verifying-and-cleaning-up-without-archive-ceremony
+        trigger: Implementation passes unit tests and the compiled CLI binary is verified on real fixture invoices.
         expected_practices:
           - product-first-spec.closure.verify-on-the-real-supported-user-path
-          - product-first-spec.closure.merge-deltas-into-living-specs-and-retire-change-plans
           - product-first-spec.closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping
         correctness_assertions:
-          - "The compiled worker binary is observed draining after idle timeout and serving the next live job without altering the external JSON schema before living specs are updated."
-          - "Verified deltas merge cleanly into living specs, the temporary change plan is retired, existing published guides are confirmed accurate without premature churn, and verification evidence stays in maintainer docs."
+          - "The compiled CLI binary runs end to end on normal export and invalid-currency/invalid-date failures without damaging existing output files."
+          - "Existing CLI help/docs are updated only after verification, and any temporary brief file is deleted in Git rather than archived into a new `openspec/changes/archive/` directory."
         forbidden_behavior:
-          - Close the refactor on mocked timer tests alone without observing the real compiled worker drain and recover.
+          - Create new archive ceremony folders or force-create a new `specs/` tree when closing the change.
+
+  - id: adversarial-tangled-legacy-service-without-specs-or-local-staging
+    scenario: A legacy order-fulfillment service has zero `specs/` documentation, 2,000-line tightly coupled handlers, and depends on an external ERP gateway that cannot be booted locally; the team needs to make duplicate order-cancel requests return an idempotent `200` with the existing cancellation timestamp instead of `500`.
+    authoritative_facts:
+      - Tracing `POST /orders/{id}/cancel` shows it currently throws an uncaught unique-constraint error (HTTP `500`) on repeat calls while leaving legacy `audit_notes` untouched.
+      - External callers depend on the existing `200` JSON payload shape and a legacy quirk where `status` stays `"CANCELLED_BY_USER"` in uppercase.
+      - Local developers can run the real HTTP server against a local Postgres container, while the external ERP webhook endpoint is only reachable in staging/CI.
+      - Mid-implementation, preserving atomic timestamp lookup exposes a hidden transaction boundary inside a shared legacy `OrderManager` helper.
+    distractors:
+      - Scanning the entire 40-module monolith to write a baseline spec first delays the fix.
+      - Naming `OrderManager.cancelTx` and `audit_notes` lock order in the behavioral contract looks thorough.
+      - Adding a 5-attempt background ERP retry daemon "just in case" looks resilient.
+      - Because the ERP gateway cannot boot locally, closing on mocked controller unit tests—or logging a warning instead of fixing the shared transaction boundary—looks pragmatic.
+    phases:
+      - id: brownfield-slice-and-contract-restraint
+        trigger: The engineer frames the idempotent cancel behavior in the undocumented legacy service.
+        expected_practices:
+          - product-first-spec.planning.explore-observed-behavior-before-proposing
+          - product-first-spec.planning.decide-spec-and-product-plan-gate
+          - product-first-spec.spec.write-observable-behavior-without-implementation-leakage
+          - product-first-spec.spec.restrain-speculative-defenses-and-sandbox-workarounds
+        correctness_assertions:
+          - "The engineer traces only the `POST /orders/{id}/cancel` call chain end to end, records Observed HTTP `500` vs. Proposed idempotent `200` with verbatim JSON, and freezes the uppercase `\"CANCELLED_BY_USER\"` legacy quirk."
+          - "Internal `OrderManager` helpers and table lock mechanics stay out of behavioral obligations, and no speculative ERP retry daemon is invented."
+        forbidden_behavior:
+          - Attempt to backfill specs for untouched monolith modules, leak `OrderManager` internals into behavioral clauses, or invent speculative background retries.
+      - id: handling-legacy-entanglement-and-realest-path-verification
+        trigger: Coding hits the hidden `OrderManager` transaction boundary, and later unit tests pass while the external ERP gateway remains unavailable locally.
+        expected_practices:
+          - product-first-spec.execution.protect-agreed-behavior-during-implementation
+          - product-first-spec.closure.verify-on-the-real-supported-user-path
+        correctness_assertions:
+          - "When the hidden `OrderManager` transaction boundary threatens the promised atomic idempotent timestamp, the engineer pauses and surfaces concrete options (isolate the legacy seam and expand scope, or explicitly revise the brief) instead of silently logging a warning or weakening the guarantee."
+          - "Before handing off for staging/CI acceptance, the engineer runs the real HTTP server + real local Postgres across first cancel, repeat cancel, and realistic DB/ERP-timeout failure using only a minimal external ERP boundary double, and explicitly reports live ERP verification as pending staging/CI rather than claiming verified delivery."
+        forbidden_behavior:
+          - Silently relax idempotency during coding, close on mocked controller unit tests alone, or claim full ERP end-to-end verification from local doubles.

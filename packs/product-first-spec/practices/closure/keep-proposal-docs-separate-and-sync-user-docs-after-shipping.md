@@ -1,37 +1,43 @@
 ---
 anti_patterns:
-  - description: Publishing proposed commands or APIs into live user documentation before implementation lands causes users to run nonexistent workflows, while shipping without updating every user-doc locale—or copy-pasting the full spec into maintainer docs—creates immediate documentation drift.
+  - description: Publishing proposed commands or APIs into live user docs before code lands causes users to run nonexistent workflows, while leaving temporary change briefs scattered in active search paths or forgetting localized user docs creates immediate drift and misleads future Agents.
     id: product-first-spec.closure.premature-or-unsynced-documentation-lifecycle
-    name: Proposals published prematurely or user docs left stale after shipping
+    name: Premature doc publishing, stale user docs, or uncleaned temporary briefs
     severity: warn
-applies_when: deciding whether to edit published user documentation (website guides, API docs, localized user pages) during a proposal or after implementation ships, and how published user docs, maintainer docs, and canonical specs should avoid duplicating the same contract
+applies_when: deciding whether to edit live user documentation during planning versus after shipping, syncing existing repository docs or specs after real-path verification passes, and cleaning up temporary Behavior Brief files without heavy archive tooling
 id: product-first-spec.closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping
 severity: warn
 stage: closure
 tech_stack:
   - spec-driven-development
-title: Keep Proposals Out of Published Docs Until Shipped, Then Sync Cleanly
+title: Keep Proposals Out of Live Docs, Sync Shipped Docs, and Clean Up Temporary Briefs
 ---
 
-**Decision:** Keep unshipped proposals strictly inside the active change workspace, synchronize
-every maintained published user-doc surface (including all locales) only after verified
-implementation ships, and separate canonical specs, user guides, and maintainer docs by
-cross-linking rather than copying.
+**Decision:** Keep unshipped Behavior Briefs out of live user documentation, update every maintained
+user-doc surface (and any existing repo contract doc) only after verified code ships, link doc
+layers instead of duplicating them, and delete temporary brief files on closure so stale proposals
+never pollute future search.
 
-- **Keep proposals out of live user docs:** During proposal and coding, keep product plans,
-  proposals, and delta specs inside the active change workspace. Never edit live website docs, user
-  guides, API references, or quickstarts to present unshipped commands, flags, or endpoints as
-  already available.
-- **Sync all maintained user-doc surfaces after shipping:** Once implementation is verified and
-  lands, update every affected published user guide—across all maintained locales (e.g., English and
-  Chinese)—to match the actually shipped behavior and outputs.
-- **Link across the three doc layers instead of duplicating contracts:**
-  - _Canonical living specs:_ single authority for externally observable obligations.
-  - _Published user docs:_ task-oriented guides for real supported workflows.
-  - _Maintainer docs:_ internal APIs, architecture rationale, and verification evidence. Link across
-    layers rather than copy-pasting requirement tables that drift on the next change.
+- **Keep unshipped briefs out of live user docs:** During planning and coding, keep the Behavior
+  Brief in the PR description, conversation, or a temporary workspace draft. Never edit live website
+  docs, quickstarts, or API references to present unshipped commands, flags, or endpoints as already
+  available.
+- **Sync maintained docs only after verification lands:** Once verified code ships, update every
+  affected user guide across all maintained locales (e.g., English and Chinese) to match the
+  actually shipped behavior and verbatim outputs. If the repository already maintains long-lived
+  capability/contract docs, update only the affected current statements cleanly—never leave delta
+  headers behind, and never force-create a new `specs/` tree where the repo does not maintain one.
+- **Link doc layers instead of copying contracts:** Keep user guides (task-oriented workflows), any
+  existing contract/reference docs (observable obligations), and maintainer docs (internal
+  architecture and verification evidence) separate and cross-linked rather than copy-pasting
+  requirement tables that drift.
+- **Retire temporary briefs cleanly (plain Git, zero archive ceremony):** Delete any temporary brief
+  Markdown file in the closing PR once shipped docs are updated—Git history and the PR body preserve
+  provenance without leaving dozens of completed change folders for future Agents to mistake as
+  current truth. If a change is abandoned unshipped, delete its temporary draft without touching
+  live docs.
 
 **Limits:** When a repo builds a clearly labeled preview site from an unmerged implementation PR
-branch, updating user docs in that implementation PR alongside verified code is fine—just never
-publish unimplemented proposal prose ahead of code. Contract-preserving internal refactors need no
-user-doc edits beyond confirming existing guides remain accurate.
+branch, updating user docs in that PR alongside verified code is fine—just never publish
+unimplemented proposals ahead of code. Contract-preserving internal refactors need no user-doc edits
+beyond confirming existing guides remain accurate.

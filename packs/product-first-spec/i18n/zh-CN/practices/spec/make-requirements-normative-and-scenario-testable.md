@@ -1,26 +1,24 @@
-# 用无歧义规范词与可判定场景编写规格及完整增量
+# 用无歧义义务和具体 WHEN/THEN 场景写出可判定契约
 
-**决策：** 用无歧义的 `SHALL`/`MUST` 写清每条行为义务，每条需求配具体 `WHEN`/`THEN`
-场景，严格区分现行基线与提议增量（排除未批准路线图），并让 `MODIFIED` 自包含、`REMOVED`
-交代迁移影响。
+**决策：** 让每条行为承诺都能客观判定通过或失败（禁用含糊措辞），清晰分开
+`Observed`/`Required`/`Proposed`/`Deferred`
+状态，修改规则时完整重写，移除行为时写清迁移影响——正式契约条款使用 `SHALL`/`MUST` 与 `WHEN`/`THEN`
+场景，聚焦存量简报则可直接用等价的具体 Before→After 输入输出检查替代重型格式。
 
-- **只用无歧义规范词：** 强制义务用 `SHALL`/`MUST`，禁止用 `SHALL NOT`/`MUST NOT`；把
-  `should`、`may`、“尽量”“适当时”“合理处理”替换成可观察的触发条件。
-- **每条需求配可测试场景：** 至少配一个具名场景（`#### Scenario: ...`），写明
-  **WHEN**（外部触发/输入/状态）与
-  **THEN**（外部输出、状态变化、HTTP 状态码或退出码），让评审者无需追问就能客观判定通过或失败。
-- **区分基线与增量，拒绝未批准计划：** 清晰区分现行已上线基线与本次提议的
-  `ADDED`/`MODIFIED`/`REMOVED` 变更；绝不把未批准的 ADR、路线图设想或历史归档塞进规范条款。
-- **`MODIFIED` 自包含、`REMOVED` 明示迁移：** `MODIFIED`
-  必须完整重述变更后的整条需求与场景，不写脆弱的补丁句（如“同时支持 X”）；`REMOVED`
-  必须说明下线原因以及老调用方/存量数据的迁移影响。需要骨架时复制
-  [行为规格模板](resource:assets/behavioral-spec-template.md)。
+- **只用可判定措辞：**
+  把含糊词（“应当”“可以”“最好”“合适时”“优雅地”）替换成精确的可观察条件；正式契约条款使用
+  `SHALL`/`MUST` 与 `SHALL NOT`/`MUST NOT`。
+- **按简报尺度配具体判定检查：** 正式或多分支契约写出明确的 **WHEN**（可观察触发、输入或起始状态）与
+  **THEN**（可观察输出、状态变化、HTTP 状态码或退出码）。对于聚焦的存量简报，只要具体 Before→After 输入输出样例已能客观判定通过或失败即可，无需反过来硬写正式多节规格。
+- **分开证据状态，排除未批准路线图：** 保持 `Observed` 基线事实、`Required`/`Proposed` 现行义务与
+  `Deferred` 想法边界分明，绝不把未批准的路线图设想、Proposed ADR 或历史归档混进当期义务。
+- **改动完整重述，移除说明迁移：**
+  修改既有规则时，完整写出改动后的义务与存续场景，绝不用脆弱的差量描述（如“同时支持 X”）。移除既有行为时，写明原因以及对现有调用方或存量数据的迁移影响。
 
-**示例：** `## ADDED Requirements` —— _`POST /v1/webhooks` SHALL 在未传 `replace: true` 时拒绝重复
-`name`。_ `#### Scenario: 拒绝重名` —— **WHEN** `invoice-paid` 已存在且省略 `replace`，**THEN**
-返回 HTTP `409` 并保持原订阅不变。`## REMOVED Requirements` —— _旧版 `http://` 注册_（**原因：**
-明文暴露负载；**迁移：** 存量订阅运行至下线日，新建强制要求 `https://`）。
+**示例：** _义务：_ 未传 `replace: true` 时，`POST /v1/webhooks` SHALL 拒绝重名 `name`。_场景：_
+**WHEN** `invoice-paid` 已存在且省略 `replace`，**THEN** 返回 HTTP `409`
+并保持现有 webhook 不变。_移除：_ 下线旧 `http://` webhook 地址（**原因：** 明文风险；**迁移：**
+存量继续运行至下线日，新注册强制 `https://`）。
 
-**边界：** 调用方可选行为放进 `WHEN` 条件里，系统义务本身仍保持规范词（如
-`WHEN 省略 format，THEN SHALL 返回 application/json`）。正文可用团队协作语言，按仓库惯例保留
-`SHALL`/`MUST`、`WHEN`/`THEN`、`#### Scenario:` 结构标记。
+**边界：** 把调用方可选输入放进 `WHEN`，让系统义务保持硬性（如
+`WHEN 省略 format，THEN 返回 application/json`）。若仓库本身已维护带自有标记的长期规格文件，仅在收口更新时顺应其格式，绝不因此引入多文件脚手架。
