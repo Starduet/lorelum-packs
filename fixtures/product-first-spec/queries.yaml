@@ -249,7 +249,7 @@ queries:
   - id: execution.protect-agreed-behavior-during-implementation.p1
     kind: positive
     expect: product-first-spec.execution.protect-agreed-behavior-during-implementation
-    text: "while coding an approved mobile offline-sync feature in legacy code, conflict rollback turned out harder than expected; can I quietly log a warning, defer rollback to later, and mark the task done?"
+    text: "while coding an approved mobile offline-sync feature in legacy code, conflict rollback turned out much harder than expected; can I quietly skip rollback for now, note a TODO in code, and mark the milestone finished?"
   - id: execution.protect-agreed-behavior-during-implementation.p2
     kind: positive
     expect: product-first-spec.execution.protect-agreed-behavior-during-implementation
@@ -277,7 +277,7 @@ queries:
   - id: closure.verify-on-the-real-supported-user-path.p2
     kind: positive
     expect: product-first-spec.closure.verify-on-the-real-supported-user-path
-    text: "our messy legacy backend cannot spin up the full third-party payment staging stack locally; how do I still run the real HTTP router and DB layer with minimal boundary doubles and report the unverified gap instead of falling back to pure mocks?"
+    text: "in our messy legacy backend, unit tests are green and the app server plus local Postgres boot fine on my laptop, but the third-party payment gateway only runs in staging; what should I execute before wrap-up and what can I honestly sign off on?"
   - id: closure.verify-on-the-real-supported-user-path.p3
     kind: positive
     expect: product-first-spec.closure.verify-on-the-real-supported-user-path

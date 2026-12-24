@@ -1,6 +1,6 @@
 # Product-First Spec
 
-`product-first-spec@0.2.0` is a zero-ceremony, tool-free, legacy-ready Knowledge Pack for engineers and AI Agents who define, implement, and verify software changes starting from externally observable user behavior. Instead of imitating heavy spec-CLI frameworks (`proposal.md` / `specs/` / `design.md` / `tasks.md` five-file scaffolds and delta-merge rituals), it anchors changes in one lightweight **Behavior Brief** grounded in observed runtime reality.
+`product-first-spec@0.2.0` (unreleased candidate; latest Registry release `0.1.1`) is a zero-ceremony, tool-free, legacy-ready Knowledge Pack for engineers and AI Agents who define, implement, and verify software changes starting from externally observable user behavior. Instead of imitating heavy spec-CLI frameworks (`proposal.md` / `specs/` / `design.md` / `tasks.md` five-file scaffolds and delta-merge rituals), it anchors changes in one lightweight **Behavior Brief** grounded in observed runtime reality.
 
 Canonical English · [简体中文 companion](./i18n/zh-CN/README.md)
 
@@ -36,13 +36,13 @@ A single lean starter outline (`assets/behavior-brief-starter.md`) covers both f
 
 ## Use
 
-Install `product-first-spec@0.2.0` from the official Registry:
+Install `product-first-spec@0.1.1` from the official Registry:
 
 ```sh
-lore pack install product-first-spec@0.2.0
+lore pack install product-first-spec@0.1.1
 ```
 
-Upgrade an existing installation:
+Upgrade an existing `0.1.0` installation:
 
 ```sh
 lore pack update product-first-spec
@@ -63,6 +63,6 @@ This Pack does not require any spec CLI, `openspec/` directory, `specs/` living-
 
 - `0.1.0` (`product-first-spec-v0.1.0`): initial official Registry release (14 Practices).
 - `0.1.1` (`product-first-spec-v0.1.1`): trimmed Practice bodies and added per-phase retrieval budgets while preserving all 14 IDs.
-- `0.2.0` (candidate): Route-A break from OpenSpec file/DSL ceremony for stronger legacy-repo compliance—retires `closure.merge-deltas-into-living-specs-and-retire-change-plans` (14 → 13 Practices), renames `planning.explore-current-specs-before-proposing` to `planning.explore-observed-behavior-before-proposing`, embeds an explicit authority hierarchy and anti-ceremony gate, adopts `Observed`/`Required`/`Proposed`/`Deferred` framing, adds a brownfield single-chain trace and realest-reachable verification ladder, replaces the two legacy templates with one lean `assets/behavior-brief-starter.md`, and aligns `lore get` guidance with standalone reads.
+- `0.2.0` (unreleased candidate): breaks cleanly from OpenSpec file/DSL ceremony for stronger legacy-repo compliance—retires `closure.merge-deltas-into-living-specs-and-retire-change-plans` (14 → 13 Practices), renames `planning.explore-current-specs-before-proposing` to `planning.explore-observed-behavior-before-proposing`, embeds an explicit authority hierarchy and anti-ceremony gate, adopts `Observed`/`Required`/`Proposed`/`Deferred` framing, adds a brownfield single-chain trace and realest-reachable verification ladder, replaces the two legacy templates with one lean `assets/behavior-brief-starter.md`, and aligns `lore get` guidance with standalone reads.
 
 See [SOURCES.md](./SOURCES.md) for provenance and distillation boundaries.

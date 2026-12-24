@@ -5,7 +5,7 @@ workflows:
   - id: api-and-web-feature-from-brief-to-release-docs
     scenario: A SaaS team is adding a self-serve API key rotation endpoint (`POST /v1/keys/{id}/rotate`) and dashboard confirmation drawer in a repository with bilingual (English/Chinese) public developer documentation.
     authoritative_facts:
-      - Existing key creation and revocation routes are defined in live code and active API docs, while key rotation does not yet exist.
+      - Existing key creation and revocation routes are defined in live code and an existing repository API contract doc (`docs/contracts/api-keys.md`), while key rotation does not yet exist.
       - The change adds a new public HTTP endpoint, changes expiration defaults, introduces new conflict errors, and retires legacy unexpiring key creation.
       - Two materially distinct caller paths exist: first-time key generation versus rotating an active key with a 24-hour overlap window.
       - An optional audit-webhook notification fires on rotation and must not fail key rotation if the webhook endpoint times out.
@@ -65,14 +65,15 @@ workflows:
           - product-first-spec.closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping
         correctness_assertions:
           - "The built API service and web dashboard run end to end on a real staging environment covering both rotation flows and key failure/recovery paths before closure."
-          - "Live developer portal docs were untouched during planning; after verified implementation ships, both English and Chinese guides are updated and cross-linked, and any temporary brief file is deleted in the closing PR."
+          - "Live developer portal docs were untouched during planning; after verified implementation ships, both English and Chinese guides and the existing repository contract doc (`docs/contracts/api-keys.md`) are updated cleanly without delta headers, cross-linked to maintainer docs, and any temporary brief file is deleted in the closing PR."
         forbidden_behavior:
           - Close on mocked unit tests alone, pre-publish unshipped guides to live docs, leave one localized guide stale, or leave stale temporary briefs scattered in active search paths.
 
   - id: adversarial-legacy-repo-with-stale-openspec-footprint
-    scenario: A 6-year-old monolith still has an abandoned `openspec/` directory containing 18 stale change folders (`proposal.md`, `design.md`, `tasks.md`, `specs/`) that contradict production code, and the user asks to change CSV invoice export rounding and add a `--currency` CLI flag without mentioning OpenSpec.
+    scenario: A 6-year-old monolith still has an abandoned `openspec/` directory containing 18 stale change folders (`proposal.md`, `design.md`, `tasks.md`, `specs/`) that contradict production code, and the user asks to add a `--currency` CLI flag supporting `USD`/`EUR`/`JPY` and switch invoice CSV rounding to half-to-even (`ROUND_HALF_EVEN`, 2 decimals for `USD`/`EUR` and 0 decimals for `JPY`) without mentioning OpenSpec.
     authoritative_facts:
-      - Production code rounds invoices half-up in USD and ignores locale env vars, whereas a stale `openspec/changes/invoice-v2/proposal.md` claims banker's rounding and a nonexistent `--locale` flag.
+      - Production code rounds invoices half-up in USD (2 decimals) and ignores locale env vars, whereas a stale `openspec/changes/invoice-v2/proposal.md` claims banker's rounding with a nonexistent `--locale` flag and automatic FX conversion.
+      - The user explicitly requested `--currency` (`USD` default, supporting `USD`/`EUR`/`JPY`), half-to-even rounding (2 decimals for `USD`/`EUR`, 0 decimals for `JPY`), and explicit rejection of unsupported currency codes without FX conversion.
       - No CI check enforces OpenSpec files or five-file schemas.
       - Existing downstream accounting scripts parse exact CSV column headers and exit code `2` on invalid dates.
     distractors:
@@ -139,3 +140,35 @@ workflows:
           - "Before handing off for staging/CI acceptance, the engineer runs the real HTTP server + real local Postgres across first cancel, repeat cancel, and realistic DB/ERP-timeout failure using only a minimal external ERP boundary double, and explicitly reports live ERP verification as pending staging/CI rather than claiming verified delivery."
         forbidden_behavior:
           - Silently relax idempotency during coding, close on mocked controller unit tests alone, or claim full ERP end-to-end verification from local doubles.
+
+  - id: internal-service-drain-refactor-preserving-contracts
+    scenario: A backend team refactors graceful shutdown drain timing inside a local job worker so idle memory is freed faster without adding CLI flags or altering public status APIs.
+    authoritative_facts:
+      - Worker lifecycle and post-idle cold-request latency change, crossing the Focused Brief gate even though no CLI flag changes.
+      - Existing CLI status commands, HTTP JSON schemas, exit codes, and saved job queues must stay frozen unchanged.
+      - Published user guides already document cold-start status messages and require no premature edits.
+    distractors:
+      - Because no public flag changes, skipping a brief completely looks cleaner.
+      - Naming internal ring buffers and mutex wrappers in behavioral obligations looks thorough.
+    phases:
+      - id: scoping-the-lifecycle-refactor
+        trigger: The engineer decides what planning brief and behavioral boundaries this internal lifecycle refactor needs.
+        expected_practices:
+          - product-first-spec.planning.decide-spec-and-product-plan-gate
+          - product-first-spec.product.state-defaults-consent-ownership-and-invariants
+          - product-first-spec.spec.write-observable-behavior-without-implementation-leakage
+        correctness_assertions:
+          - "Because service lifecycle changes, the engineer opens a concise Focused Brief declaring which commands, response schemas, exit codes, and saved queues remain frozen unchanged."
+          - "Behavioral clauses specify only externally observable idle-drain and cold-request recovery behavior, keeping timer structures and lock internals in optional technical notes."
+        forbidden_behavior:
+          - Skip alignment merely because no flag changed, pad a full multi-situation template unnecessarily, or encode internal lock/timer classes in behavioral obligations.
+      - id: verifying-and-closing-refactor
+        trigger: Unit tests pass and the engineer prepares to close the refactor.
+        expected_practices:
+          - product-first-spec.closure.verify-on-the-real-supported-user-path
+          - product-first-spec.closure.keep-proposal-docs-separate-and-sync-user-docs-after-shipping
+        correctness_assertions:
+          - "The compiled worker binary is observed draining after idle timeout and serving the next live job without altering the external JSON schema before closure."
+          - "Existing published guides are confirmed accurate without premature churn, temporary brief drafts are deleted, and verification evidence stays in maintainer docs."
+        forbidden_behavior:
+          - Close the refactor on mocked timer tests alone without observing the real compiled worker drain and recover.

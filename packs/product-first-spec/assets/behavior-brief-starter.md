@@ -7,16 +7,16 @@ Use this as a flexible starting outline—not a mandatory form—inside a PR des
 ## Focused / Brownfield Brief (default for existing codebases)
 
 ### 1. Goal & Observed Baseline
-- **Observed (from real entry-point trace):** <current external behavior, relevant callers, and legacy quirks confirmed from code/tests/runs>
+- **Observed (from real entry-point trace; write `none — new 0->1 capability` for greenfield features):** <current external behavior, relevant callers, and legacy quirks confirmed from code/tests/runs>
 - **Required:** <user outcome, existing compatibility contract, or acceptance obligation this change must satisfy>
 - **Proposed:** <the specific external behavior change>
 
-### 2. Concrete Before -> After Example
+### 2. Concrete Before -> After Example (or Proposed Input -> Output for 0->1)
 Show verbatim inputs, copy, status/exit codes, or JSON payloads rather than vague adjectives:
 
 ```text
-Before (Observed): <exact command/request -> exact output/state>
-After (Proposed):  <exact command/request -> exact output/state>
+Before (Observed; omit for 0->1): <exact command/request -> exact output/state>
+After (Proposed):                 <exact command/request -> exact output/state>
 ```
 
 ### 3. Frozen Legacy Boundaries, Impact Rules & Deferred Work

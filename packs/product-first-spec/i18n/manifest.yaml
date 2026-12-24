@@ -10,7 +10,7 @@ locales:
       - path: practices/execution/protect-agreed-behavior-during-implementation.md
         source_digest: sha256:f9110596f90117d4ac50e68a7f4f6ba05d4f21adaa370648b249bf1d2ed68574
       - path: practices/planning/decide-spec-and-product-plan-gate.md
-        source_digest: sha256:6216a930511461d3849386ec724719edaff58c3d66b1c8502af36f99a191a362
+        source_digest: sha256:fa3caa06ee41e226b164433b48cb5195721639080b4890c0077ff1a0aaf7f20f
       - path: practices/planning/explore-observed-behavior-before-proposing.md
         source_digest: sha256:edfe37879a3cd92b16224415bef3450e893ec32767ae525c85c7266678ba51e0
       - path: practices/planning/keep-change-layers-distinct-and-synced.md
