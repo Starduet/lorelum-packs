@@ -126,13 +126,16 @@ packs:
         ref: modern-web-guidance-v0.1.0
         path: packs/modern-web-guidance
   - name: product-first-spec
-    description: "Before designing or coding a behavior-changing feature, run `lore get product-first-spec.planning.decide-spec-and-product-plan-gate` (or `lore get product-first-spec.planning.explore-current-specs-before-proposing` when exploring) for gate triage and retrieval budget, and browse all 14 Practices with `lore pack list product-first-spec`. Tool-free Markdown + Git Practices: define concrete product expectations first and derive living behavioral specs from them—bounded scope, no implementation leakage, no sandbox workarounds, no silent narrowing during coding, and no premature doc publishing."
+    description: "Before proposing, designing, or coding a behavior-changing task—including in legacy repos or repos with existing `openspec/` or heavy RFC templates—run `lore get product-first-spec.planning.decide-spec-and-product-plan-gate` (or `lore get product-first-spec.planning.explore-observed-behavior-before-proposing` when exploring). Zero-ceremony single-brief Practices (no five-file scaffolds or delta-merge rituals): trace one real call chain, tag Observed/Required/Proposed/Deferred, and lock verbatim outputs, frozen legacy boundaries, and failure recovery before design or code."
     releases:
       - version: 0.1.0
         ref: product-first-spec-v0.1.0
         path: packs/product-first-spec
       - version: 0.1.1
         ref: product-first-spec-v0.1.1
+        path: packs/product-first-spec
+      - version: 0.2.0
+        ref: product-first-spec-v0.2.0
         path: packs/product-first-spec
   - name: anti-slop
     description: "Prevent structural decay while coding so changes passing today's tests survive 5-50 PRs. Retrieve when isolating legacy seams, containing legacy quirks, characterizing uncertain legacy code, anchoring 0->1 boundaries, sharing vs. separating rules, splitting flag-driven flows, justifying layers/helpers, guarding state authority or failure distinctions, fixing root invariants, bounding migrations, retiring dead shims, or resetting debug patches. Opt-in `lore get anti-slop.triage.choose-change-posture` for high-risk edits (skip small local fixes). Use `agentic-coding` for task execution/tests/commit checks and `code-review` for PR diffs."
