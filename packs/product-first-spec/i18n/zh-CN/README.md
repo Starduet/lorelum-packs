@@ -1,6 +1,6 @@
 # 产品先行与轻量行为契约
 
-`product-first-spec@0.2.0`（未发布候选版；当前最新官方 Registry 版本为 `0.1.1`）是一个零仪式、无工具绑定、原生适配存量/遗留代码库的知识包，面向从外部可观察用户行为出发规划、实现并验证软件变更的工程师与 AI Agent。它不再模仿重型 spec-CLI 框架的五件套脚手架（`proposal.md` / `specs/` / `design.md` / `tasks.md`）与增量合并仪式，而是以一份扎根真实运行现状的轻量**行为简报（Behavior Brief）**锚定整次变更。
+`product-first-spec@0.1.1`是一个零仪式、无工具绑定、原生适配存量/遗留代码库的知识包，面向从外部可观察用户行为出发规划、实现并验证软件变更的工程师与 AI Agent。它不再模仿重型 spec-CLI 框架的五件套脚手架（`proposal.md` / `specs/` / `design.md` / `tasks.md`）与增量合并仪式，而是以一份扎根真实运行现状的轻量**行为简报（Behavior Brief）**锚定整次变更。
 
 [Canonical English](../../README.md) · 当前为简体中文配套阅读版
 

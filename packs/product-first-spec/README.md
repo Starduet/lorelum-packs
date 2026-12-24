@@ -1,6 +1,6 @@
 # Product-First Spec
 
-`product-first-spec@0.2.0` (unreleased candidate; latest Registry release `0.1.1`) is a zero-ceremony, tool-free, legacy-ready Knowledge Pack for engineers and AI Agents who define, implement, and verify software changes starting from externally observable user behavior. Instead of imitating heavy spec-CLI frameworks (`proposal.md` / `specs/` / `design.md` / `tasks.md` five-file scaffolds and delta-merge rituals), it anchors changes in one lightweight **Behavior Brief** grounded in observed runtime reality.
+`product-first-spec@0.1.1` is a zero-ceremony, tool-free, legacy-ready Knowledge Pack for engineers and AI Agents who define, implement, and verify software changes starting from externally observable user behavior. Instead of imitating heavy spec-CLI frameworks (`proposal.md` / `specs/` / `design.md` / `tasks.md` five-file scaffolds and delta-merge rituals), it anchors changes in one lightweight **Behavior Brief** grounded in observed runtime reality.
 
 Canonical English · [简体中文 companion](./i18n/zh-CN/README.md)
 
