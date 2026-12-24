@@ -1,6 +1,15 @@
 # `agentic-coding` 简体中文阅读版
 
-`agentic-coding@0.9.1` 包含 39 条 Practice 中文阅读稿。中文稿供人工阅读，英文是运行时正文的权威来源。
+`agentic-coding@0.9.2`（未发布候选版；最新 Registry 发布版 `0.9.1`）包含 39 条 Practice 中文阅读稿。中文稿供人工阅读，英文是运行时正文的权威来源。
+
+### 0.9.2 变更（ID 可读性精修）
+
+按 #70 跨模型纯 ID（`L0`）与检索回归门禁，对 4 条高晦涩 Practice ID 完成更名（不改变 39 条条目数量与决策内容）：
+
+- `agentic-coding.correction.restore-authoritative-baseline` → `agentic-coding.correction.reset-obsolete-work-after-user-correction`
+- `agentic-coding.planning.map-plan-to-user-capability` → `agentic-coding.planning.connect-plan-tasks-to-complete-user-flow`
+- `agentic-coding.planning.derive-committed-set-from-concerns` → `agentic-coding.planning.derive-plans-checklists-and-criteria-from-decisions`
+- `agentic-coding.implementation.preserve-responsibility-boundaries` → `agentic-coding.implementation.place-shared-cross-boundary-rules-in-owning-component`
 
 ## Pack 简介
 
@@ -122,9 +131,9 @@ keyword 改善及旧查询退化、语义准备失败、正文成功提供，但
 ### 规划（7）
 
 - [开工前定下范围和停止条件](practices/planning/decide-scope-and-stop-conditions.md)
-- [从关切推导承诺集，不从条目堆叠](practices/planning/derive-committed-set-from-concerns.md)
+- [从关切推导承诺集，不从条目堆叠](practices/planning/derive-plans-checklists-and-criteria-from-decisions.md)
 - [保持验收路径可完成](practices/planning/keep-acceptance-path-completable.md)
-- [按用户完成的整条能力来检查计划](practices/planning/map-plan-to-user-capability.md)
+- [按用户完成的整条能力来检查计划](practices/planning/connect-plan-tasks-to-complete-user-flow.md)
 - [为每项验收要求安排够用的最小证明](practices/planning/plan-sufficient-evidence.md)
 - [按失败代价决定投入多少工程工作](practices/planning/scale-work-to-risk-and-cost.md)
 - [围绕能成立的解法组织工作](practices/planning/organize-work-around-the-solution.md)
@@ -137,7 +146,7 @@ keyword 改善及旧查询退化、语义准备失败、正文成功提供，但
 - [新增检查前先说明理由](practices/implementation/justify-added-checks.md)
 - [防偏航：别让排查接管交付](practices/implementation/keep-detours-from-taking-over-delivery.md)
 - [没有未决判断，就不要扩大调查范围](practices/implementation/limit-investigation-to-current-decision.md)
-- [让负责数据或规则的组件统一作决定](practices/implementation/preserve-responsibility-boundaries.md)
+- [让负责数据或规则的组件统一作决定](practices/implementation/place-shared-cross-boundary-rules-in-owning-component.md)
 - [在真正负责该事实的边界校验](practices/implementation/validate-at-the-owning-boundary.md)
 - [让恢复有明确负责人和可理解的结果](practices/implementation/make-recovery-behavior-explicit.md)
 - [新事实改变任务时暂停并重做计划](practices/implementation/replan-on-material-drift.md)
@@ -169,7 +178,7 @@ keyword 改善及旧查询退化、语义准备失败、正文成功提供，但
 
 ### 纠正（1）
 
-- [确认纠正后把工作复位到权威基线](practices/correction/restore-authoritative-baseline.md)
+- [确认纠正后把工作复位到权威基线](practices/correction/reset-obsolete-work-after-user-correction.md)
 
 ### 上下文与委派（5）
 

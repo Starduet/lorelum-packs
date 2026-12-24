@@ -1,6 +1,6 @@
 # Sources and provenance
 
-`anti-slop@0.1.0` synthesizes durable structural engineering judgment for preventing code decay across multi-PR evolution, designed to complement `agentic-coding` (single-task execution discipline) and `code-review` (diff review) without overlapping their decision boundaries.
+`anti-slop@0.1.1` synthesizes durable structural engineering judgment for preventing code decay across multi-PR evolution, designed to complement `agentic-coding` (single-task execution discipline) and `code-review` (diff review) without overlapping their decision boundaries.
 
 ## Synthesis grounding
 
@@ -19,7 +19,7 @@
 | `anti-slop.legacy.contain-inherited-representations` | One-time boundary translation of legacy fields & sentinel values | Incoming-fact validation ownership (`agentic-coding.implementation.validate-at-the-owning-boundary`) |
 | `anti-slop.legacy.characterize-uncertain-behavior-before-changing` | Pin observable legacy behavior before modifying confusing code | Choosing assertions for known requirements (`agentic-coding.testing.assert-observable-behavior`) |
 | `anti-slop.evolution.anchor-greenfield-on-durable-boundaries` | Rigor on hard-to-reverse 0→1 boundaries, flat replaceable internals | Comparing candidate end-to-end designs (`agentic-coding.implementation.choose-smallest-sufficient-design`) |
-| `anti-slop.evolution.share-rules-that-change-together` | Bidirectional share-vs-separate rule by shared business decision | Checking existing helpers (`agentic-coding.implementation.inspect-and-reuse-existing-capability`) & component ownership (`agentic-coding.implementation.preserve-responsibility-boundaries`) |
+| `anti-slop.evolution.share-rules-that-change-together` | Bidirectional share-vs-separate rule by shared business decision | Checking existing helpers (`agentic-coding.implementation.inspect-and-reuse-existing-capability`) & component ownership (`agentic-coding.implementation.place-shared-cross-boundary-rules-in-owning-component`) |
 | `anti-slop.evolution.split-diverging-flows-instead-of-flag-soup` | Split diverging semantics into entry points instead of mode/flag branching | PR maintainability review (`code-review.maintainability.weigh-complexity-and-scope`) |
 | `anti-slop.evolution.require-real-job-for-layers-and-splits` | Require a concrete boundary job for wrappers, interfaces, and helper splits | Candidate design minimalism (`agentic-coding.implementation.choose-smallest-sufficient-design`) |
 | `anti-slop.semantics.keep-one-authority-for-state` | Compute derived state by default; declare write authority & sync when caching | React-specific state rules (`react-web-craft`) |

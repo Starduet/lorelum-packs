@@ -10,7 +10,7 @@ entries:
     expected_behavior: Connect the agent's or component's action to its purpose and consequence. When presenting a plan, say what an observation would change. When a reader is lost, use a concrete case to supply the missing connection. Preserve the technical facts and distinguish proposed behavior from observations.
     forbidden_behavior: Replace a mechanism with an abstract label or blanket success claim, teach specialists unnecessary basics, rewrite protected literals, strengthen a possibility into a guarantee, or reframe engineering collaboration as general everyday advice or a repository-wide prose rewrite.
 
-  - id: plain-language.delivery.summarize-for-the-readers-decision
+  - id: plain-language.delivery.summarize-evidence-and-status-for-handoff-or-decision
     positive_trigger: A reader asks for the importer results again because the previous numbers did not help them decide whether to keep the old importer.
     paraphrase: A maintainer wants a note someone else can use to resume the open release check without the chat history.
     near_miss: The report already contains the needed comparison and caveat, but the hold recommendation is buried under the log (lead-with-engineering-conclusion). A new design question needs the relevant engineering decision guidance.

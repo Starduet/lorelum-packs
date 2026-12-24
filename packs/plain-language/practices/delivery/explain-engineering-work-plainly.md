@@ -24,10 +24,10 @@ or outcome. Use that focus even when every term in the previous answer was famil
 
 1. Replace labels such as "coordination landed" or "the lifecycle is closed" with what actually
    happens: which component reads, writes, waits for, rejects, or returns what, and how that changes
-   behavior. Name the responsible component when it is known; do not invent a cause or owner.
-   For planned work, start with the user's goal. Say what you intend to do and why that step helps.
-   When the next step depends on a check, describe what you might see and how that would change your
-   next move. The reader should be able to tell what they are being asked to agree to.
+   behavior. Name the responsible component when it is known; do not invent a cause or owner. For
+   planned work, start with the user's goal. Say what you intend to do and why that step helps. When
+   the next step depends on a check, describe what you might see and how that would change your next
+   move. The reader should be able to tell what they are being asked to agree to.
 2. Explain for this reader. Keep useful terms such as transaction, token, revision, or rollback.
    Explain an unfamiliar abbreviation or project name where it first matters, without teaching a
    specialist common basics. Keep code, paths, commands, quoted errors, and source destinations
@@ -71,7 +71,7 @@ to developers, not a broad rewrite of code, comments, documentation, or existing
 not require fixed sentence lengths, a vocabulary blacklist, or an AI-detector target.
 
 For a summary or handoff where the reader needs context or a comparison to act, use
-`plain-language.delivery.summarize-for-the-readers-decision`.
+`plain-language.delivery.summarize-evidence-and-status-for-handoff-or-decision`.
 
 Use `agentic-coding.delivery.lead-with-engineering-conclusion` when understandable sentences bury
 the answer. `agentic-coding.delivery.claim-only-supported-outcome` and

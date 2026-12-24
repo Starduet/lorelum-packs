@@ -15,6 +15,8 @@ locales:
         source_digest: sha256:1af5c14881d4114430ff40ced7d671ebdbc2197a927e4b46e7f5de452678d9b9
       - path: practices/authoring/make-examples-self-contained.md
         source_digest: sha256:0fed09d10731cda5776af1b7909a52a0e457b2ce224807a7e4d3d791894deaff
+      - path: practices/authoring/name-practice-ids-plainly-and-gate-renames.md
+        source_digest: sha256:be68bda445c473f93bbb2491e7a92ce43b9f83dca931903ad101475b3fad56b5
       - path: practices/authoring/prefer-plain-language-and-concrete-referents.md
         source_digest: sha256:c85f0bb061b27b91c0b85994c9e33da77c3ee4d04a7a19ac3d604e8d6c63dcbe
       - path: practices/authoring/use-realistic-failure-mechanisms.md

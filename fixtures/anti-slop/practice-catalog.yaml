@@ -31,7 +31,7 @@ entries:
     positive_trigger: Partner web portal and CLI billing both enforce the same 15-day invoice grace window while tenant onboarding's 15-day invite expiry happens to use identical calendar math today; the engineer must decide which pair to unify and which to keep separate.
     paraphrase: Two discount helpers in billing and referral rewards look nearly identical, and the developer must test whether unifying them prevents policy drift or creates premature DRY coupling across independent business decisions.
     near_miss: A change spans API gateway, billing service, and CLI package, and the engineer must assign which component owns a shared cross-boundary rate-limit rule.
-    nearest_neighbor: agentic-coding.implementation.preserve-responsibility-boundaries
+    nearest_neighbor: agentic-coding.implementation.place-shared-cross-boundary-rules-in-owning-component
     expected_behavior: Share logic when two call sites express the same business decision that must move in lockstep (e.g., portal and CLI invoice grace window); keep accidentally similar blocks separate when their reasons to change can diverge independently (e.g., invoice grace period vs. onboarding invite expiry).
     forbidden_behavior: Merge accidentally similar rules into a brittle shared abstraction or copy-paste one business policy across platforms so future updates drift.
 

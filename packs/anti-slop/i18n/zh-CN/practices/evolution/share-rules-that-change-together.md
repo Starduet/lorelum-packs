@@ -12,5 +12,5 @@
 
 **边界：** 本条与
 `agentic-coding.implementation.inspect-and-reuse-existing-capability`（写新代码前先查现成能力）以及
-`agentic-coding.implementation.preserve-responsibility-boundaries`（决定跨边界规则由哪个组件拥有）区分明确；本条解决的是两段相似逻辑究竟属于同一规则还是两条独立规则。不含任何业务策略的纯数学或格式化原语（如
+`agentic-coding.implementation.place-shared-cross-boundary-rules-in-owning-component`（决定跨边界规则由哪个组件拥有）区分明确；本条解决的是两段相似逻辑究竟属于同一规则还是两条独立规则。不含任何业务策略的纯数学或格式化原语（如
 `addDays`）可以安全复用。当同源业务决策归于一处且偶然相似的独立规则彼此解耦时即可停止。

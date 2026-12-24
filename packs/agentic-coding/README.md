@@ -1,6 +1,6 @@
 # Agentic Coding
 
-`agentic-coding@0.9.1` contains 39 Practices. Engineering explanations are available in `plain-language@0.1.0`.
+`agentic-coding@0.9.2` (unreleased candidate; latest Registry release `0.9.1`) contains 39 Practices. Engineering explanations are available in `plain-language`.
 
 Canonical English · [简体中文](./i18n/zh-CN/README.md)
 
@@ -173,6 +173,11 @@ This Pack is not a workflow engine, task manager, test framework, compactor, aut
 
 ## Release history
 
+- `0.9.2` (unreleased candidate): renames four high-obscurity Practice IDs after cross-model ID-only (`L0`) and retrieval regression gating (issue #70), preserving all 39 Practices and their decision guidance:
+  - `agentic-coding.correction.restore-authoritative-baseline` → `agentic-coding.correction.reset-obsolete-work-after-user-correction`
+  - `agentic-coding.planning.map-plan-to-user-capability` → `agentic-coding.planning.connect-plan-tasks-to-complete-user-flow`
+  - `agentic-coding.planning.derive-committed-set-from-concerns` → `agentic-coding.planning.derive-plans-checklists-and-criteria-from-decisions`
+  - `agentic-coding.implementation.preserve-responsibility-boundaries` → `agentic-coding.implementation.place-shared-cross-boundary-rules-in-owning-component`
 - `0.9.1` moves the engineering explanation Practice and its worked examples to `plain-language@0.1.0`.
 - `0.9.0` adds [Keep Detours from Taking Over Delivery](./practices/implementation/keep-detours-from-taking-over-delivery.md) and revises `planning.organize-work-around-the-solution` with engineering tradeoffs and diagnostic cleanup guidance.
 - `0.8.0` adds two engineering communication Practices and revises existing guidance for readability. The earlier `0.7.0` artifact remains unchanged.

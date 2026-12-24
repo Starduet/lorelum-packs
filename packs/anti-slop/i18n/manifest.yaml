@@ -8,7 +8,7 @@ locales:
       - path: practices/evolution/require-real-job-for-layers-and-splits.md
         source_digest: sha256:31b359b44059fcaed601cd7cf09d35dc9d92f2f6b9406e23538230b968415603
       - path: practices/evolution/share-rules-that-change-together.md
-        source_digest: sha256:b7bb9c660b4034c497818e6af2d2476aeb94090a6d8bd1d3b69f740e379e14b7
+        source_digest: sha256:bd80f4fe6cb9f0f9332ca7ca30894959c5d4d86bbe7046b77af428e744a3b01f
       - path: practices/evolution/split-diverging-flows-instead-of-flag-soup.md
         source_digest: sha256:9beaaa7f35b28e405b848107faf72abb310e402d612b098d0d684e0e241e1c56
       - path: practices/legacy/characterize-uncertain-behavior-before-changing.md

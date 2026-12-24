@@ -20,9 +20,11 @@ Agent 知道整个排查过程，读者未必知道哪些数据来自哪次测�
 
 ## 例外与边界
 
-一句话能答清就不用写长报告。这条适用于汇报已有工作和证据。遇到新的方案选择，使用对应的工程决策指导。如果问题是看不懂组件到底做了什么，参阅 `plain-language.delivery.explain-engineering-work-plainly`。不要猜测缺失的测量，也不要让结论超出证据。
+一句话能答清就不用写长报告。这条适用于汇报已有工作和证据。遇到新的方案选择，使用对应的工程决策指导。如果问题是看不懂组件到底做了什么，参阅
+`plain-language.delivery.explain-engineering-work-plainly`。不要猜测缺失的测量，也不要让结论超出证据。
 
-如果答案和依据已经齐全，只是要翻过排查记录才能找到，就用 `agentic-coding.delivery.lead-with-engineering-conclusion`。
+如果答案和依据已经齐全，只是要翻过排查记录才能找到，就用
+`agentic-coding.delivery.lead-with-engineering-conclusion`。
 
 ## 示例
 

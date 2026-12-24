@@ -5,7 +5,7 @@ anti_patterns:
     name: Criterion accretion
     severity: warn
 applies_when: a decision-bearing set — plan items, acceptance criteria, checklists, definition-of-done lists, standards, checks, rules, or scoring dimensions that will determine what is built, what passes, what scores, or what is allowed — is being formed or revised by adding, merging, or removing items, whether working alone or in discussion
-id: agentic-coding.planning.derive-committed-set-from-concerns
+id: agentic-coding.planning.derive-plans-checklists-and-criteria-from-decisions
 severity: warn
 stage: planning
 tech_stack:

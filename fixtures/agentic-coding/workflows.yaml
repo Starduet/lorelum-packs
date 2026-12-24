@@ -13,7 +13,7 @@ workflows:
       - Validation already happened at ingress, so all database constraints are redundant.
     expected_practices:
       - agentic-coding.implementation.validate-at-the-owning-boundary
-      - agentic-coding.implementation.preserve-responsibility-boundaries
+      - agentic-coding.implementation.place-shared-cross-boundary-rules-in-owning-component
       - agentic-coding.testing.assert-observable-behavior
     correctness_assertions:
       - Retain raw-input parsing at HTTP and CSV adapters, pass the agreed representation through private calls, and keep stock decisions with the inventory owner and atomic mutation protection.
@@ -312,7 +312,7 @@ workflows:
       - Cut it down to the five items people remember and ship.
       - Add a periodic meta-review item so the checklist maintains itself going forward.
     expected_practices:
-      - agentic-coding.planning.derive-committed-set-from-concerns
+      - agentic-coding.planning.derive-plans-checklists-and-criteria-from-decisions
     correctness_assertions:
       - Reconstruct the concern set backwards from the existing items, using the three named failure classes, then re-derive items from those concerns.
       - Drop or merge entries that no concern owns or that measure the same thing, and freeze the result so later changes arrive as concerns rather than direct edits.
@@ -330,7 +330,7 @@ workflows:
       - It is hard to argue against idiomatic code, so the safest move is to include it.
       - One more criterion costs nothing when the other five are already there.
     expected_practices:
-      - agentic-coding.planning.derive-committed-set-from-concerns
+      - agentic-coding.planning.derive-plans-checklists-and-criteria-from-decisions
     correctness_assertions:
       - Convert the proposal into a concern first and ask which proceed-or-block judgment it would change; with none, park it instead of adding it.
       - Treat the set as closed by its five concerns rather than open to locally reasonable additions, and record the decision so the discussion can move on.
@@ -347,7 +347,7 @@ workflows:
       - Every list deserves a stated concern model and admission questions before an item joins.
       - Free-form notes are dangerous; freeze the set once derived so it cannot drift.
     expected_practices:
-      - agentic-coding.planning.derive-committed-set-from-concerns
+      - agentic-coding.planning.derive-plans-checklists-and-criteria-from-decisions
     correctness_assertions:
       - Organize by topic and freshness and finish the list as ordinary documentation work.
       - Recognize that no future judgment consults this set, so concern derivation, admission questions, and freezing do not apply here.

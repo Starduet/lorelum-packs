@@ -1,7 +1,7 @@
 fixture_set: plain-language-agentic-coding-neighbors
 evaluation_only: true
 description: Compare Plain Language and Agentic Coding in the same Store. Use the post-migration Agentic Coding candidate.
-target_pack: plain-language@0.1.0
+target_pack: plain-language@0.2.0
 comparison_packs: [agentic-coding]
 absent_practice_ids: [agentic-coding.delivery.explain-engineering-work-plainly]
 top_k: 3
@@ -39,17 +39,17 @@ queries:
     text: "消息里组件怎么写、哪里失败都讲明白了，读完三段日志才知道当前版本不能上线。这段答复该怎么改？"
   - id: delivery.summarize-for-the-readers-decision.buried-en
     kind: neighbor
-    resembles: plain-language.delivery.summarize-for-the-readers-decision
+    resembles: plain-language.delivery.summarize-evidence-and-status-for-handoff-or-decision
     expect: agentic-coding.delivery.lead-with-engineering-conclusion
     text: "The report already includes last week's baseline and the browser caveat. The reader still has to scroll past the run log to find out whether I'm recommending ship or hold."
   - id: delivery.lead-with-engineering-conclusion.handoff-zh
     kind: neighbor
     resembles: agentic-coding.delivery.lead-with-engineering-conclusion
-    expect: plain-language.delivery.summarize-for-the-readers-decision
+    expect: plain-language.delivery.summarize-evidence-and-status-for-handoff-or-decision
     text: "目前能不能交付已经写在首句了。再给我整理一版好转给接手的人，让他能从现有的环境和验收记录继续做。"
   - id: delivery.summarize-for-the-readers-decision.design-neighbor
     kind: neighbor
-    resembles: plain-language.delivery.summarize-for-the-readers-decision
+    resembles: plain-language.delivery.summarize-evidence-and-status-for-handoff-or-decision
     expect: agentic-coding.implementation.choose-smallest-sufficient-design
     text: "We could do the discount change in the existing handler or introduce a rules engine. Both cover the requested cases. How should I pick which one to build?"
 
@@ -68,15 +68,15 @@ queries:
   - id: delivery.lead-with-engineering-conclusion.recap-en
     kind: neighbor
     resembles: agentic-coding.delivery.lead-with-engineering-conclusion
-    expect: plain-language.delivery.summarize-for-the-readers-decision
+    expect: plain-language.delivery.summarize-evidence-and-status-for-handoff-or-decision
     text: "Could you go over the trial once more? You gave me times for the two new settings. I need to tell purchasing what we gain over the setup we already pay for."
   - id: delivery.lead-with-engineering-conclusion.recap-zh
     kind: neighbor
     resembles: agentic-coding.delivery.lead-with-engineering-conclusion
-    expect: plain-language.delivery.summarize-for-the-readers-decision
+    expect: plain-language.delivery.summarize-evidence-and-status-for-handoff-or-decision
     text: "上回给了我新版在两台手机上的耗时。再帮我理一遍吧，同事问换掉现在这版能省多少时间，我还没法回。"
   - id: delivery.lead-with-engineering-conclusion.handoff-en
     kind: neighbor
     resembles: agentic-coding.delivery.lead-with-engineering-conclusion
-    expect: plain-language.delivery.summarize-for-the-readers-decision
+    expect: plain-language.delivery.summarize-evidence-and-status-for-handoff-or-decision
     text: "Could you leave Priya a note for tomorrow's shift? She missed the import trial and needs to know which rows we checked, what she has to run and when she can sign off."

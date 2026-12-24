@@ -1,7 +1,7 @@
 fixture_set: plain-language-queries
 evaluation_only: true
 description: Standalone retrieval for the two Plain Language Practices. The mixed fixture tests competition with Agentic Coding.
-target_pack: plain-language@0.1.0
+target_pack: plain-language@0.2.0
 top_k: 3
 queries:
   # Keep the three explanation positives from Agentic Coding under their original query IDs.
@@ -36,38 +36,38 @@ queries:
 
   - id: delivery.summarize-for-the-readers-decision.p1
     kind: positive
-    expect: plain-language.delivery.summarize-for-the-readers-decision
+    expect: plain-language.delivery.summarize-evidence-and-status-for-handoff-or-decision
     text: "Can you go over the import trial again? I can read the numbers, but I still can't tell whether we are better off keeping the old importer."
   - id: delivery.summarize-for-the-readers-decision.p2
     kind: positive
-    expect: plain-language.delivery.summarize-for-the-readers-decision
+    expect: plain-language.delivery.summarize-evidence-and-status-for-handoff-or-decision
     text: "Put together a note for Monday's maintainer. They weren't on this thread and need to pick up the unfinished release check."
   - id: delivery.summarize-for-the-readers-decision.p3
     kind: positive
-    expect: plain-language.delivery.summarize-for-the-readers-decision
+    expect: plain-language.delivery.summarize-evidence-and-status-for-handoff-or-decision
     text: "把这轮压测再捋一遍吧。两套新配置的耗时我看懂了，但我得判断要不要换掉线上那套。"
   - id: delivery.summarize-for-the-readers-decision.p4
     kind: positive
-    expect: plain-language.delivery.summarize-for-the-readers-decision
+    expect: plain-language.delivery.summarize-evidence-and-status-for-handoff-or-decision
     text: "把这单整理一下给下周接班的人。他没参与排查，得知道哪些已经验过、剩下什么、做到哪一步可以收工。"
 
   - id: delivery.summarize-for-the-readers-decision.n1
     kind: neighbor
-    resembles: plain-language.delivery.summarize-for-the-readers-decision
+    resembles: plain-language.delivery.summarize-evidence-and-status-for-handoff-or-decision
     expect: plain-language.delivery.explain-engineering-work-plainly
     text: "I already know the release check passed and have the notes. Just tell me why the second tab sees the edit after the timer goes off. Where does the new value come from?"
   - id: delivery.summarize-for-the-readers-decision.n2
     kind: neighbor
-    resembles: plain-language.delivery.summarize-for-the-readers-decision
+    resembles: plain-language.delivery.summarize-evidence-and-status-for-handoff-or-decision
     expect: plain-language.delivery.explain-engineering-work-plainly
     text: "结论我已经拿到了。别把上面的结果再列一遍，给我讲讲为什么旧页面点保存会被拒绝，究竟是谁比了哪两个值？"
   - id: delivery.explain-engineering-work-plainly.recap-neighbor
     kind: neighbor
     resembles: plain-language.delivery.explain-engineering-work-plainly
-    expect: plain-language.delivery.summarize-for-the-readers-decision
+    expect: plain-language.delivery.summarize-evidence-and-status-for-handoff-or-decision
     text: "I understand how the queue sends retries now. Please give me a fresh recap of the trial that makes it clear which runs had a comparison and which are still pending."
   - id: delivery.explain-engineering-work-plainly.handoff-neighbor
     kind: neighbor
     resembles: plain-language.delivery.explain-engineering-work-plainly
-    expect: plain-language.delivery.summarize-for-the-readers-decision
+    expect: plain-language.delivery.summarize-evidence-and-status-for-handoff-or-decision
     text: "保存的流程已经讲清楚了。请写一段转发给接手的同事，让他知道自己要接哪部分、昨天验到了哪一步。"

@@ -5,7 +5,7 @@ anti_patterns:
     name: Component completion substitution
     severity: warn
 applies_when: a plan that spans interfaces, services, storage, or other boundaries is about to be finalized, and nobody has traced its tasks end to end against the complete requested behavior path
-id: agentic-coding.planning.map-plan-to-user-capability
+id: agentic-coding.planning.connect-plan-tasks-to-complete-user-flow
 severity: warn
 stage: planning
 tech_stack:

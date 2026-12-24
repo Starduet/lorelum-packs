@@ -21,6 +21,8 @@ Public sources:
 - [`agentic-coding` clarity revision PR #6](https://github.com/lorelum/lorelum-packs/pull/6), used as public evidence of concrete wording, scenario, and authoring-review changes, not as a required template. The final [`agentic-coding@0.3.0`](https://github.com/lorelum/lorelum-packs/tree/agentic-coding-v0.3.0/packs/agentic-coding) tag shows the resulting Pack content, not the full review process.
 - [ProjectContext query documentation](https://github.com/lorelum/lorelum/blob/main/docs/cli/query.md)
 - [Pack authoring command documentation](https://github.com/lorelum/lorelum/blob/main/apps/site/content/docs/reference/authoring.mdx)
+- [Issue #376 (lorelum/lorelum): Trim default `lore query` text to L2 and add `query.textFormat`](https://github.com/lorelum/lorelum/issues/376)
+- [Issue #70 (lorelum/lorelum-packs): Official Pack Practice ID readability baseline and gated batch refinement](https://github.com/lorelum/lorelum-packs/issues/70)
 
 ## Practice map
 
@@ -39,6 +41,7 @@ Public sources:
 | `pack-creator.authoring.make-examples-self-contained`                            | Issue-derived synthesis: #32; Pack-authoring synthesis        | Applies context-hygiene lessons to examples so a reviewer does not need an omitted incident, repository, or earlier Practice to reconstruct meaning.  |
 | `pack-creator.authoring.give-anti-pattern-and-example-distinct-jobs`             | Format-explicit: ADR 0003; Pack-authoring synthesis           | ADR 0003 defines structured anti-patterns; the section-role distinction comes from removing repeated scenarios that added no new review evidence.     |
 | `pack-creator.authoring.prefer-plain-language-and-concrete-referents`            | Pack-authoring synthesis                                      | Generalizes human review where dense abstract nouns and coined terms obscured the actor, object, action, and state in both English and Chinese.       |
+| `pack-creator.authoring.name-practice-ids-plainly-and-gate-renames`              | Issue-derived synthesis: lorelum#376, #70; Pack-authoring synthesis | Turns multi-model ID-only (`L0`) selection audits into naming rules for official Packs: concrete action/object slugs, anti-magnet restraint, anchor-word preservation, and small-batch gated renames. |
 | `pack-creator.authoring.explain-the-direct-causal-reason`                        | Pack-authoring synthesis                                      | Generalizes review that replaced philosophical downstream claims with the first important consequence of following or ignoring the instruction.       |
 | `pack-creator.authoring.write-specific-exceptions-and-boundaries`                | Issue-derived synthesis: #28, #35; Pack-authoring synthesis   | Generalizes the need to state recognizable override conditions without weakening a default rule into a list of broad domain labels.                   |
 | `pack-creator.review.run-subtractive-content-review`                             | Issue-derived synthesis: #35; Pack-authoring synthesis        | Extends subtractive engineering review to Pack content: remove duplication and ceremony while retaining distinctions needed for correct retrieval.    |

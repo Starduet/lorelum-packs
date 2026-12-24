@@ -1,6 +1,6 @@
 # `anti-slop` 简体中文审阅版
 
-这里是 `anti-slop@0.1.0` 的 14 条 Practice 中文审阅稿，聚焦编码与修改阶段的**跨时间结构防腐**——防止今天能过测试的代码在后续 5–50 个 PR 里持续腐化。
+这里是 `anti-slop@0.1.1`（未发布候选版；最新 Registry 发布版 `0.1.0`）的 14 条 Practice 中文审阅稿，聚焦编码与修改阶段的**跨时间结构防腐**——防止今天能过测试的代码在后续 5–50 个 PR 里持续腐化。`0.1.1` 仅同步更新 `share-rules-that-change-together` 中对 `agentic-coding@0.9.2` 新 ID（`agentic-coding.implementation.place-shared-cross-boundary-rules-in-owning-component`）的交叉引用，不改动任何 `anti-slop` Practice ID。
 
 [`../../practices`](../../practices/) 中的英文 canonical 文件是运行时权威：Practice ID、anti-pattern ID、触发条件、决策动作与边界均由英文文件控制。中文文件通过相同相对路径与 canonical 对应，不复制 runtime frontmatter。
 

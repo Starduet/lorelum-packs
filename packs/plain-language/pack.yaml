@@ -1,5 +1,5 @@
 name: plain-language
-version: 0.1.0
+version: 0.2.0
 description: "Use Plain Language when the reader would have to guess how a piece of work affects what they care about. Connect the action to its purpose and observable consequence, including for work still being proposed. When the reader needs an account of the work so far, connect the evidence to the decision they face. 读者需要自己猜某件事跟自己有什么关系时，讲清谁做什么、为什么、会带来什么变化。读者要依据已有工作作判断时，补齐影响判断的背景、对照和证据。"
 author:
   name: Lorelum

@@ -28,8 +28,8 @@ to change can diverge independently.
 
 **Limits:** Distinct from `agentic-coding.implementation.inspect-and-reuse-existing-capability`
 (checking whether a helper or library already exists before writing new code) and
-`agentic-coding.implementation.preserve-responsibility-boundaries` (deciding which component owns a
-cross-boundary rule); this Practice decides whether two similar pieces of logic belong to one rule
-or two independent ones. Sharing pure, domain-neutral math or formatting primitives (such as
-`addDays`) is safe when they carry zero business policy. Stop once shared business decisions live in
-one place and accidentally similar domain rules remain decoupled.
+`agentic-coding.implementation.place-shared-cross-boundary-rules-in-owning-component` (deciding
+which component owns a cross-boundary rule); this Practice decides whether two similar pieces of
+logic belong to one rule or two independent ones. Sharing pure, domain-neutral math or formatting
+primitives (such as `addDays`) is safe when they carry zero business policy. Stop once shared
+business decisions live in one place and accidentally similar domain rules remain decoupled.

@@ -4,6 +4,6 @@ locales:
   zh-CN:
     entries:
       - path: practices/delivery/explain-engineering-work-plainly.md
-        source_digest: sha256:edcae5b45a25e78cbc0a7682f7e672697a80b38c6f5fe89458b734d45c6afa67
-      - path: practices/delivery/summarize-for-the-readers-decision.md
-        source_digest: sha256:ea9d433f3220dd134c0400e6cc848fff5d2466418074f0407597227334c65f22
+        source_digest: sha256:7f8c7555be790001c34fdcc0fe80bdae78ed03f250c4c47436249f877d964534
+      - path: practices/delivery/summarize-evidence-and-status-for-handoff-or-decision.md
+        source_digest: sha256:c809e7b6b156a76512fb84b7d0be676c4bbb47fd24187066514847f060e6172b

@@ -1,5 +1,5 @@
 name: anti-slop
-version: 0.1.0
+version: 0.1.1
 description: "Prevent structural decay while coding so changes passing today's tests survive 5-50 PRs. Retrieve when isolating legacy seams, containing legacy quirks, characterizing uncertain legacy code, anchoring 0->1 boundaries, sharing vs. separating rules, splitting flag-driven flows, justifying layers/helpers, guarding state authority or failure distinctions, fixing root invariants, bounding migrations, retiring dead shims, or resetting debug patches. Opt-in `lore get anti-slop.triage.choose-change-posture` for high-risk edits (skip small local fixes). Use `agentic-coding` for task execution/tests/commit checks and `code-review` for PR diffs."
 author:
   name: Lorelum

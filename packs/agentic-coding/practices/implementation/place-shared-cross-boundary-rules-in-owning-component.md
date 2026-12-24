@@ -5,7 +5,7 @@ anti_patterns:
     name: Invariant in the wrong owner
     severity: warn
 applies_when: a change crosses a domain, layer, package, service, or repository boundary, and the agent must decide which component should own a rule that must remain consistent across more than one caller or entry point
-id: agentic-coding.implementation.preserve-responsibility-boundaries
+id: agentic-coding.implementation.place-shared-cross-boundary-rules-in-owning-component
 severity: warn
 stage: implementation
 tech_stack:

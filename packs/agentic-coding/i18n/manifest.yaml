@@ -13,8 +13,8 @@ locales:
         source_digest: sha256:611c1c217ae3cca9c21d0947fc69a00f123b711515b85c20ef729be4243f397b
       - path: practices/context/write-decision-dense-checkpoint.md
         source_digest: sha256:64c06a2c8703410ce1718d2867a48ef9b579357e34be50b7370241eecd918739
-      - path: practices/correction/restore-authoritative-baseline.md
-        source_digest: sha256:8c25ad016ff251f83c7949f07e091781b60c4feef15c457211d28f3284ce3974
+      - path: practices/correction/reset-obsolete-work-after-user-correction.md
+        source_digest: sha256:2a42845785f08c3960dc2954aa48a1e9b6cd7da9da0e5f7bd3850b291e149b7d
       - path: practices/delivery/claim-only-supported-outcome.md
         source_digest: sha256:5eb069addb79860edf15956960177bfea8a47b759074b2311d04447faf315b69
       - path: practices/delivery/lead-with-engineering-conclusion.md
@@ -35,22 +35,22 @@ locales:
         source_digest: sha256:a9edbd70788dec9cea542d2fd6ff914050e664eee84fa91244528c664b00a107
       - path: practices/implementation/make-recovery-behavior-explicit.md
         source_digest: sha256:6ff4d6eac87199a3ccfceb7ee826ec2027c77094607be2bfd81a6404661e0c85
-      - path: practices/implementation/preserve-responsibility-boundaries.md
-        source_digest: sha256:15ea6510ec49e296f31f9327029077903d1284207f635e0f0ea062d1bbebc621
+      - path: practices/implementation/place-shared-cross-boundary-rules-in-owning-component.md
+        source_digest: sha256:1aa2cb9858d43c4fdcb3f59bcc425e34753a9df20b71b24ca2c7192e11fb0401
       - path: practices/implementation/replan-on-material-drift.md
         source_digest: sha256:b6ee3662f961e4d654effa82d1def505dc8434a66ea8e77712d42471f67414ef
       - path: practices/implementation/surface-unconfirmed-assumptions.md
         source_digest: sha256:288919e2e31acf06d697cfc855cc20fc918525f12ea5cde37c4b498f05b20bd9
       - path: practices/implementation/validate-at-the-owning-boundary.md
         source_digest: sha256:5f10e9523c22a639b873fe42fe9cbe6bfca72499d873787de4563c76496d9bf6
+      - path: practices/planning/connect-plan-tasks-to-complete-user-flow.md
+        source_digest: sha256:56ba01a97a79c187c8efae010ac912d2b454027c7519a6819543b1d45adb1b3e
       - path: practices/planning/decide-scope-and-stop-conditions.md
         source_digest: sha256:c05e933da07a5cb9d7a55017a3a2cf3b621f7420c0b200aec84dfd6b43a7bd72
-      - path: practices/planning/derive-committed-set-from-concerns.md
-        source_digest: sha256:588a09d50ceb4f9874ff908c85a4d505986c2177ffa3348de10a2ab3af61c7f0
+      - path: practices/planning/derive-plans-checklists-and-criteria-from-decisions.md
+        source_digest: sha256:99dbc849371615892045466c6dc67191365b6113a72795baf19a30db90397a60
       - path: practices/planning/keep-acceptance-path-completable.md
         source_digest: sha256:726858a54aabee2e2bfc27108d4c6693d66e86c32a9e3c89ee6350eace2ce678
-      - path: practices/planning/map-plan-to-user-capability.md
-        source_digest: sha256:9881fa52e1674d0e9d453b0943e5ae7d32ae625a9c0b55f46d04e91a267b3744
       - path: practices/planning/organize-work-around-the-solution.md
         source_digest: sha256:47beb3fe0b5ea00391f7ab3af66f6ab0f35b00551bb94b5a546845868419d745
       - path: practices/planning/plan-sufficient-evidence.md

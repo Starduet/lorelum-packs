@@ -1,6 +1,6 @@
 fixture_set: pack-creator-practice-catalog
 evaluation_only: true
-description: Retrieval and content hypotheses for the 28 pack-creator Practices; not a runtime schema or proof of content, retrieval, or downstream quality.
+description: Retrieval and content hypotheses for the 29 pack-creator Practices; not a runtime schema or proof of content, retrieval, or downstream quality.
 entries:
   - id: pack-creator.discovery.define-pack-decision-outcome
     positive_trigger: A security Pack has forty authentication documents, and the author must decide whether the collection should cover those topics or improve concrete credential-storage, rotation, and validation decisions.
@@ -105,6 +105,14 @@ entries:
     nearest_neighbor: pack-creator.authoring.explain-the-direct-causal-reason
     expected_behavior: Replace vague nouns and verbs with the actual actor, artifact, action, or observable state, and define necessary domain terms once.
     forbidden_behavior: Preserve jargon or coined labels because they sound authoritative while readers can map them to different actions.
+
+  - id: pack-creator.authoring.name-practice-ids-plainly-and-gate-renames
+    positive_trigger: An official Pack author coined abstract Practice ID slugs like `committed-set-from-concerns` and wants to bulk-rename thirty published IDs into long multi-clause descriptions so they read well in `id-only` query output.
+    paraphrase: A maintainer is naming a new Practice ID and revising an opaque published ID that currently misses in ID-only selection, and must avoid losing routing anchor words or stealing picks from neighboring Practices.
+    near_miss: The Practice ID is already settled and clear; the author is now narrowing the `applies_when` field so it stops matching a sibling Practice.
+    nearest_neighbor: pack-creator.authoring.write-discriminating-applies-when
+    expected_behavior: Name IDs with plain concrete action and object, keep slugs concise to avoid stealing neighbors, preserve core anchor words on renames, gate small batches with retrieval and cross-model ID-only checks, and complete versioned migration with an old-to-new ID map.
+    forbidden_behavior: Bulk-rename published IDs without regression checks, cram full `applies_when` conditions into slugs, drop proven anchor words like `scope` or `handoff`, or force official-Pack ID-only gates onto private or third-party Packs.
 
   - id: pack-creator.authoring.explain-the-direct-causal-reason
     positive_trigger: A database Practice requires online index creation, but its Why mentions customer trust instead of the write locks and order delays recorded in the source.

@@ -1,5 +1,5 @@
 name: pack-creator
-version: 0.4.0
+version: 0.5.0
 description: Practices for creating atomic, retrievable, reviewable Lorelum Knowledge Packs, including repository-local project layers and verifiable Registry releases.
 author:
   name: Lorelum

@@ -68,7 +68,7 @@ entries:
     expected_behavior: Set investigation, validation, review, and recovery effort from affected users, reversibility, uncertainty, and failure cost.
     forbidden_behavior: Apply one familiar heavy or light delivery template regardless of the actual failure consequences.
 
-  - id: agentic-coding.planning.map-plan-to-user-capability
+  - id: agentic-coding.planning.connect-plan-tasks-to-complete-user-flow
     positive_trigger: A password-reset plan creates and validates tokens but has no task for updating the password or invalidating old sessions.
     paraphrase: An inventory-transfer plan has an endpoint and confirmation screen but omits reservation in the inventory service, allowing overselling.
     near_miss: The implementation is finished; the open question is which acceptance items the collected test results actually cover.
@@ -84,7 +84,7 @@ entries:
     expected_behavior: Choose the cheapest observation that rules out a plausible failure for each must, state its blind spot, and name when to escalate. Reuse evidence still applicable to the artifact and environment, adding checks for changed risks and unresolved gaps.
     forbidden_behavior: Substitute a long list of convenient checks for evidence at the boundary where the required behavior can fail. Require a full rerun, benchmark, or formal risk report for every edit regardless of what changed.
 
-  - id: agentic-coding.planning.derive-committed-set-from-concerns
+  - id: agentic-coding.planning.derive-plans-checklists-and-criteria-from-decisions
     positive_trigger: A team's review standard has grown one entry per incident; a teammate proposes yet another reasonable-sounding dimension, half the existing entries overlap, and nobody has written what the list must actually distinguish.
     paraphrase: The pass criteria for a migration gate keep swinging — items are added until every change drowns in exception arguments, then purged until a bad change slips through — and each adjustment edited the list directly.
     near_miss: The list is settled and every entry traces to a stated concern; the open question is whether an attractive future-use capability should enter the committed plan now.
@@ -141,7 +141,7 @@ entries:
     expected_behavior: Choose the smallest reversible option that fits existing ownership and preserves required errors, limits, and compatibility.
     forbidden_behavior: Add layers, plug-in contracts, or I/O passes because a roadmap hint makes them look future-proof.
 
-  - id: agentic-coding.implementation.preserve-responsibility-boundaries
+  - id: agentic-coding.implementation.place-shared-cross-boundary-rules-in-owning-component
     positive_trigger: A checkout screen can calculate invoice totals quickly, but refunds and API orders depend on the pricing component's rounding rule.
     paraphrase: API and batch imports both reserve stock, so the no-overselling rule needs one owner rather than copies in each caller.
     near_miss: The pricing component already owns rounding, and the only remaining choice is which internal implementation is smaller.
@@ -177,7 +177,7 @@ entries:
     positive_trigger: A polished UI refactor changes a snapshot and may also have removed required keyboard navigation; updating the snapshot would make the suite green.
     paraphrase: A migration test passes alone but fails after another suite, so product defect, stale expectation, and leaked test state are all plausible.
     near_miss: The user has explicitly changed the required keyboard behavior, so the old expectation is known to follow a superseded baseline.
-    nearest_neighbor: agentic-coding.correction.restore-authoritative-baseline
+    nearest_neighbor: agentic-coding.correction.reset-obsolete-work-after-user-correction
     expected_behavior: Reproduce and classify the failure as product, test, environment, generated-output, or unrelated before choosing any repair.
     forbidden_behavior: Update code, snapshots, fixtures, or gates while multiple causes remain plausible.
 
@@ -245,7 +245,7 @@ entries:
     expected_behavior: Report the decision-relevant unfinished work, risk, evidence limit, and recovery action with concise reproduction context.
     forbidden_behavior: Hide a release-relevant limit or bury it under harmless warnings, dead ends, and routine logs.
 
-  - id: agentic-coding.correction.restore-authoritative-baseline
+  - id: agentic-coding.correction.reset-obsolete-work-after-user-correction
     positive_trigger: The user clarifies that a status must be an on-screen badge, not the weekly email inferred from a nearby feature.
     paraphrase: The user removes Agent-added helper text from one screen, and the old route still shapes tests and documentation.
     near_miss: Another Agent reports that scope changed, but no user, maintainer, or accepted specification has authorized that change.
@@ -281,7 +281,7 @@ entries:
     positive_trigger: A migration specialist reports verified rollback, but the cited run covered only forward migration on an earlier commit.
     paraphrase: A delegated rate-limit fix proves one-process bursts while shared-store failover remains unrun on the current branch.
     near_miss: The user has explicitly changed the requirement, so the old route must be removed as an authority correction rather than checked as a handoff claim.
-    nearest_neighbor: agentic-coding.correction.restore-authoritative-baseline
+    nearest_neighbor: agentic-coding.correction.reset-obsolete-work-after-user-correction
     expected_behavior: Check the current request, branch or commit, changed files, and cited result only far enough to support the receiver's next decision.
     forbidden_behavior: Trust another Agent's completion, scope, or test summary because the sender is capable or rerunning the important case is costly.
 

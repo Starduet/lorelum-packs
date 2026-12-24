@@ -1,6 +1,6 @@
 # Anti-Slop
 
-`anti-slop@0.1.0` is a cross-language Knowledge Pack for preventing **structural code decay across time** while writing and editing software—keeping changes that pass today's tests from rotting over the next 5–50 PRs.
+`anti-slop@0.1.1` (unreleased candidate; latest Registry release `0.1.0`) is a cross-language Knowledge Pack for preventing **structural code decay across time** while writing and editing software—keeping changes that pass today's tests from rotting over the next 5–50 PRs.
 
 Canonical English · [简体中文 companion](./i18n/zh-CN/README.md) · [Probes & symptom index](./references/probes-and-symptom-index.md)
 
@@ -70,3 +70,8 @@ Only override or add what is unique to the repository (for example, naming froze
 This Pack does not prescribe language syntax, formatting rules, line-count or cyclomatic-complexity thresholds, framework idioms (use framework Packs such as `react-web-craft`), or PR review workflows (use `code-review`).
 
 See [SOURCES.md](./SOURCES.md) for provenance and synthesis boundaries.
+
+## Release history
+
+- `0.1.1` (unreleased candidate): updates the companion cross-reference in `anti-slop.evolution.share-rules-that-change-together` from `agentic-coding.implementation.preserve-responsibility-boundaries` to `agentic-coding.implementation.place-shared-cross-boundary-rules-in-owning-component` (issue #70); all 14 `anti-slop` Practice IDs remain unchanged.
+- `0.1.0`: initial release (`anti-slop-v0.1.0`).

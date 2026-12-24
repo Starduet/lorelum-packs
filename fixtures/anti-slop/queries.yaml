@@ -1,7 +1,7 @@
 fixture_set: anti-slop-queries
 evaluation_only: true
 description: Uncontaminated retrieval hypotheses for anti-slop@0.1.0 with companion-Pack competition against agentic-coding and code-review. Every Practice has 3 positive queries plus intra-pack sibling contrasts and cross-pack anti-magnet negative controls using fresh multi-domain situations. Evaluation only, not runtime input.
-target_pack: anti-slop@0.1.0
+target_pack: anti-slop@0.1.1
 comparison_packs:
   - agentic-coding
   - code-review
@@ -294,7 +294,7 @@ queries:
   - id: cross.preserve-responsibility-boundaries
     kind: neighbor
     resembles: anti-slop.evolution.share-rules-that-change-together
-    expect: agentic-coding.implementation.preserve-responsibility-boundaries
+    expect: agentic-coding.implementation.place-shared-cross-boundary-rules-in-owning-component
     text: "our change spans the API gateway, billing service, and CLI package, and I must decide which responsible component should own the shared rate-limit policy across callers"
   - id: cross.validate-at-owning-boundary
     kind: neighbor

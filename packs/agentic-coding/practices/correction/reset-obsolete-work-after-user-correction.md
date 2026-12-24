@@ -5,7 +5,7 @@ anti_patterns:
     name: Correction promoted to prohibition
     severity: warn
 applies_when: an authorized user correction, accepted scope change, or rejection of unrequested behavior has made part of the current work obsolete, and the agent is about to continue from the old interpretation
-id: agentic-coding.correction.restore-authoritative-baseline
+id: agentic-coding.correction.reset-obsolete-work-after-user-correction
 severity: warn
 stage: correction
 tech_stack:
