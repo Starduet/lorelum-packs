@@ -1,0 +1,338 @@
+fixture_set: anti-slop-queries
+evaluation_only: true
+description: Uncontaminated retrieval hypotheses for anti-slop@0.1.0 with companion-Pack competition against agentic-coding and code-review. Every Practice has 3 positive queries plus intra-pack sibling contrasts and cross-pack anti-magnet negative controls using fresh multi-domain situations. Evaluation only, not runtime input.
+target_pack: anti-slop@0.1.0
+comparison_packs:
+  - agentic-coding
+  - code-review
+top_k: 3
+min_top3: 0.85
+queries:
+  # 1. triage.choose-change-posture
+  - id: triage.choose-change-posture.p1
+    kind: positive
+    expect: anti-slop.triage.choose-change-posture
+    text: "I am entering a sprawling 9-year-old warehouse dispatch module for a major feature edit and spot pervasive technical debt nearby—how do I choose my structural posture and bound the scope without turning this into an unauthorized rewrite?"
+  - id: triage.choose-change-posture.p2
+    kind: positive
+    expect: anti-slop.triage.choose-change-posture
+    text: "before running a structural self-check on a major new greenfield billing subsystem versus a tiny two-line label fix, how should I pick the right posture and cap structural scope?"
+  - id: triage.choose-change-posture.p3
+    kind: positive
+    expect: anti-slop.triage.choose-change-posture
+    text: "we spotted years of decaying code around the file we need to touch during an urgent production outage; which change posture applies here and how do I avoid expanding into an unrequested refactor?"
+  - id: triage.choose-change-posture.p4
+    kind: positive
+    expect: anti-slop.triage.choose-change-posture
+    text: "a healthy growing subscription service needs a substantial 1-to-100 structural change—splitting diverging checkout modes and retiring an old internal helper—how should I decide my approach and bound the blast radius so unrelated modules stay untouched?"
+
+  # 2. legacy.isolate-new-behavior-with-a-seam
+  - id: legacy.isolate-new-behavior-with-a-seam.p1
+    kind: positive
+    expect: anti-slop.legacy.isolate-new-behavior-with-a-seam
+    text: "our 700-line invoice-posting god function has global variables and nested conditionals; I need to add EU VAT reverse-charge logic cleanly without stuffing another branch inline or rewriting the entire file"
+  - id: legacy.isolate-new-behavior-with-a-seam.p2
+    kind: positive
+    expect: anti-slop.legacy.isolate-new-behavior-with-a-seam
+    text: "how do I carve a narrow seam at the edge of an old shipment-routing script so my new customs tariff calculator stays independently testable while still honoring repo-wide auth and logging contracts?"
+  - id: legacy.isolate-new-behavior-with-a-seam.p3
+    kind: positive
+    expect: anti-slop.legacy.isolate-new-behavior-with-a-seam
+    text: "the surrounding patient-intake controller is a tangled mess, and my teammate suggested copying its mutable singleton style to stay consistent—how should I isolate the new triage rule instead?"
+
+  # 3. legacy.contain-inherited-representations
+  - id: legacy.contain-inherited-representations.p1
+    kind: positive
+    expect: anti-slop.legacy.contain-inherited-representations
+    text: "our old freight manifest table encodes unweighed cargo as 99999 and blank postal codes as 000000, and five downstream routing services keep repeating sentinel checks; where should we translate those inherited quirks?"
+  - id: legacy.contain-inherited-representations.p2
+    kind: positive
+    expect: anti-slop.legacy.contain-inherited-representations
+    text: "a warehouse telemetry feed sends legacy two-letter region markers and magic numeric status code 99 for retired bins, and downstream handlers keep branching on code 99—where should we handle those historical encodings?"
+  - id: legacy.contain-inherited-representations.p3
+    kind: positive
+    expect: anti-slop.legacy.contain-inherited-representations
+    text: "legacy hotel records still require writing N/A strings back to the old database, but new booking features keep repeating sentinel string checks everywhere—how should we contain that representation at the boundary?"
+
+  # 4. legacy.characterize-uncertain-behavior-before-changing
+  - id: legacy.characterize-uncertain-behavior-before-changing.p1
+    kind: positive
+    expect: anti-slop.legacy.characterize-uncertain-behavior-before-changing
+    text: "there is a bizarre rounding fallback inside an untested payroll calculator from 2018 that looks dead; before tidying it up or changing how overtime works, how should I verify whether anything still depends on it?"
+  - id: legacy.characterize-uncertain-behavior-before-changing.p2
+    kind: positive
+    expect: anti-slop.legacy.characterize-uncertain-behavior-before-changing
+    text: "I have to clean up a cryptic XML import parser with sparse tests and unknown downstream consumers while also changing one field mapping—how should I sequence the work so cleanup does not silently break hidden callers?"
+  - id: legacy.characterize-uncertain-behavior-before-changing.p3
+    kind: positive
+    expect: anti-slop.legacy.characterize-uncertain-behavior-before-changing
+    text: "this ugly tax-reconciliation helper has an unexplained early return and zero unit tests; can I just remove that odd branch while refactoring, or how should I guard against undocumented legacy behavior first?"
+
+  # 5. evolution.anchor-greenfield-on-durable-boundaries
+  - id: evolution.anchor-greenfield-on-durable-boundaries.p1
+    kind: positive
+    expect: anti-slop.evolution.anchor-greenfield-on-durable-boundaries
+    text: "we are starting a brand-new 0-to-1 asset tracking service—which parts deserve strict design upfront like database schemas, state transitions, and public contracts versus keeping internal code flat and easy to delete?"
+  - id: evolution.anchor-greenfield-on-durable-boundaries.p2
+    kind: positive
+    expect: anti-slop.evolution.anchor-greenfield-on-durable-boundaries
+    text: "our fresh prototype telemetry collector still has hardcoded demo tenants and mock bypasses on the main path while teammates want to add an abstract plugin framework; how should we anchor this greenfield build?"
+  - id: evolution.anchor-greenfield-on-durable-boundaries.p3
+    kind: positive
+    expect: anti-slop.evolution.anchor-greenfield-on-durable-boundaries
+    text: "building a greenfield subscription ledger from scratch: how do I keep internal modules flat and replaceable while making hard-to-reverse persisted models and API events rock solid before launch?"
+
+  # 6. evolution.share-rules-that-change-together
+  - id: evolution.share-rules-that-change-together.p1
+    kind: positive
+    expect: anti-slop.evolution.share-rules-that-change-together
+    text: "both our partner portal and CLI invoice API enforce the exact same 15-day late-fee grace window, whereas onboarding's 15-day invitation link expiry just happens to use the same calendar math—which pair should be unified and which should stay separate?"
+  - id: evolution.share-rules-that-change-together.p2
+    kind: positive
+    expect: anti-slop.evolution.share-rules-that-change-together
+    text: "two discount helpers in billing and referral rewards look almost identical today, and I am tempted to DRY them into one shared function—how do I tell accidental similarity from a single business policy that must move in lockstep?"
+  - id: evolution.share-rules-that-change-together.p3
+    kind: positive
+    expect: anti-slop.evolution.share-rules-that-change-together
+    text: "copy-pasted password-expiry rules drifted between CLI login and web SSO, while two coincidental 30-day archive timers belong to unrelated departments; when should similar blocks share one rule versus remain independent?"
+
+  # 7. evolution.split-diverging-flows-instead-of-flag-soup
+  - id: evolution.split-diverging-flows-instead-of-flag-soup.p1
+    kind: positive
+    expect: anti-slop.evolution.split-diverging-flows-instead-of-flag-soup
+    text: "our generatePayroll function already takes isDryRun and skipTaxCheck, and now someone wants to add mode=retroactive_adjustment with different side effects—should I bolt on another flag or break out dedicated functions?"
+  - id: evolution.split-diverging-flows-instead-of-flag-soup.p2
+    kind: positive
+    expect: anti-slop.evolution.split-diverging-flows-instead-of-flag-soup
+    text: "extending submitOrder with an asAdmin boolean flag alters permission invariants and return payloads; how do I avoid flag soup while still sharing pure pricing helpers?"
+  - id: evolution.split-diverging-flows-instead-of-flag-soup.p3
+    kind: positive
+    expect: anti-slop.evolution.split-diverging-flows-instead-of-flag-soup
+    text: "when does adding a mode enum or boolean option to an existing endpoint stay a harmless parameter tweak versus signaling a behavioral fork that needs a separate operation, and what helper logic can both operations still safely share?"
+
+  # 8. evolution.require-real-job-for-layers-and-splits
+  - id: evolution.require-real-job-for-layers-and-splits.p1
+    kind: positive
+    expect: anti-slop.evolution.require-real-job-for-layers-and-splits
+    text: "our new feature adds OrderController -> OrderService -> OrderManager -> OrderRepo where two middle classes only forward arguments with identical signatures—when does an extra layer earn its indirection cost?"
+  - id: evolution.require-real-job-for-layers-and-splits.p2
+    kind: positive
+    expect: anti-slop.evolution.require-real-job-for-layers-and-splits
+    text: "a linter-style habit pushed someone to chop a clear 55-line linear onboarding function into seven tiny single-use private helpers; how do I decide whether a helper split actually pays for its indirection?"
+  - id: evolution.require-real-job-for-layers-and-splits.p3
+    kind: positive
+    expect: anti-slop.evolution.require-real-job-for-layers-and-splits
+    text: "should I introduce a repository interface wrapper for a single Postgres caller when it does no translation, policy enforcement, or isolation, or keep direct calls without chasing arbitrary line-count rules?"
+
+  # 9. semantics.keep-one-authority-for-state
+  - id: semantics.keep-one-authority-for-state.p1
+    kind: positive
+    expect: anti-slop.semantics.keep-one-authority-for-state
+    text: "we want an isOverdue boolean and unpaidItemCount column on the invoices table alongside line items, and I worry later writes will forget to update them—should we compute on demand or cache with one write authority?"
+  - id: semantics.keep-one-authority-for-state.p2
+    kind: positive
+    expect: anti-slop.semantics.keep-one-authority-for-state
+    text: "our CLI state store mirrors activePluginCount next to the plugins array, while issued receipts also store the historical unit price at purchase time—when is storing a copy justified and what sync obligation is required?"
+  - id: semantics.keep-one-authority-for-state.p3
+    kind: positive
+    expect: anti-slop.semantics.keep-one-authority-for-state
+    text: "derived status flags in our warehouse service keep drifting from the underlying shipment events, while mobile clients also want a bounded local offline copy—how should we decide what to compute versus persist?"
+
+  # 10. semantics.preserve-failure-and-state-distinctions
+  - id: semantics.preserve-failure-and-state-distinctions.p1
+    kind: positive
+    expect: anti-slop.semantics.preserve-failure-and-state-distinctions
+    text: "a helper catches database timeouts and returns an empty array [] and uses x ?? '' for missing tax IDs, so callers cannot tell a query failure from zero results or unknown from intentionally blank"
+  - id: semantics.preserve-failure-and-state-distinctions.p2
+    kind: positive
+    expect: anti-slop.semantics.preserve-failure-and-state-distinctions
+    text: "our job record stores isQueued, isRunning, isFailed, and isCancelled as four independent booleans that sometimes turn true at once; how should we model mutually exclusive states and absent vs empty values?"
+  - id: semantics.preserve-failure-and-state-distinctions.p3
+    kind: positive
+    expect: anti-slop.semantics.preserve-failure-and-state-distinctions
+    text: "in a payment lookup API, returning 0 when the balance service errored hides outages as zero balance—how should our return types keep an outage, an unknown value, a missing record, and a genuine zero explicitly apart?"
+
+  # 11. semantics.fix-the-broken-assumption-not-the-symptom
+  - id: semantics.fix-the-broken-assumption-not-the-symptom.p1
+    kind: positive
+    expect: anti-slop.semantics.fix-the-broken-assumption-not-the-symptom
+    text: "a worker occasionally throws a null pointer on session.tenantId, and a proposed patch just adds if (!session) return; at the crash site—should I trace the upstream invariant instead?"
+  - id: semantics.fix-the-broken-assumption-not-the-symptom.p2
+    kind: positive
+    expect: anti-slop.semantics.fix-the-broken-assumption-not-the-symptom
+    text: "our nightly sync hits an intermittent timing race where someone suggested adding a 300ms sleep and three blind retries around the failing line; how do we repair the underlying invariant instead of silencing the crash site?"
+  - id: semantics.fix-the-broken-assumption-not-the-symptom.p3
+    kind: positive
+    expect: anti-slop.semantics.fix-the-broken-assumption-not-the-symptom
+    text: "during a live production crash loop caused by corrupted cache state, repairing the upstream writer will take hours; is a temporary guard on the crashing path acceptable right now and what obligations come with it?"
+
+  # 12. lifecycle.bound-temporary-paths-and-dual-worlds
+  - id: lifecycle.bound-temporary-paths-and-dual-worlds.p1
+    kind: positive
+    expect: anti-slop.lifecycle.bound-temporary-paths-and-dual-worlds
+    text: "we are starting a multi-week dual-write and dual-read migration from orders_v1 to orders_v2—how should we govern both tables during overlap so the transitional bridge does not drift or become permanent?"
+  - id: lifecycle.bound-temporary-paths-and-dual-worlds.p2
+    kind: positive
+    expect: anti-slop.lifecycle.bound-temporary-paths-and-dual-worlds
+    text: "I need to ship a temporary rollout feature switch and compatibility workaround while mobile clients upgrade; what rules keep a transitional bridge from turning into permanent dual worlds?"
+  - id: lifecycle.bound-temporary-paths-and-dual-worlds.p3
+    kind: positive
+    expect: anti-slop.lifecycle.bound-temporary-paths-and-dual-worlds
+    text: "two authentication token formats must coexist for three weeks during cutover—how do I prevent new work from landing on the retiring path and specify a concrete deletion criterion?"
+
+  # 13. lifecycle.retire-superseded-code-and-fake-shims
+  - id: lifecycle.retire-superseded-code-and-fake-shims.p1
+    kind: positive
+    expect: anti-slop.lifecycle.retire-superseded-code-and-fake-shims
+    text: "all internal callers migrated to parseLedgerV2, yet the refactor kept parseLedger_legacy aliases, 80 lines of commented-out old code, and comments like '// increment index'; what should be deleted right away?"
+  - id: lifecycle.retire-superseded-code-and-fake-shims.p2
+    kind: positive
+    expect: anti-slop.lifecycle.retire-superseded-code-and-fake-shims
+    text: "finishing an internal storage rewrite leaves old internal helpers, fallback re-exports, and public SDK adapters alongside comments narrating loops and subtle lock invariants—what should we remove now versus preserve?"
+  - id: lifecycle.retire-superseded-code-and-fake-shims.p3
+    kind: positive
+    expect: anti-slop.lifecycle.retire-superseded-code-and-fake-shims
+    text: "after replacing our internal date parser, the file still has commented-out graveyard blocks and comments restating obvious syntax—which comments deserve to stay for non-obvious Why and which shims must go?"
+
+  # 14. lifecycle.reset-shape-after-trial-and-error-fixes
+  - id: lifecycle.reset-shape-after-trial-and-error-fixes.p1
+    kind: positive
+    expect: anti-slop.lifecycle.reset-shape-after-trial-and-error-fixes
+    text: "after six rounds of iterative guesswork debugging a TLS handshake bug, tests finally pass, but my working tree still has leftover diagnostic branches, failed-guess guards, and stacked band-aids—should I reset the final patch shape?"
+  - id: lifecycle.reset-shape-after-trial-and-error-fixes.p2
+    kind: positive
+    expect: anti-slop.lifecycle.reset-shape-after-trial-and-error-fixes
+    text: "we chased a memory leak across four wrong hypotheses before finding the real listener leak; how do I strip the debugging archaeology so the finished patch reads as the direct clean solution?"
+  - id: lifecycle.reset-shape-after-trial-and-error-fixes.p3
+    kind: positive
+    expect: anti-slop.lifecycle.reset-shape-after-trial-and-error-fixes
+    text: "tests just turned green on the fifth attempt at fixing a queue stall, leaving dead intermediate edits and redundant try/catch wrappers from earlier guesses—what should I do before wrapping up?"
+
+  # --- INTRA-PACK NEIGHBOR CONTRASTS (15) ---
+  - id: neighbor.triage-vs-seam
+    kind: neighbor
+    resembles: anti-slop.triage.choose-change-posture
+    expect: anti-slop.legacy.isolate-new-behavior-with-a-seam
+    text: "I already chose the legacy-isolation posture; now I am inside the 650-line billing script and need to carve a narrow testable seam for the new promo rule without imitating local mutable globals"
+  - id: neighbor.seam-vs-contain
+    kind: neighbor
+    resembles: anti-slop.legacy.isolate-new-behavior-with-a-seam
+    expect: anti-slop.legacy.contain-inherited-representations
+    text: "the new loyalty module is already cleanly isolated behind a seam, yet legacy dispatch rows still encode unknown destinations as \"ZZZ\" and those sentinel checks are leaking into every downstream caller"
+  - id: neighbor.contain-vs-characterize
+    kind: neighbor
+    resembles: anti-slop.legacy.contain-inherited-representations
+    expect: anti-slop.legacy.characterize-uncertain-behavior-before-changing
+    text: "an ugly, lightly tested legacy discount routine has an unexplained ordering quirk and unclear downstream callers; before tidying it up and changing promo stacking, how should we verify its current behavior?"
+  - id: neighbor.characterize-vs-seam
+    kind: neighbor
+    resembles: anti-slop.legacy.characterize-uncertain-behavior-before-changing
+    expect: anti-slop.legacy.isolate-new-behavior-with-a-seam
+    text: "we already understand the legacy checkout controller and its existing callers; I just need to add a new gift-card feature at the dirty edge without stuffing branches into the giant function"
+  - id: neighbor.greenfield-vs-layers
+    kind: neighbor
+    resembles: anti-slop.evolution.anchor-greenfield-on-durable-boundaries
+    expect: anti-slop.evolution.require-real-job-for-layers-and-splits
+    text: "the database schema and public API are already settled in an existing service; now someone wants to add a passthrough UserManager wrapper and split a 45-line method into six tiny single-use helpers"
+  - id: neighbor.share-vs-flag-soup
+    kind: neighbor
+    resembles: anti-slop.evolution.share-rules-that-change-together
+    expect: anti-slop.evolution.split-diverging-flows-instead-of-flag-soup
+    text: "we are extending our existing exportReport function with isPreview and skipAudit options that change its side effects and return shape—should these stay flags on one function?"
+  - id: neighbor.flag-soup-vs-share
+    kind: neighbor
+    resembles: anti-slop.evolution.split-diverging-flows-instead-of-flag-soup
+    expect: anti-slop.evolution.share-rules-that-change-together
+    text: "two separate services both implement a 14-day return eligibility policy that looks identical to a third service's 14-day sales quote expiry—which pair should be unified into one shared rule and which should remain separate?"
+  - id: neighbor.layers-vs-greenfield
+    kind: neighbor
+    resembles: anti-slop.evolution.require-real-job-for-layers-and-splits
+    expect: anti-slop.evolution.anchor-greenfield-on-durable-boundaries
+    text: "we are starting a brand-new 0-to-1 analytics product with hardcoded demo fixtures still on the main path and need to decide whether to harden persisted state transitions first while keeping internals flat"
+  - id: neighbor.state-authority-vs-failure-distinctions
+    kind: neighbor
+    resembles: anti-slop.semantics.keep-one-authority-for-state
+    expect: anti-slop.semantics.preserve-failure-and-state-distinctions
+    text: "our approval lookup returns an empty list on network errors and stores isDraft, isSubmitted, and isApproved as three separate booleans that sometimes conflict—how should we keep errors, missing records, genuinely empty results, and mutually exclusive lifecycle states distinct?"
+  - id: neighbor.failure-distinctions-vs-state-authority
+    kind: neighbor
+    resembles: anti-slop.semantics.preserve-failure-and-state-distinctions
+    expect: anti-slop.semantics.keep-one-authority-for-state
+    text: "errors and empty results are already modeled cleanly as tagged unions; the issue is storing a cached totalBalance and isDelinquent flag alongside ledger entries without a write authority or sync rule"
+  - id: neighbor.failure-distinctions-vs-broken-assumption
+    kind: neighbor
+    resembles: anti-slop.semantics.preserve-failure-and-state-distinctions
+    expect: anti-slop.semantics.fix-the-broken-assumption-not-the-symptom
+    text: "our return types are fine, but a background worker crashes with a null dereference on an account that should never be null, and someone wants to silence it with if (!account) return; and a 200ms sleep"
+  - id: neighbor.broken-assumption-vs-reset-shape
+    kind: neighbor
+    resembles: anti-slop.semantics.fix-the-broken-assumption-not-the-symptom
+    expect: anti-slop.lifecycle.reset-shape-after-trial-and-error-fixes
+    text: "we already traced and fixed the true upstream race invariant so the bug is genuinely solved, but five iterative debugging rounds left dead diagnostic branches and stacked guesses in the diff that need reshaping"
+  - id: neighbor.dual-worlds-vs-retire-shims
+    kind: neighbor
+    resembles: anti-slop.lifecycle.bound-temporary-paths-and-dual-worlds
+    expect: anti-slop.lifecycle.retire-superseded-code-and-fake-shims
+    text: "the migration is completely finished and no dual-write overlap remains; now we have leftover _legacy re-exports, superseded internal functions, commented-out blocks, and what-restating comments to delete"
+  - id: neighbor.retire-shims-vs-dual-worlds
+    kind: neighbor
+    resembles: anti-slop.lifecycle.retire-superseded-code-and-fake-shims
+    expect: anti-slop.lifecycle.bound-temporary-paths-and-dual-worlds
+    text: "live payment traffic still needs two weeks of dual-write overlap before we can drop the old payment table—how do we keep both paths bounded during transition so the temporary bridge actually gets retired?"
+  - id: neighbor.retire-shims-vs-reset-shape
+    kind: neighbor
+    resembles: anti-slop.lifecycle.retire-superseded-code-and-fake-shims
+    expect: anti-slop.lifecycle.reset-shape-after-trial-and-error-fixes
+    text: "four rounds of trial-and-error bug hunting finally got our new fix passing tests, but the working diff still carries stacked band-aid guards, debug tweaks, and dead attempts from earlier guesses—what cleanup is needed before finishing?"
+
+  # --- CROSS-PACK ANTI-MAGNET NEGATIVE CONTROLS (10) ---
+  - id: cross.smallest-sufficient-design
+    kind: neighbor
+    resembles: anti-slop.evolution.anchor-greenfield-on-durable-boundaries
+    expect: agentic-coding.implementation.choose-smallest-sufficient-design
+    text: "two competing candidate implementation approaches can both satisfy this single ticket—one adds a background queue and local cache while the other does a direct synchronous call; how do I pick the simplest design that covers the requirements?"
+  - id: cross.preserve-responsibility-boundaries
+    kind: neighbor
+    resembles: anti-slop.evolution.share-rules-that-change-together
+    expect: agentic-coding.implementation.preserve-responsibility-boundaries
+    text: "our change spans the API gateway, billing service, and CLI package, and I must decide which responsible component should own the shared rate-limit policy across callers"
+  - id: cross.validate-at-owning-boundary
+    kind: neighbor
+    resembles: anti-slop.legacy.contain-inherited-representations
+    expect: agentic-coding.implementation.validate-at-the-owning-boundary
+    text: "an incoming webhook payload is checked at the HTTP ingress, normalized again in an internal RPC handoff, and re-validated in the repository—how do I assign the owning validation boundary and know what stays valid downstream?"
+  - id: cross.make-recovery-behavior-explicit
+    kind: neighbor
+    resembles: anti-slop.semantics.preserve-failure-and-state-distinctions
+    expect: agentic-coding.implementation.make-recovery-behavior-explicit
+    text: "we are adding automatic retries, alternate fallback providers, and catch-and-continue recovery wrappers around a failing third-party geocoding call—how do we assign single recovery ownership and keep the behavior callers rely on explicit?"
+  - id: cross.subtractive-review-before-commit
+    kind: neighbor
+    resembles: anti-slop.lifecycle.retire-superseded-code-and-fake-shims
+    expect: agentic-coding.review.run-subtractive-review-before-commit
+    text: "my finished feature diff is staged for commit and I need to audit every newly added file, helper, fallback, test, and doc line to strip unneeded additions before handing off"
+  - id: cross.decide-scope-and-stop-conditions
+    kind: neighbor
+    resembles: anti-slop.triage.choose-change-posture
+    expect: agentic-coding.planning.decide-scope-and-stop-conditions
+    text: "committed delivery work inside our older billing repository is starting and three adjacent backlog tickets lack admission reasons; how do we record explicit finish, defer, and replan stop criteria before execution begins?"
+  - id: cross.assert-observable-behavior
+    kind: neighbor
+    resembles: anti-slop.legacy.characterize-uncertain-behavior-before-changing
+    expect: agentic-coding.testing.assert-observable-behavior
+    text: "we already know the exact requirement for our refactored billing module and want tests that survive internal cleanup; how do I choose test assertions that verify the promised outcome rather than mocking private helper call counts?"
+  - id: cross.code-review-weigh-complexity
+    kind: neighbor
+    resembles: anti-slop.evolution.require-real-job-for-layers-and-splits
+    expect: code-review.maintainability.weigh-complexity-and-scope
+    text: "I am reviewing a colleague's pull request diff that introduces new caching layers, strict parameter allowlists, duplicated helpers, and cross-module coupling inside a messy area—how should I weigh the PR's complexity and scope?"
+  - id: cross.code-review-control-flow-fallbacks
+    kind: neighbor
+    resembles: anti-slop.semantics.preserve-failure-and-state-distinctions
+    expect: code-review.correctness.check-control-flow-and-fallbacks
+    text: "while reviewing an existing PR diff that modifies catch blocks, falsy default coercions, early exits, and multi-step updates, how do I trace whether a fallback silently overwrites a diagnostic or leaves partial state?"
+  - id: cross.code-review-compatibility-migrations
+    kind: neighbor
+    resembles: anti-slop.lifecycle.bound-temporary-paths-and-dual-worlds
+    expect: code-review.contracts.check-compatibility-and-migrations
+    text: "I am reviewing a pull request diff that modifies public response payloads, enum values, config defaults, serialized formats, and database migration scripts—how do I check upgrade compatibility?"

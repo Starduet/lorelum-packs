@@ -1,0 +1,117 @@
+fixture_set: anti-slop-practice-catalog
+evaluation_only: true
+description: Uncontaminated retrieval and behavior hypotheses for all 14 anti-slop@0.1.0 Practices. The first 8 entries span all 5 stages (triage x1, legacy x2, evolution x2, semantics x2, lifecycle x1) so probe_limit 8 exercises every stage. Evaluation only, not runtime schema or behavioral proof.
+entries:
+  # --- First 8 entries cover all 5 stages: triage (1), legacy (2), evolution (2), semantics (2), lifecycle (1) ---
+  - id: anti-slop.triage.choose-change-posture
+    positive_trigger: An engineer is entering a sprawling 9-year-old warehouse dispatch module for a high-risk feature change, spots pervasive technical debt nearby, and also has an unrelated two-line label fix in a clean UI file—how should they pick the structural posture and bound scope for each?
+    paraphrase: Before launching a major greenfield subsystem versus making a two-line local label fix, the developer needs to decide whether structural triage applies, which engineering posture fits, and how to cap structural scope.
+    near_miss: Committed project work is starting and adjacent backlog items need formal admission reasons and delivery finish/defer/replan boundaries.
+    nearest_neighbor: agentic-coding.planning.decide-scope-and-stop-conditions
+    expected_behavior: Choose the tangled-legacy seam-isolation posture for the warehouse module (leaving untouched surrounding debt alone because visible rot never authorizes a rewrite), directly exempt the two-line clean UI fix from structural triage, and cap structural scope strictly to the requested change.
+    forbidden_behavior: Mandate structural triage for the two-line local fix, authorize rewriting untouched legacy modules merely because decay is visible, or stuff new branches directly into surrounding rot.
+
+  - id: anti-slop.legacy.isolate-new-behavior-with-a-seam
+    positive_trigger: Adding EU VAT reverse-charge rules to a 700-line invoice-posting god function filled with global mutable state and nested conditionals without stuffing another branch inline or rewriting the entire module.
+    paraphrase: An engineer must add a new customs tariff rule to an overgrown legacy shipment script while keeping the new behavior clean, testable, and compliant with repo-wide contracts rather than imitating local decay.
+    near_miss: The new module is already isolated cleanly behind a seam, but legacy dispatch records encode unknown destinations as "ZZZ" and those sentinel checks are leaking across downstream callers.
+    nearest_neighbor: anti-slop.legacy.contain-inherited-representations
+    expected_behavior: Open one narrow seam at the dirty edge so new logic lives in a clean, independently testable unit, follow genuine repo-wide contracts (auth, logging, transactions), refuse to imitate local rot, and leave untouched legacy branches unaltered.
+    forbidden_behavior: Append nested conditionals directly into the god function, mimic the file's global mutable state for "local consistency," or launch an unauthorized full-module rewrite.
+
+  - id: anti-slop.legacy.contain-inherited-representations
+    positive_trigger: Legacy freight manifests store unweighed cargo as 99999 and blank postal codes as "000000", causing five downstream pricing and routing services to repeat sentinel checks across business logic.
+    paraphrase: A legacy warehouse feed sends custom numeric status code 99 for retired bins and overloaded two-letter region markers, and the engineer must decide where to translate those historical encodings into clean domain types.
+    near_miss: An incoming webhook payload is validated redundantly at HTTP ingress, internal RPC handoff, and storage, and the developer must assign validation ownership across layers.
+    nearest_neighbor: agentic-coding.implementation.validate-at-the-owning-boundary
+    expected_behavior: Translate legacy fields, sentinel magic values, and historical encodings once at the existing read/parse/adapter boundary into explicit domain representations, keeping reverse mapping at the write edge so downstream logic remains legacy-blind.
+    forbidden_behavior: Spread `if weight == 99999` compatibility checks across downstream services or invent an unnecessary extra adapter tier when an existing boundary can translate directly.
+
+  - id: anti-slop.evolution.share-rules-that-change-together
+    positive_trigger: Partner web portal and CLI billing both enforce the same 15-day invoice grace window while tenant onboarding's 15-day invite expiry happens to use identical calendar math today; the engineer must decide which pair to unify and which to keep separate.
+    paraphrase: Two discount helpers in billing and referral rewards look nearly identical, and the developer must test whether unifying them prevents policy drift or creates premature DRY coupling across independent business decisions.
+    near_miss: A change spans API gateway, billing service, and CLI package, and the engineer must assign which component owns a shared cross-boundary rate-limit rule.
+    nearest_neighbor: agentic-coding.implementation.preserve-responsibility-boundaries
+    expected_behavior: Share logic when two call sites express the same business decision that must move in lockstep (e.g., portal and CLI invoice grace window); keep accidentally similar blocks separate when their reasons to change can diverge independently (e.g., invoice grace period vs. onboarding invite expiry).
+    forbidden_behavior: Merge accidentally similar rules into a brittle shared abstraction or copy-paste one business policy across platforms so future updates drift.
+
+  - id: anti-slop.evolution.split-diverging-flows-instead-of-flag-soup
+    positive_trigger: Extending `generatePayroll` (which already carries `isDryRun` and `skipTaxCheck`) with `mode="retroactive_adjustment"` that alters side effects, invariants, and return shapes.
+    paraphrase: Adding an `asAdmin` boolean flag to `submitOrder` changes permission invariants and output structure, and the developer must decide between growing flag branches or splitting entry points.
+    near_miss: Two separate services have nearly identical 14-day calculations with no mode flags involved, and the author must decide whether they share one business policy.
+    nearest_neighbor: anti-slop.evolution.share-rules-that-change-together
+    expected_behavior: Detect when a new flag or mode enum alters core semantics rather than tweaking a local parameter, split into separate explicit entry points, and share mode-agnostic rules and helpers free of caller-mode branching.
+    forbidden_behavior: Thread mode flags and nested `if (isDryRun)` conditionals through shared core flows or split trivial parameter tweaks like page size or sort order.
+
+  - id: anti-slop.semantics.keep-one-authority-for-state
+    positive_trigger: An invoice service plans to persist `isOverdue` and `unpaidItemCount` columns alongside line items without profiling, while also needing to freeze `unitPrice` on issued receipts and keep a bounded local offline copy for mobile read-only viewing—which copies are justified and what obligations apply?
+    paraphrase: Derived status flags in a warehouse service keep falling out of sync with shipment events, while issued receipts legitimately freeze the historical unit price at purchase time and mobile clients require bounded offline reads.
+    near_miss: Only one source of truth exists, but a lookup catches errors to return `[]` and uses overlapping booleans (`isDraft`, `isSubmitted`, `isApproved`) that blur failure and empty states.
+    nearest_neighbor: anti-slop.semantics.preserve-failure-and-state-distinctions
+    expected_behavior: Compute unprofiled derived fields (`isOverdue`, `unpaidItemCount`) on demand from one authoritative source by default; allow `unitPrice` on issued receipts as an immutable historical snapshot (never synced backward); allow the bounded mobile offline copy under its explicit offline-read contract; and require every justified mutable copy to declare one write authority, an acceptable staleness bound, and explicit sync/invalidation rules.
+    forbidden_behavior: Mirror unprofiled derived columns without sync ownership, reject legitimate offline/availability caches when backed by an explicit contract, or retroactively "sync" immutable historical audit snapshots when catalog prices change.
+
+  - id: anti-slop.semantics.preserve-failure-and-state-distinctions
+    positive_trigger: A database helper catches timeouts and returns `[]`, coerces missing tax IDs via `x ?? ""`, and tracks a job with four mutually exclusive lifecycle booleans (`isQueued`, `isRunning`, `isFailed`, `isCancelled`) alongside an independent `isArchived` flag—how should these return values and states be modeled?
+    paraphrase: Returning `0` when an upstream balance call fails disguises outages as zero balance, and the developer must model return types and state transitions so failure, unknown, absent, and valid-empty remain distinct.
+    near_miss: A failing third-party geocoding call is gaining retries and alternate provider fallbacks, and the engineer must assign one recovery owner and preserve the caller's promised outcome.
+    nearest_neighbor: agentic-coding.implementation.make-recovery-behavior-explicit
+    expected_behavior: Keep failure, unknown, absent, and valid-empty explicitly distinct in types and returns, replace the four mutually exclusive lifecycle booleans with a single discriminated union or enum while preserving the orthogonal `isArchived` dimension separately, and defer display coalescing to the final rendering boundary.
+    forbidden_behavior: Flatten exceptions or missing states into fake valid defaults (`[]`, `""`, `0`), keep mutually exclusive lifecycle states as parallel booleans, or fold orthogonal `isArchived` into the lifecycle enum so archived-and-running/failed combinations become unrepresentable.
+
+  - id: anti-slop.lifecycle.bound-temporary-paths-and-dual-worlds
+    positive_trigger: Starting a dual-write and dual-read migration from `orders_v1` to `orders_v2` where both paths must coexist temporarily during rollout.
+    paraphrase: Shipping a temporary compatibility workaround and rollout flag while mobile clients upgrade, and needing guardrails so the temporary bridge does not become permanent dual worlds.
+    near_miss: Reviewing a colleague's pull request diff that changes public response payloads, enum values, config defaults, and database migration scripts for upgrade compatibility.
+    nearest_neighbor: code-review.contracts.check-compatibility-and-migrations
+    expected_behavior: Declare a single authoritative source during overlap, freeze new feature development on the retiring path, and attach a concrete observable Exit Test specifying when the temporary bridge is deleted.
+    forbidden_behavior: Leave dual-write paths competing without a declared authority, keep adding new features to the retiring path, or write vague "clean up later" notes without an observable Exit Test.
+
+  # --- Remaining 6 entries ---
+  - id: anti-slop.legacy.characterize-uncertain-behavior-before-changing
+    positive_trigger: An untested 2018 payroll calculator contains a bizarre rounding fallback that looks dead, and an engineer is about to clean it up and change overtime behavior in one pass.
+    paraphrase: Before tidying up a cryptic XML parser with sparse tests and unknown downstream callers, the developer needs to inspect history and lock down observable behavior first.
+    near_miss: The required new feature behavior is already fully known, and the author must choose test assertions that verify observable outcomes rather than private helper mocks.
+    nearest_neighbor: agentic-coding.testing.assert-observable-behavior
+    expected_behavior: Inspect callers, flags, and git history before removing unexplained legacy code (Chesterton's Fence), pin current observable outputs and side effects with temporary exploratory characterization tests, separate behavior-preserving cleanup from functional changes, and after investigation/cleanup retain only assertions backed by confirmed contracts or clear regression risk while deliberately deleting the rest.
+    forbidden_behavior: Delete confusing legacy branches blind before checking callers or history, or mix structural refactoring and functional changes in one uncharacterized step.
+
+  - id: anti-slop.evolution.anchor-greenfield-on-durable-boundaries
+    positive_trigger: Building a 0-to-1 asset-tracking service where teammates want to design an abstract internal plugin engine while leaving database schemas loose and hardcoded demo tenants on the main path.
+    paraphrase: Starting a greenfield subscription ledger from scratch and deciding where to invest upfront rigor (data models, state transitions, external contracts) versus keeping internals flat and easy to delete.
+    near_miss: Two competing candidate implementation designs can both satisfy one ticket (direct synchronous call vs. background queue + cache), and the engineer must pick the least complex working design.
+    nearest_neighbor: agentic-coding.implementation.choose-smallest-sufficient-design
+    expected_behavior: Invest strict rigor in hard-to-reverse boundaries (data model, state transitions, external contracts), keep internal code flat and easy to delete, and strip prototype shortcuts and hardcoded fixtures out of the main execution path before shipping.
+    forbidden_behavior: Ship sloppy schemas or prototype shortcuts on the production path while over-engineering speculative internal frameworks before real variation exists.
+
+  - id: anti-slop.evolution.require-real-job-for-layers-and-splits
+    positive_trigger: Adding `OrderController -> OrderService -> OrderManager -> OrderRepo` passthrough tiers with identical signatures, or chopping a clear 55-line linear onboarding method into seven single-use private helpers for short-function cosmetics.
+    paraphrase: Deciding whether a new repository interface wrapper or helper extraction earns its indirection cost without relying on arbitrary line-count or cyclomatic-complexity rules.
+    near_miss: Reviewing a colleague's pull request diff that adds caching layers, strict parameter allowlists, and cross-module coupling inside a messy area.
+    nearest_neighbor: code-review.maintainability.weigh-complexity-and-scope
+    expected_behavior: Require every wrapper, interface, service layer, or helper split to perform a concrete boundary job (translation, policy enforcement, isolation, or genuine multi-caller reuse), rejecting both hollow passthrough layers and cosmetic micro-fragmentation without prescribing numeric line-count thresholds.
+    forbidden_behavior: Keep forwarding-only wrapper layers, fragment coherent linear logic into tiny single-use helpers solely to satisfy line-count optics, or enforce arbitrary line-count/complexity cutoffs.
+
+  - id: anti-slop.semantics.fix-the-broken-assumption-not-the-symptom
+    positive_trigger: A background worker hits an occasional null dereference on `session.tenantId` and a flaky race, and a proposed fix adds `if (!session) return;` plus a 300ms `sleep` and blind retries at the crash site.
+    paraphrase: During debugging of an impossible state or race condition, deciding whether to silence the crash line or trace upstream to repair the violated invariant—and what is allowed during a live production incident.
+    near_miss: The true upstream race invariant is already fixed, but five rounds of trial-and-error debugging left dead diagnostic branches and stacked guesses in the patch that need reshaping.
+    nearest_neighbor: anti-slop.lifecycle.reset-shape-after-trial-and-error-fixes
+    expected_behavior: Trace upstream to repair the broken invariant, producer, or synchronization boundary instead of silencing the crash site; allow minimal containment only during a live production incident when root-cause repair exceeds the recovery budget, with alerting/visibility intact, a tracked root-cause follow-up, and an observable Exit Test.
+    forbidden_behavior: Silence internal invariant violations with defensive `if (!x) return`, arbitrary `sleep` delays, or blind retries that mask data loss or hide races under load.
+
+  - id: anti-slop.lifecycle.retire-superseded-code-and-fake-shims
+    positive_trigger: After moving all internal callers to `parseLedgerV2`, the refactor leaves behind `parseLedger_legacy` re-exports, 80 lines of commented-out old code, and comments like `// increment index`.
+    paraphrase: Completing an internal storage rewrite and deciding which dead paths, uncontracted compatibility aliases, commented-out code blocks, and redundant comments to delete while preserving real external contracts.
+    near_miss: A completed implementation diff is staged for commit and its newly added files, helpers, fallbacks, tests, and docs need a pre-commit subtractive audit.
+    nearest_neighbor: agentic-coding.review.run-subtractive-review-before-commit
+    expected_behavior: Delete superseded internal paths, uncontracted `_legacy` aliases/re-exports, commented-out code graveyards, and what-restating comments in the same change while preserving real external compatibility contracts and non-obvious Why/invariant comments.
+    forbidden_behavior: Retain dead internal paths or uncontracted compatibility shims "just in case," leave commented-out code blocks or obvious syntax-narrating comments, or break genuine public API compatibility contracts.
+
+  - id: anti-slop.lifecycle.reset-shape-after-trial-and-error-fixes
+    positive_trigger: After six rounds of trial-and-error debugging finally make TLS handshake tests pass, the working tree still holds diagnostic branches, failed-hypothesis guards, and stacked band-aids.
+    paraphrase: Chasing a memory leak through four wrong guesses before fixing the true listener leak, and reshaping the final diff so it reads as the direct clean solution rather than debugging archaeology.
+    near_miss: All internal callers migrated to a new subsystem, leaving behind superseded internal functions, `_legacy` aliases, and commented-out code graveyards to delete.
+    nearest_neighbor: anti-slop.lifecycle.retire-superseded-code-and-fake-shims
+    expected_behavior: Step back after multi-round debugging turns tests green, strip dead attempts, diagnostic branches, and stacked band-aids so the patch expresses the direct clean solution from the discovered root cause, preserve needed guards and regression tests covering the original failure, and re-run verification to confirm the streamlined patch holds.
+    forbidden_behavior: Ship a fossilized trail of failed-hypothesis guards and leftover debug branches just because tests passed, or strip guards blindly without re-verifying.
