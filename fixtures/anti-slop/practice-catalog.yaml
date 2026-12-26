@@ -1,6 +1,6 @@
 fixture_set: anti-slop-practice-catalog
 evaluation_only: true
-description: Uncontaminated retrieval and behavior hypotheses for all 14 anti-slop@0.1.0 Practices. The first 8 entries span all 5 stages (triage x1, legacy x2, evolution x2, semantics x2, lifecycle x1) so probe_limit 8 exercises every stage. Evaluation only, not runtime schema or behavioral proof.
+description: Uncontaminated retrieval and behavior hypotheses for all 14 anti-slop@0.1.1 Practices. The first 8 entries span all 5 stages (triage x1, legacy x2, evolution x2, semantics x2, lifecycle x1) so probe_limit 8 exercises every stage. Evaluation only, not runtime schema or behavioral proof.
 entries:
   # --- First 8 entries cover all 5 stages: triage (1), legacy (2), evolution (2), semantics (2), lifecycle (1) ---
   - id: anti-slop.triage.choose-change-posture

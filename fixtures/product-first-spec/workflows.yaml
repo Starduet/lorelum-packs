@@ -1,6 +1,6 @@
 fixture_set: product-first-spec-workflows
 evaluation_only: true
-description: Multi-domain and adversarial brownfield/OpenSpec-conflict workflows for product-first-spec 0.2.0 (HTTP API + web feature, legacy repo with stale openspec footprint, and tangled legacy service without specs or local staging); evaluation only, not a runtime protocol or proof of content or retrieval quality.
+description: Multi-domain and adversarial brownfield/OpenSpec-conflict workflows for product-first-spec 0.2.1 (HTTP API + web feature, legacy repo with stale openspec footprint, and tangled legacy service without specs or local staging); evaluation only, not a runtime protocol or proof of content or retrieval quality.
 workflows:
   - id: api-and-web-feature-from-brief-to-release-docs
     scenario: A SaaS team is adding a self-serve API key rotation endpoint (`POST /v1/keys/{id}/rotate`) and dashboard confirmation drawer in a repository with bilingual (English/Chinese) public developer documentation.

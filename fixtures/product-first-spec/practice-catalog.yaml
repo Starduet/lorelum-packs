@@ -1,6 +1,6 @@
 fixture_set: product-first-spec-practice-catalog
 evaluation_only: true
-description: Uncontaminated retrieval and content hypotheses for the 13 product-first-spec 0.2.0 Practices across greenfield, legacy brownfield, CLI, HTTP API, web, and service domains; not a runtime schema or proof of content, retrieval, or downstream quality.
+description: Uncontaminated retrieval and content hypotheses for the 13 product-first-spec 0.2.1 Practices across greenfield, legacy brownfield, CLI, HTTP API, web, and service domains; not a runtime schema or proof of content, retrieval, or downstream quality.
 entries:
   - id: product-first-spec.planning.explore-observed-behavior-before-proposing
     positive_trigger: A developer says "our legacy billing export feels fragile and the old openspec folder contradicts the code—let's think through improving it," and an assistant is about to trust the stale proposal, scan the whole repo, ask generic architecture questions, and start editing files.

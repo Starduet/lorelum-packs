@@ -1,6 +1,6 @@
 fixture_set: anti-slop-queries
 evaluation_only: true
-description: Uncontaminated retrieval hypotheses for anti-slop@0.1.0 with companion-Pack competition against agentic-coding and code-review. Every Practice has 3 positive queries plus intra-pack sibling contrasts and cross-pack anti-magnet negative controls using fresh multi-domain situations. Evaluation only, not runtime input.
+description: Uncontaminated retrieval hypotheses for anti-slop@0.1.1 with companion-Pack competition against agentic-coding and code-review. Every Practice has 3 positive queries plus intra-pack sibling contrasts and cross-pack anti-magnet negative controls using fresh multi-domain situations. Evaluation only, not runtime input.
 target_pack: anti-slop@0.1.1
 comparison_packs:
   - agentic-coding

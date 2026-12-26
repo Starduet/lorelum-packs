@@ -1,6 +1,6 @@
 fixture_set: product-first-spec-queries
 evaluation_only: true
-description: Uncontaminated retrieval hypotheses for the 13 product-first-spec 0.2.0 Practices across greenfield and legacy brownfield scenarios (CLIs, HTTP APIs, web apps, services, single-file briefs) without copying titles, applies_when, or Practice examples. Evaluation only, not runtime input or proof of downstream quality.
+description: Uncontaminated retrieval hypotheses for the 13 product-first-spec 0.2.1 Practices across greenfield and legacy brownfield scenarios (CLIs, HTTP APIs, web apps, services, single-file briefs) without copying titles, applies_when, or Practice examples. Evaluation only, not runtime input or proof of downstream quality.
 target_pack: product-first-spec@0.2.1
 top_k: 3
 min_top3: 0.85
