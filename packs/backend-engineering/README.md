@@ -1,6 +1,6 @@
 # Backend Engineering
 
-`backend-engineering@0.2.0` covers design, implementation, and review decisions across **68** cross-language backend Practices organized into **11 domains** using a **two-tier structure**:
+`backend-engineering@0.2.1` (unreleased candidate; latest Registry release `0.2.0`) covers design, implementation, and review decisions across **68** cross-language backend Practices organized into **11 domains** using a **two-tier structure**:
 
 - **55 Universal Core Decisions**: broad, high-reuse engineering and architectural choices spanning topology, domain invariants and concurrent edits, API/HTTP/proxy contracts, storage/capacity/recovery, authorization/delegation/sandboxing, billing, concurrency, distributed workflows and control-plane reconciliation, resilience, SQLite/object/path safety, and backend verification (prose opens with `**Decision:**`).
 - **13 Compact Pitfall Micro-Reminders** *(labeled `[Micro]` in this README catalog index; prose opens with `**Reminder:**`—no extra frontmatter tag is added on `alpha.8`)*: ultra-short, high-signal guardrails for narrow, high-impact code traps—designed for zero truncation and graded for future deterministic trigger compatibility (see [Trigger Readiness](references/TRIGGER-READINESS.md)).
@@ -147,3 +147,8 @@ Query using the actual operation, mechanism, shared resource, and uncertainty, t
 | Verify real DB/HTTP boundaries, parallel-safe state, observable sync, and targeted races/failures | [Verify backend boundaries, races, and failures](practices/testing/verify-backend-boundaries-races-and-failures.md) |
 
 See [Sources and synthesis](references/SOURCES.md) and [Trigger Readiness](references/TRIGGER-READINESS.md) for provenance and future deterministic trigger mapping.
+
+## Release history
+
+- `0.2.1` (unreleased candidate): clarifies throughput chunking vs. per-item/per-aggregate fault-isolation transaction boundaries and post-commit shared-cache publication in `data.process-bulk-imports-exports-and-streams` and `data.align-transactions-and-write-semantics`, and adds legacy schema/queue-constrained fallback limits in `architecture.choose-sync-vs-async-execution-boundaries` (issue #73).
+- `0.2.0`: published Registry release (`backend-engineering-v0.2.0`).

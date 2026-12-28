@@ -4,7 +4,7 @@ anti_patterns:
     id: anti-slop.legacy.chestertons-fence-removal
     name: Removing unexplained legacy behavior blind
     severity: warn
-applies_when: about to modify, simplify, or clean up confusing, ugly, or lightly tested legacy code whose real callers, hidden side effects, or historical reasons are not yet confirmed
+applies_when: about to modify, untangle, or stabilize a tightly coupled legacy workflow, opaque handler, or lightly tested module with unclear callers, implicit side effects, shared mutable state, or undocumented historical fallbacks
 id: anti-slop.legacy.characterize-uncertain-behavior-before-changing
 severity: warn
 stage: legacy
@@ -17,11 +17,12 @@ title: Characterize Uncertain Legacy Behavior Before Changing It
 and history (Chesterton's Fence), pin its current observable behavior with characterization tests,
 and separate behavior-preserving cleanup from functional changes.
 
-- **Inspect why it exists first:** Trace callers, configuration flags, and git history before
-  deleting an odd fallback, ordering quirk, or guard that looks redundant in isolation.
+- **Inspect why it exists first:** Trace callers, configuration flags, shared mutable state or cache
+  mutations, and git history before deleting an odd fallback, ordering quirk, or guard in a tightly
+  coupled legacy pipeline that looks redundant in isolation.
 - **Pin observable behavior as it runs today:** Add characterization tests covering real inputs,
-  outputs, and side effects—including surprising edge cases—so refactoring cannot silently break
-  undocumented consumers.
+  outputs, and implicit side effects—including surprising ordering or fallback edge cases—so
+  refactoring cannot silently break undocumented consumers.
 - **Separate cleanup from behavior change:** Complete behavior-preserving restructuring while the
   characterization tests stay green, then apply the intended functional change in a distinct step
   with explicitly updated expectations.

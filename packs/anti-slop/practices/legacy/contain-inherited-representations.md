@@ -4,7 +4,7 @@ anti_patterns:
     id: anti-slop.legacy.leaking-sentinel-checks-downstream
     name: Legacy sentinel quirks leaking downstream
     severity: warn
-applies_when: reading legacy fields, sentinel magic values like -1 meaning unlimited, bitmasks, or historical format quirks from an older store or payload and deciding whether to translate them once at the adapter boundary or check them in downstream callers
+applies_when: reading legacy database columns, overloaded flags or status strings, sentinel magic values like -1 meaning unlimited, bitmasks, or inconsistent historical payload shapes across callers and deciding whether to normalize them once at the read or adapter boundary instead of repeating special-case checks downstream
 id: anti-slop.legacy.contain-inherited-representations
 severity: warn
 stage: legacy
@@ -18,9 +18,9 @@ once at the existing read, parse, or adapter boundary into clean domain represen
 compatibility checks never spread across downstream modules.
 
 - **Map legacy encodings to explicit domain types:** Convert magic values such as `-1` meaning
-  "unlimited", `"0000-00-00"` meaning "unset", overloaded status codes, or packed bitmasks into
-  explicit domain types (tagged unions, structured objects, or typed enums) right where legacy data
-  enters.
+  "unlimited", `"0000-00-00"` or empty strings meaning "unset", overloaded status/flag columns,
+  inconsistent historical payload shapes, or packed bitmasks into explicit domain types (tagged
+  unions, structured objects, or typed enums) right where legacy data enters.
 - **Keep reverse mapping at the write edge:** If the legacy database or external API still expects
   the old representation, convert from the clean domain model back to the legacy encoding only in
   the write adapter.

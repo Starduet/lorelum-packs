@@ -60,4 +60,4 @@ locales:
       - path: practices/release/verify-the-supported-install-path-before-claiming-release.md
         source_digest: sha256:1a1b8513ff31caabdd40cf64ca5445ecd3554a903a404959ed7a01fdf26ead64
       - path: practices/review/run-subtractive-content-review.md
-        source_digest: sha256:16d67bda8322e001821e26cd1184cd49081c9b9bbd01022793a2f465240984ed
+        source_digest: sha256:57919d8e14473728e5720368b1226df65191c180e518f609daa8c47c7216aa41

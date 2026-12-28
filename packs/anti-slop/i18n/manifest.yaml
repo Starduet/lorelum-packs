@@ -12,11 +12,11 @@ locales:
       - path: practices/evolution/split-diverging-flows-instead-of-flag-soup.md
         source_digest: sha256:9beaaa7f35b28e405b848107faf72abb310e402d612b098d0d684e0e241e1c56
       - path: practices/legacy/characterize-uncertain-behavior-before-changing.md
-        source_digest: sha256:31794bd79012ee9ff2b98cd50c6b2689e791b4245e068ecc47d6f5337965bebf
+        source_digest: sha256:740f471aa648cb899123405f1555ee9eec18f6410dd552bac6f6c9c90ca2dc3a
       - path: practices/legacy/contain-inherited-representations.md
-        source_digest: sha256:605c8608f7b3d9aaf681909e4d2df3e3c6bc14f7071f3d1e601f8ac503987e43
+        source_digest: sha256:83b125a705fb977c1e75df0f4dc0f4008bfaa7cca5ba640e7a678d704697a498
       - path: practices/legacy/isolate-new-behavior-with-a-seam.md
-        source_digest: sha256:f44bdb49e3eb0a887b459914842b19300fefc0e0e019b27f536dfa6f0d72c389
+        source_digest: sha256:85361fabc6c41ed647c17e99ed96e3aeedf72d43c04de0f4207261b3b9aeaa32
       - path: practices/lifecycle/bound-temporary-paths-and-dual-worlds.md
         source_digest: sha256:c1b34ec1d28df51e0f79c3ed7796ff536756305e1a5746732d0adf357f48e49c
       - path: practices/lifecycle/reset-shape-after-trial-and-error-fixes.md
@@ -30,4 +30,4 @@ locales:
       - path: practices/semantics/preserve-failure-and-state-distinctions.md
         source_digest: sha256:706e5d1fe67b9627f97d9aa0b036f41d434b4aa854dfbfe975a4fba2a52405f3
       - path: practices/triage/choose-change-posture.md
-        source_digest: sha256:5e0e812ac15eca0b8462bdffdc8ef210c1918491ed79a432119373c81bca6696
+        source_digest: sha256:7d3880b2f7961b755d35e4affd3dcde2a09f7dd39ce928c2d09da64379427f3c

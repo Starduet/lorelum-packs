@@ -44,6 +44,10 @@ RESOURCE_LINK_RE = re.compile(r"\[[^\]]*\]\((resource:[^)\s]+)\)")
 MD_LINK_RE = re.compile(r"\[[^\]]*\]\(([^)\s#]+)(?:#[^)\s]*)?\)")
 WILDCARD_CMD_RE = re.compile(r"lore\s+get\s+(?:--[^\s]+\s+)*`?([a-z0-9-]+(?:\.[a-z0-9-]+)+\.\*)`?")
 WILDCARD_ID_RE = re.compile(r"`([a-z0-9-]+(?:\.[a-z0-9-]+)+\.\*)`")
+CHAINED_LORE_GET_RE = re.compile(
+    r"\blore\s+get\s+(?:--[^\s]+\s+)*(?:<[^>\s]+>|[a-z0-9-]+(?:\.[a-z0-9-]+)+)"
+    r"[^\n`]*?(?:;|&&|\|\|)(?:\s*\\\s*\n)?\s*lore\s+get\b"
+)
 STAGE_COUNT_PATTERNS = [
     re.compile(r"`([a-z0-9-]+)/`\s*\((\d+)\)"),
     re.compile(r"`([a-z0-9-]+)/`[（(](\d+)\s*(?:条|篇)?[）)]"),
@@ -323,6 +327,10 @@ def check_links_and_wildcards(pack_root: Path, pack_name: str) -> dict[str, Any]
             if token.startswith(f"{pack_name}."):
                 errors.append(f"{rel_md}: invalid wildcard `lore get` command `{token}`")
 
+        # Chained `lore get <id1>; lore get <id2>` (or &&/||) violates standalone read guidance (#369/#73)
+        for m in CHAINED_LORE_GET_RE.finditer(txt):
+            errors.append(f"{rel_md}: chained `lore get` command `{m.group(0).strip()}` (run each `lore get` standalone)")
+
         # Standalone wildcard Practice IDs outside SOURCES.md and fenced code blocks are warnings
         if md.name.upper() != "SOURCES.MD":
             for m in WILDCARD_ID_RE.finditer(no_fence):
@@ -332,6 +340,19 @@ def check_links_and_wildcards(pack_root: Path, pack_name: str) -> dict[str, Any]
                         f"{rel_md}: wildcard Practice ID `{token}` "
                         f"(not a valid `lore get` argument; prefer `lore pack list {pack_name}` or `lore query`)"
                     )
+
+    pack_yaml_path = pack_root / "pack.yaml"
+    if pack_yaml_path.is_file():
+        try:
+            pack_meta = yaml.safe_load(pack_yaml_path.read_text(encoding="utf-8"))
+        except Exception:
+            pack_meta = None
+        if isinstance(pack_meta, dict):
+            desc_txt = str(pack_meta.get("description") or "")
+            for m in CHAINED_LORE_GET_RE.finditer(desc_txt):
+                errors.append(
+                    f"pack.yaml: chained `lore get` command `{m.group(0).strip()}` (run each `lore get` standalone)"
+                )
     return {
         "ok": not errors,
         "resource_links": resource_links,

@@ -1,6 +1,6 @@
 # Anti-Slop
 
-`anti-slop@0.1.1` is a cross-language Knowledge Pack for preventing **structural code decay across time** while writing and editing software—keeping changes that pass today's tests from rotting over the next 5–50 PRs.
+`anti-slop@0.1.2` (unreleased candidate; latest Registry release `0.1.1`) is a cross-language Knowledge Pack for preventing **structural code decay across time** while writing and editing software—keeping changes that pass today's tests from rotting over the next 5–50 PRs.
 
 Canonical English · [简体中文 companion](./i18n/zh-CN/README.md) · [Probes & symptom index](./references/probes-and-symptom-index.md)
 
@@ -12,7 +12,7 @@ Canonical English · [简体中文 companion](./i18n/zh-CN/README.md) · [Probes
 
 ## Scenario Navigation
 
-- **Entering messy legacy code or starting a high-risk structural change:** Optionally run `lore get anti-slop.triage.choose-change-posture` ([Choose a Structural Change Posture and Cap Scope](practices/triage/choose-change-posture.md); skip for small, local edits), then fetch only the 1–3 Practices that match your active decision.
+- **Designing or coding a feature, bugfix, or refactor in existing non-trivial code (especially messy, long, multi-concern, flag-heavy, or lightly tested modules):** Run `lore get anti-slop.triage.choose-change-posture` ([Choose a Structural Change Posture and Cap Scope](practices/triage/choose-change-posture.md); skip only typos or single-constant edits), then fetch only the 1–3 Practices that match your active decision.
 - **Touching a tangled module without triggering a rewrite:** [Isolate New Behavior at a Narrow Legacy Seam](practices/legacy/isolate-new-behavior-with-a-seam.md), [Translate Inherited Quirks Once at the Boundary](practices/legacy/contain-inherited-representations.md), [Characterize Uncertain Legacy Behavior Before Changing It](practices/legacy/characterize-uncertain-behavior-before-changing.md).
 - **Building 0→1 or evolving growing modules:** [Anchor Greenfield Code on Durable Boundaries and Flat Internals](practices/evolution/anchor-greenfield-on-durable-boundaries.md), [Share Rules That Change Together, Separate Accidental Similarity](practices/evolution/share-rules-that-change-together.md), [Split Diverging Flows Instead of Growing Flag Soup](practices/evolution/split-diverging-flows-instead-of-flag-soup.md), [Require a Real Boundary Job for Every Layer and Helper Split](practices/evolution/require-real-job-for-layers-and-splits.md).
 - **Modeling state, errors, or debugging invariants:** [Keep One Authoritative Source for State](practices/semantics/keep-one-authority-for-state.md), [Preserve Failure, Unknown, Absent, and Valid-Empty Distinctions](practices/semantics/preserve-failure-and-state-distinctions.md), [Fix the Broken Assumption, Not the Symptom Site](practices/semantics/fix-the-broken-assumption-not-the-symptom.md).
@@ -20,7 +20,7 @@ Canonical English · [简体中文 companion](./i18n/zh-CN/README.md) · [Probes
 
 ## Structure (14 Practices across 5 stages)
 
-- `triage/` (1): Opt-in change-posture selection, structural scope cap, and direct pass-through exemption for small local edits.
+- `triage/` (1): Change-posture selection, structural scope cap, and direct pass-through exemption for tiny local fixes in clean code.
 - `legacy/` (3): Narrow seams at dirty edges, boundary translation for inherited quirks, and characterization tests before changing uncertain code.
 - `evolution/` (4): Durable 0→1 boundaries with flat internals, bidirectional change-together sharing, splitting diverging flag-driven flows, and real boundary jobs for layers/helpers.
 - `semantics/` (3): Single authoritative state source, explicit failure/unknown/absent/empty distinctions, and upstream invariant repair over crash-site suppression.
@@ -35,16 +35,20 @@ lore pack install anti-slop@0.1.1
 lore pack list anti-slop
 ```
 
-For high-risk structural changes or explicit structural self-checks (never required for small local edits):
+Before designing or coding a feature, bugfix, or refactor in existing non-trivial code—especially messy, long, multi-concern, flag-heavy, or lightly tested modules (skip only typos or single-constant edits):
 
 ```sh
 lore get anti-slop.triage.choose-change-posture
 ```
 
-Batch targeted follow-up reads by exact ID rather than sweeping the whole Pack:
+Fetch only the 1–3 targeted follow-up Practices by exact ID, running each `lore get <id>` as its own standalone command (in parallel when supported; never chain with `;` or mix with file dumps):
 
 ```sh
-lore get anti-slop.legacy.isolate-new-behavior-with-a-seam; lore get anti-slop.legacy.contain-inherited-representations
+lore get anti-slop.legacy.isolate-new-behavior-with-a-seam
+```
+
+```sh
+lore get anti-slop.legacy.contain-inherited-representations
 ```
 
 ## Repository-Local Layering
@@ -73,5 +77,6 @@ See [SOURCES.md](./SOURCES.md) for provenance and synthesis boundaries.
 
 ## Release history
 
+- `0.1.2` (unreleased candidate): strengthens the Catalog routing trigger in `pack.yaml` for features, bugfixes, and refactors in existing non-trivial/messy modules (exempting typos and single-constant edits), adds an inline symptom-to-ID routing list in `anti-slop.triage.choose-change-posture`, enriches `legacy/*` symptom vocabulary, and removes `;`-chained `lore get` commands in favor of standalone reads (issue #73); all 14 `anti-slop` Practice IDs remain unchanged.
 - `0.1.1` (immutable release ref `anti-slop-v0.1.1`): updates the companion cross-reference in `anti-slop.evolution.share-rules-that-change-together` from `agentic-coding.implementation.preserve-responsibility-boundaries` to `agentic-coding.implementation.place-shared-cross-boundary-rules-in-owning-component` (issue #70); all 14 `anti-slop` Practice IDs remain unchanged.
 - `0.1.0`: initial release (`anti-slop-v0.1.0`).

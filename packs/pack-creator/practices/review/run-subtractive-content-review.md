@@ -30,8 +30,9 @@ helps neither query.
     on every SessionStart.
   - Keep Practice bodies high-density (soft ceiling <= 3,200 UTF-8 bytes) so retrieved entries stay
     scannable without bloating context.
-  - Bound multi-Practice workflows to a small retrieval budget using shell-neutral batched fetches
-    such as `lore get <id1>; lore get <id2>`.
+  - Bound multi-Practice workflows to a small retrieval budget and require each `lore get <id>` to
+    run as its own standalone command (in parallel when supported, never chained with `;`, mixed
+    with file dumps, or piped to truncation).
 - **Promote mechanical checks to scripts/CI:** Move repeatable mechanical invariants—broken links,
   YAML syntax, README stage counts, local-path/secret hygiene, and baseline diffs—into deterministic
   scripts or CI gates instead of spending Practice prose on them.
