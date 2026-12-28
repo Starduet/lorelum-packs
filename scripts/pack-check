@@ -45,8 +45,8 @@ MD_LINK_RE = re.compile(r"\[[^\]]*\]\(([^)\s#]+)(?:#[^)\s]*)?\)")
 WILDCARD_CMD_RE = re.compile(r"lore\s+get\s+(?:--[^\s]+\s+)*`?([a-z0-9-]+(?:\.[a-z0-9-]+)+\.\*)`?")
 WILDCARD_ID_RE = re.compile(r"`([a-z0-9-]+(?:\.[a-z0-9-]+)+\.\*)`")
 CHAINED_LORE_GET_RE = re.compile(
-    r"\blore\s+get\s+(?:--[^\s]+\s+)*(?:<[^>\s]+>|[a-z0-9-]+(?:\.[a-z0-9-]+)+)"
-    r"[^\n`]*?(?:;|&&|\|\|)(?:\s*\\\s*\n)?\s*lore\s+get\b"
+    r"\blore\s+get\s+(?:--[^\s]+\s+)*(?P<q>[\"']?)(?:<[^>\s\"']+>|[a-z0-9-]+(?:\.[a-z0-9-]+)+)(?P=q)"
+    r"[^\n`]*?(?:\s*\\\s*\r?\n)?\s*(?:;|&&|\|\|)(?:\s*\\\s*\r?\n)?\s*lore\s+get\b"
 )
 STAGE_COUNT_PATTERNS = [
     re.compile(r"`([a-z0-9-]+)/`\s*\((\d+)\)"),

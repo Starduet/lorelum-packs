@@ -16,7 +16,7 @@ title: Choose a Structural Change Posture and Cap Scope
 **Decision:** Before designing or coding a non-trivial feature, bugfix, or refactor in existing
 code—especially messy, long, multi-concern, flag-heavy, or lightly tested modules—choose one change
 posture, cap scope to the requested change, and fetch the 1–3 matching follow-up Practices below
-(skip only typos or single-constant edits).
+(skip only typos, copy, or single-constant edits).
 
 - **Pick one posture:**
   - **0->1 greenfield -> anchor durable boundaries:** Invest rigor in schemas, state transitions,

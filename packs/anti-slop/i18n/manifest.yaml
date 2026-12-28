@@ -30,4 +30,4 @@ locales:
       - path: practices/semantics/preserve-failure-and-state-distinctions.md
         source_digest: sha256:706e5d1fe67b9627f97d9aa0b036f41d434b4aa854dfbfe975a4fba2a52405f3
       - path: practices/triage/choose-change-posture.md
-        source_digest: sha256:7d3880b2f7961b755d35e4affd3dcde2a09f7dd39ce928c2d09da64379427f3c
+        source_digest: sha256:9919441f917b9bdeeac1ea29bb7fb3991cdde39044cad9b891cc802e2088e512

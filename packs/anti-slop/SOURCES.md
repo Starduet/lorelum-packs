@@ -14,7 +14,7 @@
 
 | Practice ID | Primary decision focus | Distinct from companion Packs |
 | --- | --- | --- |
-| `anti-slop.triage.choose-change-posture` | Structural posture & scope cap before tangled legacy or cross-file edits (tiny local fixes exempt) | Task scope/stop conditions (`agentic-coding.planning.decide-scope-and-stop-conditions`) |
+| `anti-slop.triage.choose-change-posture` | Structural posture & scope cap before tangled legacy or cross-file edits (typos, copy, and single-constant edits exempt) | Task scope/stop conditions (`agentic-coding.planning.decide-scope-and-stop-conditions`) |
 | `anti-slop.legacy.isolate-new-behavior-with-a-seam` | Narrow clean seam at dirty legacy edges | PR scope/complexity review (`code-review.maintainability.weigh-complexity-and-scope`) |
 | `anti-slop.legacy.contain-inherited-representations` | One-time boundary translation of legacy fields & sentinel values | Incoming-fact validation ownership (`agentic-coding.implementation.validate-at-the-owning-boundary`) |
 | `anti-slop.legacy.characterize-uncertain-behavior-before-changing` | Pin observable legacy behavior before modifying confusing code | Choosing assertions for known requirements (`agentic-coding.testing.assert-observable-behavior`) |
